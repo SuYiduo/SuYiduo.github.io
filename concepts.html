@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>简答题：偏的、本质的 · 62 问 | UESTC1005</title>
+<meta name="description" content="UESTC1005 期末简答题整理：内存与存储、指针与传参、字符串、数组、结构体与位运算、链表与复杂度、函数与程序结构、文件 I/O，共 62 个问答。">
+<link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function ()
+    {
+      var theme = null;
+      try
+      {
+        theme = window.localStorage.getItem("ip-theme");
+      }
+      catch (e)
+      {
+      }
+
+      if (theme !== "light")
+      {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    }());
+  </script></head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-code">1005</span>
+      <span class="brand-name">Introductory Programming<small>期末复习站</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="knowledge.html">知识点</a>
+      <a href="handwrite.html">手写细节</a>
+      <a href="concepts.html" aria-current="page">简答题</a>
+      <a href="exams.html">真题精解</a>
+      <a href="rubric.html">评分细则</a>
+      <a href="glossary.html">术语表</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-progress" title="全站复习进度">已复习 <span data-progress-global>0 / 46</span></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="layout">
+
+  <aside class="side">
+    <h2>九个主题</h2>
+    <ol>
+      <li><a href="#t1"><span class="num">01</span>内存与存储</a></li>
+      <li><a href="#t2"><span class="num">02</span>指针与传参</a></li>
+      <li><a href="#t3"><span class="num">03</span>字符串</a></li>
+      <li><a href="#t4"><span class="num">04</span>数组</a></li>
+      <li><a href="#t5"><span class="num">05</span>结构体与位运算</a></li>
+      <li><a href="#t6"><span class="num">06</span>链表与复杂度</a></li>
+      <li><a href="#t7"><span class="num">07</span>函数与程序结构</a></li>
+      <li><a href="#t8"><span class="num">08</span>输入输出与文件</a></li>
+      <li><a href="#t9"><span class="num">09</span>延伸：材料之外</a></li>
+    </ol>
+  </aside>
+
+  <div>
+
+    <div class="page-head">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><span>简答题</span></nav>
+      <h1>简答题：偏的、本质的</h1>
+      <p class="lede">
+        真题里那些"解释为什么"的小问，分值不高但很能拉开差距：
+        <strong>2 分题写两句、8 分题写一段加一个例子</strong>是合理的节奏。
+        下面 62 个问题都是按"这句话如果问出来，你会怎么答"组织的——点击展开。
+      </p>
+      <div class="filter-bar">
+        <input type="search" id="cfilter" placeholder="搜问题：双向链表、const、feof…" data-filter-input data-filter-item=".qa" data-filter-count="#ccount" aria-label="搜索简答题">
+        <button class="fbtn" type="button" data-expand-all>全部展开</button>
+        <span class="filter-count" id="ccount"></span>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="t1"><span class="sec-num">01</span>内存与存储
+      <label class="track" style="vertical-align:middle;margin-left:12px"><input type="checkbox" data-track="c-1">已复习本组</label>
+    </h2>
+
+    <details class="qa" id="c1">
+      <summary>
+        <span class="qa-id">C-01</span>
+        <span class="qa-q">为什么 <code>factorial</code> 返回 <code>unsigned long long</code> 而不是 <code>int</code>？</span>
+        <span class="qa-meta">2025 Q1(b) · 2 分</span>
+      </summary>
+      <div class="qa-a">
+        <p><strong>两点，缺一扣分。</strong></p>
+        <ul>
+          <li><strong>范围。</strong><code>int</code> 一般 32 位，最大 2,147,483,647；而 13! = 6,227,020,800 已经超了。
+            阶乘增长极快，从 13 开始 <code>int</code> 就会溢出（未定义行为/变成负数），
+            而 <code>unsigned long long</code> 至少 64 位，能算到 20! = 2,432,902,008,176,640,000。</li>
+          <li><strong>符号。</strong>阶乘永远非负，用 unsigned 把原本给符号的那一位也让给数值，正数范围再翻一倍。</li>
+        </ul>
+        <div class="qa-hint"><b>加分句：</b>"如果用 int，答案在 n ≥ 13 时静默出错——不报错但结果是错的，属于最危险的一类 bug。"</div>
+      </div>
+    </details>
+
+    <details class="qa" id="c2">
+      <summary>
+        <span class="qa-id">C-02</span>
+        <span class="qa-q">把 <code>char district[20];</code> 改成 <code>char *district;</code>，内存上发生了什么变化？</span>
+        <span class="qa-meta">2025 Q3(a)(ii) · 4 分</span>
+      </summary>
+      <div class="qa-a">
+        <p><strong>原来：结构体"自带"存储。</strong>每个 <code>struct AQI_Sample</code> 对象里都内嵌了 20 个字节，
+          字符串内容<strong>拷贝在结构体内部</strong>。结构体整体赋值时，这 20 个字符跟着一起复制；
+          <code>strcpy</code> 写进去是安全的。</p>
+        <p><strong>现在：结构体只"记地址"。</strong>结构体里只剩一个指针（64 位系统 8 字节，32 位 4 字节），
+          字符串本身<strong>不在结构体里</strong>，必须另外找地方放（字符串字面量、另一个数组、或 <code>malloc</code> 来的堆内存）。
+          于是：</p>
+        <ul>
+          <li><code>sizeof(struct AQI_Sample)</code> 变小（少了 20 字节，多了 4/8 字节的指针）；</li>
+          <li>原来的 <code>strcpy(dataPtr-&gt;district, "Wuhou District")</code> 会<strong>写入未初始化的指针</strong> → 未定义行为 / 崩溃。
+            正确做法是 <code>district = (char *) malloc(20);</code> 之后再 <code>strcpy</code>。</li>
+          <li>结构体整体赋值只复制<strong>指针</strong>（浅拷贝），两个结构体会指向同一块字符内存。</li>
+        </ul>
+        <div class="qa-hint"><b>一句话总结：</b>数组是"自带仓库"，指针是"一张地址条"。改完之后编译器不再替你分配那 20 字节，你得自己负责。</div>
+      </div>
+    </details>
+
+    <details class="qa" id="c3">
+      <summary>
+        <span class="qa-id">C-03</span>
+        <span class="qa-q">栈（stack）和堆（heap）有什么区别？什么时候必须用堆？</span>
+        <span class="qa-meta">Lecture 8 · 常考</span>
+      </summary>
+      <div class="qa-a">
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th></th><th>栈 Stack</th><th>堆 Heap</th></tr></thead>
+            <tbody>
+              <tr><td>谁分配</td><td>编译器自动（函数调用时）</td><td>程序员手动 <code>malloc</code></td></tr>
+              <tr><td>谁释放</td><td>函数返回时自动</td><td>手动 <code>free</code></td></tr>
+              <tr><td>速度</td><td>极快（只移动栈指针）</td><td>较慢</td></tr>
+              <tr><td>大小</td><td>小、固定</td><td>大、灵活</td></tr>
+              <tr><td>典型故障</td><td>stack overflow（递归太深、局部数组太大）</td><td>memory leak、悬垂指针</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>必须用堆的三种情况：</strong>① 大小在运行时才知道（<code>malloc(n * sizeof(int))</code>）；
+          ② 数据要比函数活得久（函数返回后还要用）；③ 数据量太大，放栈上会爆。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c4">
+      <summary>
+        <span class="qa-id">C-04</span>
+        <span class="qa-q">为什么 <code>sizeof(struct)</code> 常常比各成员大小之和更大？</span>
+        <span class="qa-meta">Lecture 10</span>
+      </summary>
+      <div class="qa-a">
+        <p>因为<strong>内存对齐（padding）</strong>。CPU 访问数据时按字长对齐效率最高（有些架构甚至要求必须对齐），
+          所以编译器会在成员之间、以及结构体末尾插入若干"空洞"字节，让每个成员的起始地址是它自身大小的整数倍。</p>
+        <p>例如 <code>struct { char c; int i; }</code>：<code>c</code> 占 1 字节，后面补 3 字节空洞，<code>i</code> 从偏移 4 开始，
+          总共 8 字节，而不是 1+4=5。</p>
+        <div class="qa-hint"><b>怎么答能拿满：</b>提"对齐"这个词 + 说清"为了对齐而插入的空字节" + 举一个 char+int 的例子。不要只说"系统留了空间"。</div>
+      </div>
+    </details>
+
+    <details class="qa" id="c5">
+      <summary>
+        <span class="qa-id">C-05</span>
+        <span class="qa-q">内存泄漏和悬垂指针分别怎么产生？怎么避免？</span>
+        <span class="qa-meta">Lecture 8 · 常考</span>
+      </summary>
+      <div class="qa-a">
+        <p><strong>内存泄漏（memory leak）：</strong><code>malloc</code> 了但没 <code>free</code>，或者把指向那块内存的指针覆盖掉了，
+          于是这块内存再也没人能访问、也还不了。程序跑得越久占内存越多。</p>
+        <p><strong>悬垂指针（dangling pointer）：</strong>内存已经 <code>free</code> 了，指针还留着旧地址，
+          再通过它读写就是未定义行为（可能读到别人刚写进去的数据，也可能崩）。</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 两种事故</span></div>
+<pre><code>int *p = (int *) malloc(sizeof(int));
+
+/* 内存泄漏：直接丢了指针，没 free */
+p = NULL;
+
+/* 悬垂指针：free 之后继续用 */
+int *q = (int *) malloc(sizeof(int));
+free(q);
+*q = 5;              /* 错：q 已经悬空 */
+q = NULL;            /* 好习惯：释放后立刻置 NULL */</code></pre>
+        </div>
+        <p>避免方式：每次 <code>malloc</code> 都写一个配对的 <code>free</code>；<code>free</code> 之后立刻把指针置 <code>NULL</code>；
+          错误分支也要清理（统一出口）。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c6">
+      <summary>
+        <span class="qa-id">C-06</span>
+        <span class="qa-q">什么是"未定义行为"？举三个 C 里的例子。</span>
+        <span class="qa-meta">贯穿全课</span>
+      </summary>
+      <div class="qa-a">
+        <p>标准没有规定结果、编译器可以做任何事的状态。它<strong>不会报错</strong>，
+          所以最危险——看起来跑通了，换台机器/换个编译器就错。</p>
+        <ul>
+          <li>数组越界读写：<code>int a[5]; a[5] = 1;</code></li>
+          <li>解引用未初始化或已释放的指针：<code>int *p; *p = 1;</code></li>
+          <li>有符号整数溢出：<code>int x = 2147483647; x = x + 1;</code></li>
+          <li>除以 0：<code>int y = 5 / 0;</code></li>
+          <li>移位位数超过类型宽度：<code>unsigned char c; c &gt;&gt; 8</code></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa" id="c7">
+      <summary>
+        <span class="qa-id">C-07</span>
+        <span class="qa-q"><code>int</code>、<code>float</code>、<code>double</code> 的区别？为什么 float 只有 6–7 位有效数字？</span>
+        <span class="qa-meta">Lecture 2</span>
+      </summary>
+      <div class="qa-a">
+        <p><code>int</code> 存整数，不能存小数（<code>int x = 10.93;</code> 得到 10，小数部分直接丢弃，不是四舍五入）。</p>
+        <p><code>float</code> 32 位、<code>double</code> 64 位，都是<strong>浮点表示</strong>：把数拆成"符号 + 指数 + 尾数"，
+          所以能表示的范围极大，但<strong>有效数字位数有限</strong>。<code>float</code> 尾数 23 位 ≈ 7 位十进制有效数字，
+          <code>double</code> 尾数 52 位 ≈ 15–16 位。</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 精度演示</span></div>
+<pre><code>float  f = 10.123456789;   /* 存成 10.123457 */
+double d = 10.123456789;   /* 存成 10.123456789 */</code></pre>
+        </div>
+        <p>所以<strong>金额、需要精确比较的小数不要用 float</strong>；判等也不要写 <code>a == b</code>，要写 <code>fabs(a - b) &lt; 1e-9</code>。</p>
+      </div>
+    </details>
+
+    <!-- ============================================================ -->
+    <h2 id="t2"><span class="sec-num">02</span>指针与传参
+      <label class="track" style="vertical-align:middle;margin-left:12px"><input type="checkbox" data-track="c-2">已复习本组</label>
+    </h2>
+
+    <details class="qa" id="c8">
+      <summary>
+        <span class="qa-id">C-08</span>
+        <span class="qa-q">为什么 <code>swap(a, b)</code> 用普通参数换不了？C 里有"引用传递"吗？</span>
+        <span class="qa-meta">2023 Q4(b) · 5 分</span>
+      </summary>
+      <div class="qa-a">
+        <p><strong>C 只有按值传递（pass by value）。</strong>调用函数时，实参的值被<strong>复制</strong>一份给形参，
+          形参是函数栈帧里的一个新变量。函数里交换的只是这两个副本，函数一返回副本就消失，
+          调用者的 <code>player1</code> / <code>player2</code> 从头到尾没被碰过。</p>
+        <p>要真的改到实参，必须把<strong>地址</strong>传进去，让函数通过地址去写调用者的内存——这被称为"按引用传递"的模拟：</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 指针版 swap</span></div>
+<pre><code>void swapScores(int *p1, int *p2)
+{
+    int temp = *p1;
+    *p1 = *p2;
+    *p2 = temp;
+}
+
+/* 调用 */
+swapScores(&amp;player1, &amp;player2);</code></pre>
+        </div>
+        <div class="qa-hint"><b>严格的说法：</b>C 里没有 C++ 那种 <code>&amp;</code> 引用。所谓"按引用"其实是"按值传递了一个地址"——地址被复制了，但它指向的仍是调用者的变量。这句话写上去，8 分题基本满分。</div>
+      </div>
+    </details>
+
+    <details class="qa" id="c9">
+      <summary>
+        <span class="qa-id">C-09</span>
+        <span class="qa-q">数组名和指针是一回事吗？为什么 <code>sizeof</code> 结果不同？</span>
+        <span class="qa-meta">Lecture 7 · 常考</span>
+      </summary>
+      <div class="qa-a">
+        <p><strong>不完全是。</strong>数组名在大多数表达式里会<strong>退化</strong>成"指向首元素的指针"，
+          所以 <code>a[i]</code> 等价 <code>*(a + i)</code>，<code>f(a)</code> 等价 <code>f(&amp;a[0])</code>。</p>
+        <p>但数组名不是指针变量：它<strong>不能被赋值</strong>（<code>a = p;</code> 错）、不能自增（<code>a++</code> 错），
+          而且 <code>sizeof(a)</code> 得到的是<strong>整个数组的字节数</strong>（因为编译器知道它是数组）。</p>
+        <p>一旦传进函数，形参 <code>int a[]</code> 实际就是个指针，<code>sizeof(a)</code> 变成 4 或 8 —— 这就是
+          "数组必须连长度一起传"的根本原因。</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 对比</span></div>
+<pre><code>int a[10];
+
+/* 在 main 里 */
+sizeof(a)        /* 40（10 × 4） */
+sizeof(a[0])     /* 4            */
+sizeof(a) / sizeof(a[0])   /* 10，元素个数 */
+
+/* 在函数里 */
+void f(int a[])
+{
+    sizeof(a);   /* 8（64 位系统上指针的大小） */
+}</code></pre>
+        </div>
+      </div>
+    </details>
+
+    <details class="qa" id="c10">
+      <summary>
+        <span class="qa-id">C-10</span>
+        <span class="qa-q"><code>p + 1</code> 到底让地址移动多少字节？<code>p2 - p1</code> 得到什么？</span>
+        <span class="qa-meta">Lecture 7 quiz</span>
+      </summary>
+      <div class="qa-a">
+        <p>移动 <code>sizeof(*p)</code> 个字节。<code>int *</code> 走 4 字节，<code>double *</code> 走 8 字节，
+          <code>char *</code> 走 1 字节。</p>
+        <p><code>p2 - p1</code> 得到的是两个地址之间<strong>相隔多少个元素</strong>，不是字节数。
+          课堂上那道题：<code>ptr1 = &amp;arr[0]; ptr2 = ptr1 + 3;</code> → <code>ptr2 - ptr1</code> 是 <strong>3</strong>，
+          <code>*ptr2</code> 是 <code>arr[3]</code> = 90.5。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c11">
+      <summary>
+        <span class="qa-id">C-11</span>
+        <span class="qa-q"><code>const int *p</code>、<code>int *const p</code>、<code>const int *const p</code> 有什么区别？</span>
+        <span class="qa-meta">Lecture 8</span>
+      </summary>
+      <div class="qa-a">
+        <p>看 <code>const</code> 在 <code>*</code> 的哪一边：<strong>在 <code>*</code> 左边管"值"，在右边管"指针本身"</strong>。</p>
+        <ul>
+          <li><code>const int *p</code>：指向常量的指针。<code>*p = 20;</code> 错，<code>p = &amp;b;</code> 可以。</li>
+          <li><code>int *const p = &amp;a;</code>：常量指针，必须初始化。<code>p = &amp;b;</code> 错，<code>*p = 20;</code> 可以。</li>
+          <li><code>const int *const p = &amp;a;</code>：都不能动。</li>
+        </ul>
+        <div class="qa-hint"><b>实用场景：</b>函数参数写 <code>const int a[]</code> 或 <code>const char *s</code>，是在向调用者承诺"我只读不改"，同时让编译器帮你抓越权修改。</div>
+      </div>
+    </details>
+
+    <details class="qa" id="c12">
+      <summary>
+        <span class="qa-id">C-12</span>
+        <span class="qa-q">为什么 <code>void *</code> 不能直接解引用？</span>
+        <span class="qa-meta">Lecture 7/8</span>
+      </summary>
+      <div class="qa-a">
+        <p>因为解引用要知道<strong>读几个字节</strong>、按什么类型解释这些字节。<code>void *</code> 只表示"一个地址"，
+          不知道指向的数据类型，所以 <code>*p</code> 无法确定操作宽度。必须先强转：
+          <code>*(int *) p</code>，或者赋给具体类型的指针再解引用。</p>
+        <p>它的价值在于"类型无关"的接口：<code>malloc</code> 返回 <code>void *</code>，可以赋给任何指针；
+          <code>memcpy(void *, const void *, size_t)</code> 能拷贝任意类型。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c13">
+      <summary>
+        <span class="qa-id">C-13</span>
+        <span class="qa-q">什么时候必须用二级指针 <code>**</code>？</span>
+        <span class="qa-meta">Lab 5 · 常考</span>
+      </summary>
+      <div class="qa-a">
+        <p>当你需要<strong>修改调用者的指针变量本身</strong>（而不是它指向的内容）时。</p>
+        <p>典型的就是链表：<code>head</code> 是调用者的一个指针变量，函数要把它改成别的节点（删首节点、清空、反转），
+          就得传 <code>&amp;head</code>，形参是 <code>struct Node **</code>，函数里写 <code>*head = ...</code>。</p>
+        <p>同理：要在函数里 <code>malloc</code> 并让调用者拿到结果、要交换两个指针、要传二维数组的行指针。</p>
+        <div class="qa-hint"><b>一句话：</b>"想改谁，就传谁的地址。" 改 int 传 <code>int*</code>，改指针就传 <code>指针的指针</code>。</div>
+      </div>
+    </details>
+
+    <details class="qa" id="c14">
+      <summary>
+        <span class="qa-id">C-14</span>
+        <span class="qa-q">函数指针有什么用？为什么声明要加括号？</span>
+        <span class="qa-meta">Lecture 8</span>
+      </summary>
+      <div class="qa-a">
+        <p>函数也占内存，函数名就是它的入口地址。函数指针让你把"要执行哪个函数"变成运行时才决定的数据。</p>
+        <p>三个真实用途：<strong>回调</strong>（事件发生时调用你传进来的函数）、
+          <strong>动态选择行为</strong>（同一个 <code>apply</code> 既能加也能减）、
+          <strong>给排序传比较器</strong>（<code>qsort</code> 就是这样）。</p>
+        <p>括号不能省：<code>int (*fp)(int, int);</code> 是"指向函数的指针"；
+          写成 <code>int *fp(int, int);</code> 就变成了"返回 int* 的函数"。因为 <code>()</code> 优先级高于 <code>*</code>。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c15">
+      <summary>
+        <span class="qa-id">C-15</span>
+        <span class="qa-q">为什么不能返回函数内部局部变量的地址？</span>
+        <span class="qa-meta">Lecture 8</span>
+      </summary>
+      <div class="qa-a">
+        <p>局部变量在栈上，函数返回时它的栈帧就被回收了，那块内存随时会被下一次函数调用覆盖。
+          返回的地址于是变成悬垂指针，读到的内容是"别人的数据"。</p>
+        <p>三种正确做法：① 用 <code>static</code>（但不可重入）；② 用 <code>malloc</code>（调用者负责 <code>free</code>）；
+          ③ 让调用者把数组/结构体指针传进来，函数往里写（最推荐，Lab 2 的图像函数就是这样）。</p>
+      </div>
+    </details>
+
+    <!-- ============================================================ -->
+    <h2 id="t3"><span class="sec-num">03</span>字符串
+      <label class="track" style="vertical-align:middle;margin-left:12px"><input type="checkbox" data-track="c-3">已复习本组</label>
+    </h2>
+
+    <details class="qa" id="c16">
+      <summary>
+        <span class="qa-id">C-16</span>
+        <span class="qa-q"><code>char *a = "Hainan"</code> 和 <code>char b[] = "Hainan"</code> 在内存上有什么区别？</span>
+        <span class="qa-meta">2025 Q3(c)(i) · 3 分</span>
+      </summary>
+      <div class="qa-a">
+        <p><strong>声明 1（<code>char *</code>）：</strong>分配的是<strong>一个指针变量</strong>（8 或 4 字节），
+          字符串本身的 7 个字符 + <code>'\0'</code> 被编译器放在<strong>只读的静态数据区</strong>（常量区）。
+          指针里存的是那块区域的起始地址。也就是说，<strong>指针和字符串内容是两块不同的内存</strong>。</p>
+        <p><strong>声明 2（<code>char[]</code>）：</strong>分配的是<strong>一个 7 字节的数组</strong>（含 <code>'\0'</code>），
+          字符串内容在程序开始运行时被<strong>复制</strong>进这个数组。数组和它的内容在同一块内存里，而且可写。</p>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th></th><th><code>char *a = "..."</code></th><th><code>char b[] = "..."</code></th></tr></thead>
+            <tbody>
+              <tr><td>内存里有什么</td><td>一个指针 + 常量区里的字符</td><td>7 字节字符数组</td></tr>
+              <tr><td>能否修改内容</td><td><strong>不能</strong>（只读区）</td><td>能</td></tr>
+              <tr><td>能否改变指向</td><td>能（<code>a = b;</code>）</td><td>不能（数组名是常量）</td></tr>
+              <tr><td><code>sizeof</code></td><td>8（指针大小）</td><td>7（数组大小）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="qa" id="c17">
+      <summary>
+        <span class="qa-id">C-17</span>
+        <span class="qa-q">为什么 <code>nid_A[0] = 'C'</code> 会崩，而 <code>nid_B[0] = 'C'</code> 可以？</span>
+        <span class="qa-meta">2025 Q3(c)(ii) · 5 分</span>
+      </summary>
+      <div class="qa-a">
+        <p><strong>Attempt 2 是对的。</strong><code>nid_B</code> 是一个真正分配出来的、可写的字符数组，
+          <code>nid_B[0] = 'C'</code> 只是改了自己的第一个字节，完全合法。</p>
+        <p><strong>Attempt 1 是错的。</strong><code>nid_A</code> 指向的是字符串字面量，它存放在<strong>只读内存</strong>里
+          （很多平台上放在代码段/常量段，由操作系统页表标记为只读）。通过指针去写它属于<strong>未定义行为</strong>，
+          在常见系统上的表现是段错误（segmentation fault）直接崩溃。</p>
+        <p>另外，编译器可能把内容相同的字面量<strong>合并成一份</strong>，改它还会连带影响别处使用同一个字面量的代码。</p>
+        <div class="qa-hint"><b>答满要点：</b>① 字面量在只读区；② 修改只读内存是未定义行为；③ 实际表现是崩溃；④ 用 <code>char[]</code> 能改，因为它是可写的副本。</div>
+      </div>
+    </details>
+
+    <details class="qa" id="c18">
+      <summary>
+        <span class="qa-id">C-18</span>
+        <span class="qa-q"><code>strlen(s)</code> 和 <code>sizeof(s)</code> 有什么区别？</span>
+        <span class="qa-meta">Lecture 9 / Lab 3</span>
+      </summary>
+      <div class="qa-a">
+        <p><code>strlen</code> 是<strong>运行时函数</strong>，从开头数到 <code>'\0'</code> 为止，返回<strong>字符个数，不含 <code>'\0'</code></strong>。</p>
+        <p><code>sizeof</code> 是<strong>编译期运算符</strong>，返回这个对象<strong>占多少字节</strong>，数组要算上 <code>'\0'</code> 和没用到的空间。</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 对比</span></div>
+<pre><code>char s[40] = "North";
+
+strlen(s)     /* 5   —— 数到 '\0' */
+sizeof(s)     /* 40  —— 整个数组 */
+
+char *p = "North";
+
+strlen(p)     /* 5   */
+sizeof(p)     /* 8   —— 指针的大小！ */</code></pre>
+        </div>
+      </div>
+    </details>
+
+    <details class="qa" id="c19">
+      <summary>
+        <span class="qa-id">C-19</span>
+        <span class="qa-q"><code>strcpy</code> 有什么风险？<code>strncpy</code> 就安全了吗？</span>
+        <span class="qa-meta">Lab 3</span>
+      </summary>
+      <div class="qa-a">
+        <p><code>strcpy(dst, src)</code> 会一直复制到 <code>'\0'</code>，<strong>完全不管 dst 有多大</strong>。
+          src 比 dst 长就是缓冲区溢出（未定义行为，也是经典的安全漏洞来源）。</p>
+        <p><code>strncpy(dst, src, n)</code> 最多复制 n 个字符，但<strong>如果 src 长度 ≥ n，它不会补 <code>'\0'</code></strong>。
+          后面用 <code>printf("%s", dst)</code> 就会一直读到别处的内存。</p>
+        <p>所以：长度已经确认过安全时用 <code>strcpy</code>（Lab 3 的做法）；否则用 <code>strncpy</code>
+          并手动写 <code>dst[n - 1] = '\0';</code>。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c20">
+      <summary>
+        <span class="qa-id">C-20</span>
+        <span class="qa-q"><code>strcmp</code> 返回值代表什么？为什么不能用 <code>==</code> 比较字符串？</span>
+        <span class="qa-meta">Lecture 9 / Lab 3</span>
+      </summary>
+      <div class="qa-a">
+        <p>返回 <strong>&lt;0、0、&gt;0</strong> 三种情况：前者小、相等、前者大。按字符的 ASCII 值逐位比较，
+          遇到第一个不同的字符就返回它们的差。</p>
+        <p><code>==</code> 比较的是<strong>两个地址</strong>是否相同。两个内容完全一样的字符串，只要不在同一块内存，
+          <code>a == b</code> 就是 0（假）。判断相等必须写 <code>strcmp(a, b) == 0</code>。</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 逐字比较</span></div>
+<pre><code>/*
+ * "Apple" 与 "Apply"：
+ * 前 4 个字符相同，第 5 个 'e'(101) vs 'y'(121)
+ * 返回 101 - 121 = -20（负数）
+ */</code></pre>
+        </div>
+      </div>
+    </details>
+
+    <details class="qa" id="c21">
+      <summary>
+        <span class="qa-id">C-21</span>
+        <span class="qa-q">为什么 6 个字符的字符串要声明成 7 个字节？</span>
+        <span class="qa-meta">Lab 3 / 2025 Q4(a)</span>
+      </summary>
+      <div class="qa-a">
+        <p>因为 C 的字符串用 <code>'\0'</code> 标记结束，<strong>终止符本身也要占一个字节</strong>。
+          "AB1234" 是 6 个字符，需要 <code>char code[7]</code>。</p>
+        <p>少了这一位，<code>strlen</code> 会一直往后数、<code>printf("%s")</code> 会一直往后打，
+          直到偶然碰到一个 0 —— 这就是"打印出乱码"或"程序崩溃"的常见原因。</p>
+        <p>题目说"最多 50 个字符的地址"，就写 <code>char address[51]</code>。这是 Q4(a) 定义的 2 分点之一。</p>
+      </div>
+    </details>
+
+    <!-- ============================================================ -->
+    <h2 id="t4"><span class="sec-num">04</span>数组
+      <label class="track" style="vertical-align:middle;margin-left:12px"><input type="checkbox" data-track="c-4">已复习本组</label>
+    </h2>
+
+    <details class="qa" id="c22">
+      <summary>
+        <span class="qa-id">C-22</span>
+        <span class="qa-q">二维数组作参数时，为什么第二维必须写出来？</span>
+        <span class="qa-meta">Lab 2</span>
+      </summary>
+      <div class="qa-a">
+        <p>二维数组在内存里是<strong>一整条连续的一维序列</strong>，编译器计算 <code>a[i][j]</code> 地址用的是
+          <code>起始地址 + (i * 列数 + j) * sizeof(元素)</code>。函数里必须知道<strong>列数</strong>才能算出每行从哪里开始，
+          所以 <code>int a[][4]</code> 合法，<code>int a[][]</code> 不合法。行数无所谓，因为函数里都用参数传进去。</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 合法与非法</span></div>
+<pre><code>void f(int a[3][4], int rows);   /* 合法 */
+void f(int a[][4], int rows);    /* 合法，第一维可省 */
+void f(int a[3][], int rows);    /* 非法 */
+void f(int a[][], int rows);     /* 非法 */</code></pre>
+        </div>
+      </div>
+    </details>
+
+    <details class="qa" id="c23">
+      <summary>
+        <span class="qa-id">C-23</span>
+        <span class="qa-q">什么叫"行优先（row-major）"存储？</span>
+        <span class="qa-meta">Lecture 6 / Lab 2</span>
+      </summary>
+      <div class="qa-a">
+        <p>矩阵在内存里并不真的是二维的，只是把<strong>第 0 行整行放完，接着放第 1 行</strong>……
+          所以 <code>int m[2][3]</code> 的 6 个元素依次是 <code>m[0][0] m[0][1] m[0][2] m[1][0] m[1][1] m[1][2]</code>。</p>
+        <p>推论：<code>m[1][0]</code> 离起点 3 个元素（跳过整行 0）。用一维指针遍历二维数组时，
+          <code>*(p + i * cols + j)</code> 就是 <code>m[i][j]</code>。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c24">
+      <summary>
+        <span class="qa-id">C-24</span>
+        <span class="qa-q">C 为什么不检查数组越界？越界了会怎样？</span>
+        <span class="qa-meta">Lecture 6 / Lab 2</span>
+      </summary>
+      <div class="qa-a">
+        <p>因为 C 的设计目标是<strong>快</strong>：每次访问都做边界检查会带来可观开销，而且数组在参数里已经退化成指针，
+          编译器根本不知道长度。所以边界由程序员负责。</p>
+        <p>越界的后果是未定义行为：可能读到相邻变量的内容（打印出垃圾值），可能写到别的变量上（把 <code>i</code> 或 <code>n</code> 改掉，
+          导致诡异的循环），也可能直接段错误。</p>
+        <div class="qa-hint"><b>答题时的常见扣分：</b>只说"会报错"。实际上通常<strong>不报错</strong>——这正是它的危险之处。</div>
+      </div>
+    </details>
+
+    <details class="qa" id="c25">
+      <summary>
+        <span class="qa-id">C-25</span>
+        <span class="qa-q">把数组传给函数，算按值传递还是按引用传递？</span>
+        <span class="qa-meta">Lab 2 · 很爱问</span>
+      </summary>
+      <div class="qa-a">
+        <p><strong>严格来说是按值传递</strong>，只是传的这个"值"是<strong>首元素的地址</strong>（一个指针）。
+          指针本身被复制了一份，但它复制的是地址，所以指向的仍然是调用者的数组。
+          通过它写元素，改的就是原数组。</p>
+        <p>而 <code>modifyElement(a[3])</code> 传的是元素的值，函数里改它完全不影响原数组。</p>
+        <p>Lab 2 原文的说法很准确：<em>"This access is sometimes described informally as pass by reference; in C, however, the parameter is still passed by value: it is the pointer that is copied, not the array."</em></p>
+      </div>
+    </details>
+
+    <!-- ============================================================ -->
+    <h2 id="t5"><span class="sec-num">05</span>结构体与位运算
+      <label class="track" style="vertical-align:middle;margin-left:12px"><input type="checkbox" data-track="c-5">已复习本组</label>
+    </h2>
+
+    <details class="qa" id="c26">
+      <summary>
+        <span class="qa-id">C-26</span>
+        <span class="qa-q">结构体应该按值传还是按指针传？各自的代价是什么？</span>
+        <span class="qa-meta">Lecture 10</span>
+      </summary>
+      <div class="qa-a">
+        <p><strong>按指针传（推荐）。</strong>按值传递会复制整个结构体：如果里面有 <code>char name[50]</code>，
+          每次调用就要复制几十字节，既耗内存又耗 CPU。</p>
+        <p>但按值传递也有优点：<strong>保护原数据</strong>，函数里怎么改都改不到调用者的对象。</p>
+        <p>折中方案：传指针 + 加 <code>const</code>，即"我不复制，但我保证不改"：
+          <code>void print(const struct Parcel *p)</code>。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c27">
+      <summary>
+        <span class="qa-id">C-27</span>
+        <span class="qa-q">函数只能返回一个值，那怎么返回多个结果？</span>
+        <span class="qa-meta">Lecture 10</span>
+      </summary>
+      <div class="qa-a">
+        <p><strong>方法一：传输出参数（指针）。</strong>函数把结果写进调用者提供的变量里。</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 输出参数</span></div>
+<pre><code>void min_max(int a[], int n, int *pmin, int *pmax)
+{
+    int i;
+
+    *pmin = a[0];
+    *pmax = a[0];
+
+    for (i = 1; i &lt; n; i++)
+    {
+        if (a[i] &lt; *pmin)
+        {
+            *pmin = a[i];
+        }
+        if (a[i] &gt; *pmax)
+        {
+            *pmax = a[i];
+        }
+    }
+}
+
+/* 调用 */
+int lo;
+int hi;
+min_max(data, 10, &amp;lo, &amp;hi);</code></pre>
+        </div>
+        <p><strong>方法二：返回一个结构体。</strong>把多个结果打包成一个 struct 返回（C 允许结构体整体返回）。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c28">
+      <summary>
+        <span class="qa-id">C-28</span>
+        <span class="qa-q"><code>&amp;</code> 和 <code>&amp;&amp;</code>、<code>|</code> 和 <code>||</code> 有什么区别？</span>
+        <span class="qa-meta">Lecture 10/11 · 常考</span>
+      </summary>
+      <div class="qa-a">
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th></th><th>逻辑运算 <code>&amp;&amp;</code> <code>||</code> <code>!</code></th><th>位运算 <code>&amp;</code> <code>|</code> <code>^</code> <code>~</code></th></tr></thead>
+            <tbody>
+              <tr><td>操作对象</td><td>整个值的真/假</td><td>每个二进制位</td></tr>
+              <tr><td>结果</td><td>只有 0 或 1</td><td>逐位得到的另一个数</td></tr>
+              <tr><td>短路</td><td><code>&amp;&amp;</code>/<code>||</code> 会短路</td><td>不会短路，两边都算</td></tr>
+              <tr><td>典型用途</td><td><code>if (a &gt; 0 &amp;&amp; b &gt; 0)</code></td><td><code>status &amp; (1 &lt;&lt; 5)</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>例如 <code>5 &amp;&amp; 3</code> 是 <strong>1</strong>（两个都非 0 为真），而 <code>5 &amp; 3</code> 是 <strong>1</strong>
+          （<code>101 &amp; 011 = 001</code>）—— 数值凑巧一样，但含义完全不同。
+          <code>5 | 3</code> 是 7，<code>5 || 3</code> 是 1。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c29">
+      <summary>
+        <span class="qa-id">C-29</span>
+        <span class="qa-q">怎么查询、置位、清零、翻转某一位？</span>
+        <span class="qa-meta">2025 Q3(b) · 必背</span>
+      </summary>
+      <div class="qa-a">
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>目的</th><th>写法</th><th>原理</th></tr></thead>
+            <tbody>
+              <tr><td>查第 n 位</td><td><code>(x &gt;&gt; n) &amp; 1</code></td><td>移到最低位再用 1 掩码</td></tr>
+              <tr><td>置 1</td><td><code>x |= (1 &lt;&lt; n)</code></td><td>或 1 得 1，或 0 不变</td></tr>
+              <tr><td>清 0</td><td><code>x &amp;= ~(1 &lt;&lt; n)</code></td><td>与 0 得 0，与 1 不变</td></tr>
+              <tr><td>翻转</td><td><code>x ^= (1 &lt;&lt; n)</code></td><td>异或 1 取反，异或 0 不变</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>这三个"把某位单独拿出来操作、其余位不动"的套路，靠的分别是：<strong>或 1 必得 1、与 0 必得 0、异或 1 必取反</strong>。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c30">
+      <summary>
+        <span class="qa-id">C-30</span>
+        <span class="qa-q">不用临时变量怎么交换两个数？为什么要求 <code>x != y</code>？</span>
+        <span class="qa-meta">Lecture 11 作业</span>
+      </summary>
+      <div class="qa-a">
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 异或交换</span></div>
+<pre><code>x = x ^ y;
+y = x ^ y;      /* 此时 x^y^y = x */
+x = x ^ y;      /* x^y^x = y */</code></pre>
+        </div>
+        <p>原理：异或满足 <code>(a ^ b) ^ b == a</code>。</p>
+        <p>如果 <code>x == y</code>，第一步 <code>x ^ y</code> 就是 0，之后 <code>x</code> 和 <code>y</code> 都变成 0 ——
+          两个数一起归零了。所以要么先判 <code>if (x == y) return;</code>，要么干脆用临时变量（可读性更好）。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c31">
+      <summary>
+        <span class="qa-id">C-31</span>
+        <span class="qa-q">移位和乘除 2 的幂是什么关系？对负数右移安全吗？</span>
+        <span class="qa-meta">Lecture 10</span>
+      </summary>
+      <div class="qa-a">
+        <p><code>x &lt;&lt; N</code> 相当于 <code>x * 2^N</code>，<code>x &gt;&gt; N</code> 相当于 <code>x / 2^N</code>（无符号数时精确成立）。</p>
+        <p><strong>对负数不安全</strong>：有符号负数右移时，最高位补 0 还是补 1 由实现决定（算术移位 vs 逻辑移位），
+          结果可能随机器不同。课件的原话就是 "a negative value may be machine dependent and should be avoided"。</p>
+        <p>另外，移位位数<strong>不能大于等于类型的宽度</strong>（比如对 32 位 int 移 32 位），那是未定义行为。</p>
+      </div>
+    </details>
+
+    <!-- ============================================================ -->
+    <h2 id="t6"><span class="sec-num">06</span>链表与复杂度
+      <label class="track" style="vertical-align:middle;margin-left:12px"><input type="checkbox" data-track="c-6">已复习本组</label>
+    </h2>
+
+    <details class="qa" id="c32">
+      <summary>
+        <span class="qa-id">C-32</span>
+        <span class="qa-q">链表和数组的复杂度对比，各自的优势场景？</span>
+        <span class="qa-meta">Lecture 11/12 · 几乎年年考</span>
+      </summary>
+      <div class="qa-a">
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>操作</th><th>数组</th><th>链表</th></tr></thead>
+            <tbody>
+              <tr><td>访问第 i 个</td><td><strong>O(1)</strong></td><td>最好 O(1)，平均/最坏 <strong>O(n)</strong></td></tr>
+              <tr><td>插入/删除</td><td>最好 O(1)（尾部），平均/最坏 O(n)（移动元素）</td><td>已知位置 O(1)；从头找 O(n)</td></tr>
+              <tr><td>内存</td><td>大小固定，可能浪费</td><td>每个节点多一个指针开销，按需增长</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>数组赢在随机访问</strong>（下标直接算地址）和缓存友好；
+          <strong>链表赢在动态增长和中间插入/删除</strong>（不需要搬动整块数据）。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c33">
+      <summary>
+        <span class="qa-id">C-33</span>
+        <span class="qa-q">用双向链表能把 <code>Search_City()</code> 的时间复杂度降下来吗？</span>
+        <span class="qa-meta">2024 Q4(g) · 2 分</span>
+      </summary>
+      <div class="qa-a">
+        <p><strong>不能，仍然是 O(n)。</strong></p>
+        <p>双向链表多出来的 <code>prev</code> 只让你能<strong>从尾往前</strong>走，或者从某个已知节点往回退。
+          但查找时你并没有"目标在哪里"的信息，还是得一个节点一个节点地比较——最坏情况要看遍所有节点。
+          两个方向各看一遍，复杂度还是线性。</p>
+        <p>它能改善的是"已知某节点，要删它/往前找它前驱"这类操作（从 O(n) 降到 O(1)），
+          不是"从一堆数据里找某个值"。</p>
+        <div class="qa-hint"><b>答满要点：</b>① 不能；② 原因是仍然要逐个比较；③ 双向链表改善的是反向遍历/删除，不是查找。</div>
+      </div>
+    </details>
+
+    <details class="qa" id="c34">
+      <summary>
+        <span class="qa-id">C-34</span>
+        <span class="qa-q">如果按"城市编号"查找，且已知链表的中点，怎么降低复杂度？</span>
+        <span class="qa-meta">2024 Q4(h) · 2 分</span>
+      </summary>
+      <div class="qa-a">
+        <p>前提是链表<strong>已按城市编号有序</strong>。这时可以用<strong>二分查找（binary search）</strong>：
+          取中点比较，比目标大就往左半段的中点的方向走，小就往右半段走，每次砍掉一半 → <strong>O(log n)</strong>。</p>
+        <p>难点在于单链表不能随机访问中点，所以需要额外的能力：<strong>已知中点</strong>（跳跃指针/skip list）
+          或把它建成双向链表 + 中间指针，才能 O(1) 到达各段中点。</p>
+        <p>对比：课件里提到链表上的二分查找若无法直接取中点，仍要 O(n) 走到中点，整体退化成 O(n)。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c35">
+      <summary>
+        <span class="qa-id">C-35</span>
+        <span class="qa-q">数据变成几千条记录，怎么改进才能减少查找时间？</span>
+        <span class="qa-meta">2025 Q4(g) · 2 分</span>
+      </summary>
+      <div class="qa-a">
+        <p><strong>思路：把"线性扫描"换成"直接定位"。</strong>任选一个写清楚就行：</p>
+        <ul>
+          <li><strong>哈希表（hash table）</strong>：用 ID 算出槽位，平均 <strong>O(1)</strong> 直接找到记录。
+            需要一个哈希函数和处理冲突（链地址法）。</li>
+          <li><strong>有序数组 + 二分查找</strong>：O(log n)，实现最简单，但插入要挪元素。</li>
+          <li><strong>二叉搜索树 / B 树 / 平衡树</strong>：O(log n)，插入删除也快，适合频繁增删。</li>
+          <li><strong>建索引</strong>：另存一张"ID → 节点指针"的表，查表定位后再去链表取数据。</li>
+        </ul>
+        <p>为什么有用：线性查找要把 n 条记录全看一遍；上述结构能利用 key 的<strong>顺序性或可计算性</strong>，一次砍掉大部分候选。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c36">
+      <summary>
+        <span class="qa-id">C-36</span>
+        <span class="qa-q">为什么数组按下标访问是 O(1)，链表却是 O(n)？</span>
+        <span class="qa-meta">Lecture 11</span>
+      </summary>
+      <div class="qa-a">
+        <p>数组是<strong>连续内存</strong>，元素大小固定，所以第 i 个元素的地址就是
+          <code>base + i * sizeof(T)</code> —— 一次乘加就能算出来，<strong>与 n 无关</strong>。</p>
+        <p>链表的节点分散在堆上，节点之间只有指针相连，<strong>没有任何算术关系</strong>能把"第 i 个"直接算出来。
+          只能从 head 开始，沿 <code>next</code> 走 i 次。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c37">
+      <summary>
+        <span class="qa-id">C-37</span>
+        <span class="qa-q">反转链表为什么能在 O(n) 时间内、O(1) 额外空间完成？</span>
+        <span class="qa-meta">Lab 5</span>
+      </summary>
+      <div class="qa-a">
+        <p>因为只需要<strong>改指针的方向</strong>，不需要移动或复制任何数据。</p>
+        <p>三个指针 <code>prev</code>、<code>cur</code>、<code>next</code> 就够了：每一步先把 <code>next</code> 存下来（否则断链），
+          再把 <code>cur-&gt;next</code> 指向 <code>prev</code>，然后两个指针一起前进。每个节点访问一次 → O(n)；
+          只用三个指针变量 → O(1) 空间。</p>
+        <p>前提：必须<strong>先保存 next 再改 next</strong>，顺序反了就找不回后面的节点。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c38">
+      <summary>
+        <span class="qa-id">C-38</span>
+        <span class="qa-q">合并两个有序链表为什么是 O(n+m)？</span>
+        <span class="qa-meta">Lab 5</span>
+      </summary>
+      <div class="qa-a">
+        <p>两个链表都已经有序，所以<strong>每一步只需要比较两个当前头节点</strong>，较小的那个一定是结果里的下一个元素——
+          不用回头、不用排序。</p>
+        <p>每个节点被取一次就挂到结果链上，从此不再访问，总共 n+m 次操作 → O(n+m)。
+          这比"合并后再排序"的 O((n+m)log(n+m)) 更快。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c39">
+      <summary>
+        <span class="qa-id">C-39</span>
+        <span class="qa-q">单链表、循环链表、双向链表各有什么特点？什么时候用双向？</span>
+        <span class="qa-meta">Lecture 11</span>
+      </summary>
+      <div class="qa-a">
+        <ul>
+          <li><strong>单链表</strong>：一个起点，只能往前；尾节点的 next 为 NULL。</li>
+          <li><strong>循环链表</strong>：尾节点的 next 指回第一个节点，可以无限循环遍历，适合轮转调度/约瑟夫环。</li>
+          <li><strong>双向链表</strong>：每个节点有 <code>prev</code> 和 <code>next</code>，有 head 和 tail 两个起点，能双向遍历。</li>
+        </ul>
+        <p>用双向的场合：需要<strong>反向遍历</strong>、需要<strong>O(1) 删除已知节点</strong>（不用再找前驱）、
+          需要从尾部操作（LRU 缓存、浏览器前进后退）。代价是每个节点多一个指针、插入删除要维护两个方向，容易写错。</p>
+      </div>
+    </details>
+
+    <!-- ============================================================ -->
+    <h2 id="t7"><span class="sec-num">07</span>函数与程序结构
+      <label class="track" style="vertical-align:middle;margin-left:12px"><input type="checkbox" data-track="c-7">已复习本组</label>
+    </h2>
+
+    <details class="qa" id="c40">
+      <summary>
+        <span class="qa-id">C-40</span>
+        <span class="qa-q">函数原型（声明）有什么作用？不写会怎样？</span>
+        <span class="qa-meta">Lecture 5 / Lab 1</span>
+      </summary>
+      <div class="qa-a">
+        <p>编译器<strong>从上往下</strong>读代码。遇到 <code>main</code> 里调用 <code>factorial(x)</code> 时，
+          如果还没见过这个函数，它就不知道该函数的参数类型和返回类型，只能按老规矩"猜"（隐式声明返回 int）。</p>
+        <p>原型就是提前告诉编译器："有这么个函数，收 int，返回 int"。写在 <code>main</code> 之前，末尾加分号，没有函数体。</p>
+        <p>不写的后果：如果定义在后面且返回类型不是 int（比如 double），编译器会按 int 处理返回值 → 结果被截断/错误；
+          参数类型不匹配也不会被检查出来。现代 C 直接报错或警告。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c41">
+      <summary>
+        <span class="qa-id">C-41</span>
+        <span class="qa-q"><code>static</code> 局部变量和普通局部变量有什么区别？</span>
+        <span class="qa-meta">Lecture 5（课堂 quiz）</span>
+      </summary>
+      <div class="qa-a">
+        <p>普通局部变量：每次进入函数<strong>重新创建</strong>、重新初始化，函数返回就销毁。</p>
+        <p><code>static</code> 局部变量：<strong>只在程序开始时初始化一次</strong>，之后一直活在内存里（放在静态存储区），
+          函数返回也不销毁，下次进来还是上次的值。但它<strong>名字的作用域仍然只在这个函数内</strong>，外面访问不到。</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 课堂那道题</span></div>
+<pre><code>void func1(void)
+{
+    int a = 1;
+    static int b = 100;
+
+    printf("a:%d,b:%d ; ", a++, b++);
+}
+
+/* 调用三次：
+ * a:1,b:100 ; a:1,b:101 ; a:1,b:102 ;
+ */</code></pre>
+        </div>
+        <p>a 每次都从 1 开始（所以永远打印 1），b 会一直累加。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c42">
+      <summary>
+        <span class="qa-id">C-42</span>
+        <span class="qa-q">全局变量和局部变量的作用域、生命周期有什么不同？</span>
+        <span class="qa-meta">Lecture 5</span>
+      </summary>
+      <div class="qa-a">
+        <ul>
+          <li><strong>全局变量</strong>：定义在所有函数之外，<strong>整个文件（及 extern 的其他文件）可见</strong>，
+            程序开始到结束都活着，默认初始化为 0。</li>
+          <li><strong>局部变量</strong>：定义在 <code>{ }</code> 里，只在那个块内可见，进入块时创建、离开时销毁，
+            <strong>不会自动清零</strong>（值是随机的）。</li>
+          <li>同名时，内层屏蔽外层（shadowing）。</li>
+        </ul>
+        <p>全局变量用得越少越好：它让函数之间产生隐藏耦合，也让并发/调试变难。用参数和返回值传数据更清楚。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c43">
+      <summary>
+        <span class="qa-id">C-43</span>
+        <span class="qa-q">递归和迭代怎么选？递归为什么慢？</span>
+        <span class="qa-meta">Lecture 5</span>
+      </summary>
+      <div class="qa-a">
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th></th><th>迭代（循环）</th><th>递归</th></tr></thead>
+            <tbody>
+              <tr><td>控制</td><td>循环条件</td><td>if 判断 base case</td></tr>
+              <tr><td>终止</td><td>循环结束条件</td><td>base case</td></tr>
+              <tr><td>可能无限吗</td><td>会（死循环）</td><td>会（栈溢出）</td></tr>
+              <tr><td>性能</td><td>好</td><td>差：每次调用都要压栈、复制参数、分配局部变量</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>递归的价值在<strong>可读性</strong>：树遍历、汉诺塔、分治这些问题用递归写出来几乎是数学定义本身，
+          硬改成迭代反而容易错。工程上"能迭代就迭代，除非递归更清楚"。</p>
+        <p>递归必须有 base case，否则无限递归直到栈溢出（stack overflow）。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c44">
+      <summary>
+        <span class="qa-id">C-44</span>
+        <span class="qa-q">头文件保护（include guard）是什么？为什么需要？</span>
+        <span class="qa-meta">Lab 3 / Lab 4</span>
+      </summary>
+      <div class="qa-a">
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 标准写法</span></div>
+<pre><code>#ifndef PARCEL_H
+#define PARCEL_H
+
+/* 常量、类型、函数原型 */
+
+#endif</code></pre>
+        </div>
+        <p>第一次包含时 <code>PARCEL_H</code> 还没定义，所以内容被处理，<code>#define</code> 把它标记为已定义；
+          第二次包含时条件为假，整段被跳过。</p>
+        <p>为什么需要：一个头文件可能被间接包含多次（比如 <code>main.c</code> 既直接包含 <code>parcel.h</code>，
+          又通过 <code>util.h</code> 间接包含）。没有保护，<code>struct Parcel</code> 会被定义两次，编译器报"重复定义"。</p>
+        <p>注意两个 guard 名字必须一致，且每个头文件用<strong>自己独立</strong>的名字。指令末尾<strong>不加分号</strong>。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c45">
+      <summary>
+        <span class="qa-id">C-45</span>
+        <span class="qa-q"><code>#include &lt;x.h&gt;</code> 和 <code>#include "x.h"</code> 有什么区别？.h 和 .c 怎么分工？</span>
+        <span class="qa-meta">Lecture 1 / Lab 3</span>
+      </summary>
+      <div class="qa-a">
+        <p>尖括号告诉预处理器去<strong>系统/标准库的目录</strong>找；双引号先在<strong>当前源文件所在目录</strong>找，找不到再去系统目录。
+          所以标准库用 <code>&lt;&gt;</code>，自己写的用 <code>""</code>。</p>
+        <p>分工：<code>.h</code> 放<strong>声明</strong>（常量宏、类型定义、函数原型），<code>.c</code> 放<strong>实现</strong>（函数体、全局变量定义）。
+          每个用到接口的 <code>.c</code> 都 <code>#include</code> 对应的 <code>.h</code>，编译器才能检查声明与定义是否一致。</p>
+        <p>不要把函数体写进头文件，也不要把 <code>.c</code> <code>#include</code> 进来（会导致重复定义）。</p>
+      </div>
+    </details>
+
+    <!-- ============================================================ -->
+    <h2 id="t8"><span class="sec-num">08</span>输入输出与文件
+      <label class="track" style="vertical-align:middle;margin-left:12px"><input type="checkbox" data-track="c-8">已复习本组</label>
+    </h2>
+
+    <details class="qa" id="c46">
+      <summary>
+        <span class="qa-id">C-46</span>
+        <span class="qa-q"><code>scanf("%s")</code> 和 <code>fgets</code> 读字符串有什么区别？</span>
+        <span class="qa-meta">Lab 3 · 常考</span>
+      </summary>
+      <div class="qa-a">
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th></th><th><code>scanf("%s", s)</code></th><th><code>fgets(s, size, stdin)</code></th></tr></thead>
+            <tbody>
+              <tr><td>空格</td><td>遇到空白就停，<strong>读不到空格</strong></td><td>保留空格</td></tr>
+              <tr><td>换行</td><td>留在缓冲区里，下次还会读到</td><td><strong>存进数组</strong>（如果放得下）</td></tr>
+              <tr><td>长度限制</td><td>裸 <code>%s</code> 没有限制，会溢出</td><td>最多 <code>size - 1</code> 个字符</td></tr>
+              <tr><td>成功判断</td><td>返回赋值个数 == 1</td><td>返回非 NULL</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>只读一个单词用 <code>scanf("%39s", word)</code>；读姓名、地址这种含空格的一整行必须用 <code>fgets</code>。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c47">
+      <summary>
+        <span class="qa-id">C-47</span>
+        <span class="qa-q">为什么 <code>scanf("%d")</code> 之后的 <code>scanf("%c")</code> 会读到一个空字符/换行？</span>
+        <span class="qa-meta">Lecture 2 / Lab 3</span>
+      </summary>
+      <div class="qa-a">
+        <p>输入是<strong>按行缓冲</strong>的：你敲 "50<kbd>Enter</kbd>"，缓冲区里实际是 <code>'5' '0' '\n'</code>。
+          <code>%d</code> 只取走 <code>50</code>，<strong>把 <code>'\n'</code> 留在缓冲区</strong>。
+          下一次 <code>%c</code> 不做任何跳过，直接取走这个 <code>'\n'</code>，看起来就像"没等我输入"。</p>
+        <p>三种修法：① <code>scanf(" %c", &amp;c)</code>（格式串前加空格，跳过空白）；
+          ② <code>getchar()</code> 先吃掉那个换行；
+          ③ 整行用 <code>fgets</code> 读再用 <code>sscanf</code> 解析（Lab 3 推荐）。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c48">
+      <summary>
+        <span class="qa-id">C-48</span>
+        <span class="qa-q"><code>fopen</code> 的 <code>"r"</code>、<code>"w"</code>、<code>"a"</code> 有什么区别？</span>
+        <span class="qa-meta">Lecture 12</span>
+      </summary>
+      <div class="qa-a">
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>模式</th><th>能做什么</th><th>文件已存在</th><th>文件不存在</th></tr></thead>
+            <tbody>
+              <tr><td><code>"r"</code></td><td>读</td><td>从头读</td><td><strong>返回 NULL</strong></td></tr>
+              <tr><td><code>"w"</code></td><td>写</td><td><strong>先清空</strong>再写</td><td>新建</td></tr>
+              <tr><td><code>"a"</code></td><td>追加</td><td>从末尾写</td><td>新建</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>加 <code>b</code>（如 <code>"wb"</code>）是二进制模式，写字节流时用。<code>"w"</code> 会清空文件这一点最容易出事——
+          想保留原内容必须用 <code>"a"</code>。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c49">
+      <summary>
+        <span class="qa-id">C-49</span>
+        <span class="qa-q">为什么 <code>while (!feof(f))</code> 会多处理一次？</span>
+        <span class="qa-meta">Lecture 12 · 高频简答</span>
+      </summary>
+      <div class="qa-a">
+        <p><code>feof</code> 不是"下一个是文件尾吗"，而是"<strong>上一次读操作是不是因为碰到文件尾而失败</strong>后才置位的标志"。</p>
+        <p>所以读到最后一个数据时，还没发生失败，<code>feof</code> 仍为假 → 循环再进一次 → 这次 <code>fscanf</code> 失败，
+          但循环体已经执行了（打印了上次的旧值或垃圾值）→ 下一轮 <code>feof</code> 才为真、退出。</p>
+        <p>可靠写法：<strong>用读取函数的返回值判断</strong>，例如 <code>while (fscanf(f, "%d %d", &amp;id, &amp;score) == 2)</code>
+          或 <code>while (fgets(buf, size, f) != NULL)</code>。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c50">
+      <summary>
+        <span class="qa-id">C-50</span>
+        <span class="qa-q">为什么必须 <code>fclose</code>？不关会怎样？</span>
+        <span class="qa-meta">Lecture 12</span>
+      </summary>
+      <div class="qa-a">
+        <p>因为文件流是<strong>带缓冲</strong>的：<code>fprintf</code> 只是把数据写进内存里的缓冲区，
+          真正写盘要等缓冲区满或 <code>fclose</code>/<code>fflush</code>。不关闭，最后一部分数据可能永远丢在缓冲区里
+          （程序崩溃时也会丢）。</p>
+        <p>另外操作系统对同时打开的文件数有限制，泄漏句柄会导致后续 <code>fopen</code> 失败；文件被占用时别的程序也打不开。</p>
+        <p>所以：每个 <code>fopen</code> 都要有对应的 <code>fclose</code>，包括提前返回的错误分支。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c51">
+      <summary>
+        <span class="qa-id">C-51</span>
+        <span class="qa-q">从 .c 源文件到可执行程序，中间经历了哪几步？</span>
+        <span class="qa-meta">Lecture 1/2</span>
+      </summary>
+      <div class="qa-a">
+        <ol>
+          <li><strong>预处理（preprocessor）</strong>：处理 <code>#include</code>（把文件内容粘进来）、
+            <code>#define</code>（文本替换）、条件编译、删注释，得到纯 C 代码。</li>
+          <li><strong>编译（compiler）</strong>：把源文件翻译成<strong>汇编</strong>，再汇编成<strong>目标文件 <code>.o</code></strong>
+            （机器码 + 符号表，还没有具体地址）。</li>
+          <li><strong>链接（linker）</strong>：把多个 <code>.o</code> 和标准库（如 <code>printf</code> 的实现）拼成
+            <strong>一个可执行文件</strong>，此时才确定各函数/变量的地址。</li>
+          <li><strong>运行</strong>：操作系统加载可执行文件，从 <code>main</code> 开始执行。</li>
+        </ol>
+        <p>所以"undefined reference"是链接错误（函数只有声明没实现），"syntax error"是编译错误——
+          看到报错信息就知道问题出在哪一步。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c52">
+      <summary>
+        <span class="qa-id">C-52</span>
+        <span class="qa-q">为什么 C 需要编译器，而机器只懂机器码？C 算"高层"还是"中层"语言？</span>
+        <span class="qa-meta">Lecture 1</span>
+      </summary>
+      <div class="qa-a">
+        <p>硬件只认<strong>二进制指令（机器码）</strong>。汇编语言用助记符一一对应机器指令，需要<strong>汇编器</strong>翻译；
+          高层语言（C、C++、Java）用接近人类的抽象（变量、函数、结构体），需要<strong>编译器</strong>翻译成机器码。</p>
+        <p>C 常被称作"<strong>中层语言</strong>"或"高级语言里的低级语言"：它有抽象（函数、结构体、类型），
+          但又能直接操作内存地址、做位运算、精确控制数据类型大小——这些是 Python/Java 做不到的。
+          所以操作系统内核（UNIX、Linux、Windows 关键部分）都用 C 写。</p>
+      </div>
+    </details>
+
+
+    <!-- ============================================================ -->
+    <h2 id="t9"><span class="sec-num">09</span>延伸：材料之外
+      <label class="track" style="vertical-align:middle;margin-left:12px"><input type="checkbox" data-track="c-9">已复习本组</label>
+    </h2>
+    <p style="font-size:15px;color:var(--ink-2)">
+      下面这 10 个不在今年讲义里，但是 C 语言课常用的"为什么"题：有的在教科书上，
+      有的老师上课随口提过。考不考看运气，答不上来会很显眼，所以值得花十分钟过一遍。
+    </p>
+
+    <details class="qa" id="c53">
+      <summary>
+        <span class="qa-id">C-53</span>
+        <span class="qa-q"><code>sizeof</code> 是函数吗？<code>sizeof('a')</code> 等于多少？</span>
+        <span class="qa-meta">延伸 · 运算符</span>
+      </summary>
+      <div class="qa-a">
+        <p><strong>是运算符，不是函数。</strong>所以 <code>sizeof(int)</code> 和 <code>sizeof x</code>（不加括号）都合法——
+          只有函数调用才强制要求括号。它在<strong>编译期</strong>就算出结果，运行时没有开销。</p>
+        <p>三个容易答错的值：</p>
+        <ul>
+          <li><code>sizeof('a')</code> 等于 <strong>4</strong>（等于 <code>sizeof(int)</code>），<strong>不是 1</strong>。
+            因为 C 里字符常量的类型是 <code>int</code>；只有 C++ 才把 <code>'a'</code> 当 <code>char</code>。</li>
+          <li><code>sizeof("abc")</code> 等于 <strong>4</strong>，因为要把结尾的 <code>'\0'</code> 算进去。</li>
+          <li><code>sizeof(a)</code> 在数组定义处是整个数组的字节数，但传进函数后只剩 4 或 8 —— 参数已经退化成指针。</li>
+        </ul>
+        <div class="qa-hint"><b>加分一句：</b><code>sizeof</code> 的结果类型是 <code>size_t</code>（无符号），和 <code>int</code> 混着比较时负数会变成很大的正数，见 C-57。</div>
+      </div>
+    </details>
+
+    <details class="qa" id="c54">
+      <summary>
+        <span class="qa-id">C-54</span>
+        <span class="qa-q"><code>#define</code> 和 <code>const</code> 都能定义常量，有什么区别？</span>
+        <span class="qa-meta">延伸 · 预处理</span>
+      </summary>
+      <div class="qa-a">
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th></th><th><code>#define</code></th><th><code>const</code></th></tr></thead>
+            <tbody>
+              <tr><td>处理阶段</td><td>预处理，纯文本替换</td><td>编译，真正的只读变量</td></tr>
+              <tr><td>有类型吗</td><td>没有</td><td>有</td></tr>
+              <tr><td>作用域</td><td>从定义到文件末尾，无块作用域</td><td>遵守 <code>{ }</code> 块作用域</td></tr>
+              <tr><td>类型检查</td><td>不做</td><td>做</td></tr>
+              <tr><td>调试器可见</td><td>不可见（已经被替换掉）</td><td>可见</td></tr>
+              <tr><td>能做条件编译</td><td>能（<code>#if</code>）</td><td>不能</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>两个实践细节，考试常拿来当"找错"的材料：</p>
+        <ul>
+          <li>宏<b>末尾不要加分号</b>：<code>#define N 10;</code> 会让 <code>int a[N]</code> 展开成 <code>int a[10;]</code>，直接语法错误。</li>
+          <li>带参数的宏<b>每个参数都要加括号</b>：<code>#define SQ(x) ((x)*(x))</code>。少写括号时，<code>SQ(a+1)</code> 会展开成 <code>a+1*a+1</code>。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa" id="c55">
+      <summary>
+        <span class="qa-id">C-55</span>
+        <span class="qa-q"><code>static</code> 修饰全局变量和函数是什么意思？</span>
+        <span class="qa-meta">延伸 · 链接属性</span>
+      </summary>
+      <div class="qa-a">
+        <p><code>static</code> 有两个完全不同的含义，别混：</p>
+        <ul>
+          <li>修饰<b>局部变量</b>：延长生命周期，只初始化一次（见 <a href="#c41">C-41</a>）。</li>
+          <li>修饰<b>全局变量 / 函数</b>：把链接属性从 external 改成 <strong>internal</strong>，
+            意思是"<strong>只在本文件可见</strong>"。</li>
+        </ul>
+        <p>效果：别的 <code>.c</code> 文件即使写 <code>extern</code> 也找不到它；两个文件里可以各有一个同名的 <code>static</code> 函数，
+          完全互不冲突。</p>
+        <p><strong>什么时候用：</strong>多文件项目里，只在本文件内部使用的辅助函数都该加 <code>static</code>——
+          一是避免命名冲突，二是告诉读代码的人"这是内部实现，不是对外接口"。
+          Lab 3、Lab 4 里 <code>util.c</code> 的那些小工具函数就是这个角色。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c56">
+      <summary>
+        <span class="qa-id">C-56</span>
+        <span class="qa-q">写链表时为什么总要 <code>typedef struct</code>？少写会怎样？</span>
+        <span class="qa-meta">延伸 · typedef</span>
+      </summary>
+      <div class="qa-a">
+        <p>因为 C 里 <code>struct</code> 的<b>标签名</b>和普通类型名在<strong>两个不同的命名空间</strong>。
+          写了 <code>struct Node { int data; };</code> 之后，你只能写 <code>struct Node p;</code>；
+          直接写 <code>Node p;</code> 编译器会说"未知类型"。</p>
+        <p><code>typedef</code> 就是给类型起外号：</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 两种写法</span></div>
+<pre><code>/* 写法一：不 typedef，每次都要带 struct */
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+struct Node *head;
+
+/* 写法二：typedef，之后可以直接写 Node */
+typedef struct Node
+{
+    int data;
+    struct Node *next;    /* 这里仍要写 struct Node */
+} Node;
+
+Node *head;</code></pre>
+        </div>
+        <p>注意写法二里那个细节：<code>next</code> 的声明<strong>必须写 <code>struct Node *</code></strong>，
+          因为此时 <code>Node</code> 这个别名还没生效。这是 typedef 链表最常见的扣分点。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c57">
+      <summary>
+        <span class="qa-id">C-57</span>
+        <span class="qa-q">有符号数和无符号数混着用会出什么问题？</span>
+        <span class="qa-meta">延伸 · 隐式转换</span>
+      </summary>
+      <div class="qa-a">
+        <p>当 <code>int</code> 和 <code>unsigned</code> 出现在同一个表达式里，C 会把 <code>int</code>
+          <strong>转成 unsigned</strong>。于是负数会变成一个很大的正数。</p>
+        <p>经典例子：</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 反直觉的比较</span></div>
+<pre><code>int i = -1;
+
+if (i &lt; 1u)                  /* 1u 是无符号字面量 */
+{
+    printf("less\n");        /* 不会打印！ */
+}
+
+/* 因为 i 被转成 unsigned：-1 变成 4294967295 */</code></pre>
+        </div>
+        <p>更常见的事故是倒序循环：</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 死循环写法</span></div>
+<pre><code>for (unsigned i = n - 1; i &gt;= 0; i--)   /* i 永远 &gt;= 0，条件恒真 */
+{
+    printf("%d ", a[i]);                /* 而且先读了 a[-1] */
+}</code></pre>
+        </div>
+        <p><strong>结论：</strong>同一个表达式里不要混用有符号和无符号；倒序循环一律用 <code>int</code>。
+          必须混的时候显式强转，并且特别小心 0 和负数这两个边界。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c58">
+      <summary>
+        <span class="qa-id">C-58</span>
+        <span class="qa-q"><code>NULL</code>、<code>0</code>、<code>'\0'</code>、<code>'0'</code> 有什么区别？</span>
+        <span class="qa-meta">延伸 · 易混</span>
+      </summary>
+      <div class="qa-a">
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>写法</th><th>是什么</th><th>值</th><th>用在哪</th></tr></thead>
+            <tbody>
+              <tr><td><code>NULL</code></td><td>空指针常量（标准库的宏）</td><td>0</td><td>指针：判断 <code>malloc</code>/<code>fopen</code> 是否失败</td></tr>
+              <tr><td><code>0</code></td><td>整数零</td><td>0</td><td>任何整数场合</td></tr>
+              <tr><td><code>'\0'</code></td><td>空字符（字符常量）</td><td>0</td><td>字符串的结束标记</td></tr>
+              <tr><td><code>'0'</code></td><td>数字字符 '0'</td><td><strong>48</strong></td><td>字符，不是数字零！</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>最容易错的一行：</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 一字之差</span></div>
+<pre><code>if (str[i] == 0)      /* 判断字符串是否结束（等价 '\0'） */
+if (str[i] == '0')    /* 判断这个字符是不是数字 0（值是 48） */</code></pre>
+        </div>
+        <p>另外：<code>NULL</code> 只能用在指针上。把 <code>NULL</code> 赋给 <code>int</code> 当"零"用，
+          很多编译器只是警告，但语义已经错了。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c59">
+      <summary>
+        <span class="qa-id">C-59</span>
+        <span class="qa-q">编译错误、运行时错误、逻辑错误怎么区分？</span>
+        <span class="qa-meta">延伸 · 调试</span>
+      </summary>
+      <div class="qa-a">
+        <p>考试爱问"这段代码错在哪一类"，因为三类错误的<strong>发现时机</strong>和<strong>排查手段</strong>完全不同：</p>
+        <ul>
+          <li><strong>编译错误</strong>：语法错、类型不匹配、用了未声明的变量 → 编译器直接拒绝，
+            <strong>不生成可执行文件</strong>。最容易修。</li>
+          <li><strong>链接错误</strong>：编译过了，但链接器报 <code>undefined reference</code> ——
+            通常是只写了原型没写定义，或者编译时漏了某个 <code>.c</code> 文件。</li>
+          <li><strong>运行时错误</strong>：程序跑起来才炸 —— 段错误、除以 0、栈溢出、数组越界
+            （越界常常不报错，只是结果变得莫名其妙）。</li>
+          <li><strong>逻辑错误</strong>：能编译、能运行、不崩溃，<strong>但结果不对</strong>。
+            比如 if 后多一个分号、<code>=</code> 写成 <code>==</code>、整数除法丢掉小数。
+            <strong>这就是本课"找错题"最爱考的那一类。</strong></li>
+        </ul>
+        <p>一句话总结：编译器只能抓前两类，后两类只能靠人和测试。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c60">
+      <summary>
+        <span class="qa-id">C-60</span>
+        <span class="qa-q"><code>int main</code> 的返回值到底有什么用？</span>
+        <span class="qa-meta">延伸 · 程序接口</span>
+      </summary>
+      <div class="qa-a">
+        <p>返回值是给<strong>操作系统</strong>看的退出码：<strong>0 表示成功</strong>，非 0 表示失败
+          （具体数字由程序自己约定）。它有三个实际用处：</p>
+        <ul>
+          <li>命令行里用 <code>echo $?</code>（Windows 是 <code>echo %errorlevel%</code>）看上一条命令是否成功；</li>
+          <li>脚本和 Makefile 靠它决定要不要继续往下执行；</li>
+          <li>自动评测系统（CodeGrade、各种 OJ）靠它判断程序有没有正常结束。</li>
+        </ul>
+        <p>这就是为什么真题里反复出现"print an error message and <strong>return 1</strong>"——
+          不能只打印错误就完事，要真的把"失败"这个信号传出去。</p>
+        <p>另外：标准写法只有 <code>int main(void)</code> 和 <code>int main(int argc, char *argv[])</code>；
+          <code>void main</code> 不是标准 C，别写。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c61">
+      <summary>
+        <span class="qa-id">C-61</span>
+        <span class="qa-q">为什么浮点数不能用 <code>==</code> 判断相等？</span>
+        <span class="qa-meta">延伸 · 精度</span>
+      </summary>
+      <div class="qa-a">
+        <p>因为二进制无法精确表示 0.1、0.2 这类十进制小数，浮点运算必然带<strong>舍入误差</strong>。
+          经典结果：<code>0.1 + 0.2</code> 不等于 <code>0.3</code>，而是 <code>0.30000000000000004</code>。</p>
+        <p>正确写法是判断"差得够不够近"：</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 浮点比较</span></div>
+<pre><code>#include &lt;math.h&gt;
+
+/* 不要写 if (a == b) */
+if (fabs(a - b) &lt; 1e-9)
+{
+    printf("almost equal\n");
+}</code></pre>
+        </div>
+        <p>同理两条：不要用浮点做循环计数器（<code>for (double x = 0; x != 1.0; x += 0.1)</code>
+          可能永远到不了 1.0）；也不要用浮点当数组下标。</p>
+      </div>
+    </details>
+
+    <details class="qa" id="c62">
+      <summary>
+        <span class="qa-id">C-62</span>
+        <span class="qa-q"><code>break</code>、<code>continue</code>、<code>return</code>、<code>exit()</code> 各管到哪一层？</span>
+        <span class="qa-meta">延伸 · 控制流</span>
+      </summary>
+      <div class="qa-a">
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>语句</th><th>作用范围</th><th>之后发生什么</th></tr></thead>
+            <tbody>
+              <tr><td><code>break</code></td><td>当前这一层循环 / switch</td><td>跳到该结构之后继续执行</td></tr>
+              <tr><td><code>continue</code></td><td>当前这一轮循环</td><td>跳过本轮剩余语句，进入下一次判断</td></tr>
+              <tr><td><code>return</code></td><td>整个函数</td><td>立即返回（可带值），函数结束</td></tr>
+              <tr><td><code>exit(code)</code></td><td>整个程序</td><td>立刻结束进程，会刷新并关闭已打开的文件流</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>两个考点：</p>
+        <ul>
+          <li><code>break</code> 在 <code>switch</code> 里只跳出 switch；<code>continue</code> 放进 switch 里没有任何作用。</li>
+          <li>嵌套循环想<b>一次跳出两层</b>，有三种办法：在外层加标志变量、把内层抽成函数用 <code>return</code>、
+            用 <code>goto</code>（合法但不推荐）。</li>
+        </ul>
+      </div>
+    </details>
+
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>UESTC1005 / UESTCHN1005 · Introductory Programming · 期末复习站</span>
+    <span>材料来源：课程讲义 12 讲 · Lab 1–5 · 2023–2025 真题</span>
+    <a href="index.html">首页</a>
+    <a href="handwrite.html">手写细节</a>
+  </div>
+</footer>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

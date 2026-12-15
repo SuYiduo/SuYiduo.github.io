@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手写代码的小细节 · 自查清单 | UESTC1005</title>
+<meta name="description" content="手写 C 代码最容易犯的 40 个错误：分号、&、==、整数除法、数组越界、指针、结构体、链表、文件、位运算，以及交卷前 60 秒自查清单。">
+<link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function ()
+    {
+      var theme = null;
+      try
+      {
+        theme = window.localStorage.getItem("ip-theme");
+      }
+      catch (e)
+      {
+      }
+
+      if (theme !== "light")
+      {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    }());
+  </script></head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-code">1005</span>
+      <span class="brand-name">Introductory Programming<small>期末复习站</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="knowledge.html">知识点</a>
+      <a href="handwrite.html" aria-current="page">手写细节</a>
+      <a href="concepts.html">简答题</a>
+      <a href="exams.html">真题精解</a>
+      <a href="rubric.html">评分细则</a>
+      <a href="glossary.html">术语表</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-progress" title="全站复习进度">已复习 <span data-progress-global>0 / 46</span></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="layout">
+
+  <aside class="side">
+    <h2>九组细节</h2>
+    <ol>
+      <li><a href="#g1"><span class="num">01</span>标点与符号</a></li>
+      <li><a href="#g2"><span class="num">02</span>声明与类型</a></li>
+      <li><a href="#g3"><span class="num">03</span>输入输出</a></li>
+      <li><a href="#g4"><span class="num">04</span>分支与循环</a></li>
+      <li><a href="#g5"><span class="num">05</span>数组与字符串</a></li>
+      <li><a href="#g6"><span class="num">06</span>指针</a></li>
+      <li><a href="#g7"><span class="num">07</span>结构体与链表</a></li>
+      <li><a href="#g8"><span class="num">08</span>文件与位运算</a></li>
+      <li><a href="#g9"><span class="num">09</span>答题格式与策略</a></li>
+    </ol>
+    <h2>最后一步</h2>
+    <ol>
+      <li><a href="#final60">交卷前 60 秒</a></li>
+    </ol>
+  </aside>
+
+  <div>
+
+    <div class="page-head">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><span>手写细节</span></nav>
+      <h1>手写代码的小细节</h1>
+      <p class="lede">
+        期末是<strong>纸笔</strong>考试。你说"小语法错误会被忽略"——对，但那是 <code>prntf</code>
+        这种拼写；<strong>逻辑性错误一个都不会被忽略</strong>。这一页按"会在哪里丢分"组织，
+        每条都给错的样子、对的样子和原因。考前读一遍，考场上省 5 分。
+      </p>
+    </div>
+
+    <!-- ============================================================ -->
+    <section class="lecture" id="g1" data-tags="基础">
+      <div class="lecture-head">
+        <h2>标点与符号</h2>
+        <label class="track"><input type="checkbox" data-track="h-1">已复习</label>
+      </div>
+      <div class="lecture-body">
+
+        <div class="check-item">
+          <div class="check-no">01</div>
+          <div class="check-body">
+            <h4>分号是半角的 <span class="good">;</span>，不是中文输入法下的 <span class="bad">；</span></h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>printf("hi")；</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>printf("hi");</code></div>
+            </div>
+            <p>中文输入法下打出来的全角分号是一个"未知字符"，编译器直接报错。写到分号时确认输入法在英文状态。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">02</div>
+          <div class="check-body">
+            <h4>大括号必须成对，缩进按 4 空格</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错 · 少一个 }</span><code>while (x &lt; 10) { x++;</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>while (x &lt; 10) { ... }</code> 分行写</div>
+            </div>
+            <p>手写时先写 <code>{</code> 和 <code>}</code>，再把中间填进去。大括号独占一行，配 4 空格缩进，阅卷人一眼能看出块的边界。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">03</div>
+          <div class="check-body">
+            <h4>字符用单引号，字符串用双引号</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>char c = "A";</code> &nbsp;/&nbsp; <code>strcmp(s, 'abc')</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>char c = 'A';</code> &nbsp;/&nbsp; <code>strcmp(s, "abc")</code></div>
+            </div>
+            <p><code>'A'</code> 是整数（65）；<code>"A"</code> 是长度为 2 的数组（'A' 加 <code>'\0'</code>），不能赋给 char。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">04</div>
+          <div class="check-body">
+            <h4>不是每条语句都以分号结尾</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">不需要分号</span><code>#include &lt;stdio.h&gt;</code> · <code>if (a &gt; b)</code> · <code>for (...)</code> · <code>int main(void)</code></div>
+              <div class="is-good"><span class="lbl">必须有分号</span><code>int x = 0;</code> · <code>return 0;</code> · <code>struct S { int a; };</code> · <code>int f(int);</code></div>
+            </div>
+            <p>唯一容易记反的是 <strong>struct 定义结束要分号</strong>，因为它是声明，不是函数头。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">05</div>
+          <div class="check-body">
+            <h4>注释：<code>/* */</code> 不能嵌套，<code>//</code> 只到行尾</h4>
+            <p>手写时为了省事用 <code>//</code> 更安全。如果要注释掉一整段含 <code>//</code> 的代码，用 <code>/* */</code> 会出问题，直接划掉或者标"此行作废"更稳。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="lecture" id="g2" data-tags="基础 高频">
+      <div class="lecture-head">
+        <h2>声明与类型</h2>
+        <label class="track"><input type="checkbox" data-track="h-2">已复习</label>
+      </div>
+      <div class="lecture-body">
+
+        <div class="check-item">
+          <div class="check-no">06</div>
+          <div class="check-body">
+            <h4>scanf 读 double 必须用 <code>%lf</code></h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>double d; scanf("%f", &amp;d);</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>double d; scanf("%lf", &amp;d);</code></div>
+            </div>
+            <p>printf 里 <code>%f</code> 可以打 double（会提升）；但 scanf 是写内存，必须按真实字节数写，所以 double 只能用 <code>%lf</code>。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">07</div>
+          <div class="check-body">
+            <h4>格式符要跟类型对上</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>printf("%d", 3.14);</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>printf("%f", 3.14);</code></div>
+            </div>
+            <p>类型不匹配不会报错，只会打印垃圾值——这是"能编译、结果错"的典型，比编译错误更亏。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">08</div>
+          <div class="check-body">
+            <h4>两个整数相除，结果还是整数</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错 · 平均值丢小数</span><code>avg = sum / n;</code>（sum、n 都是 int）</div>
+              <div class="is-good"><span class="lbl">对</span><code>avg = (double) sum / n;</code></div>
+            </div>
+            <p>只要有一个操作数是浮点就会做浮点除法：<code>sum / 10.0</code> 也对。手写时在计算平均值、比例、百分比的地方，<strong>一定要看到强制转换或者小数常量</strong>。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">09</div>
+          <div class="check-body">
+            <h4>变量声明后一定要初始化</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>int sum; sum = sum + x;</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>int sum = 0; sum = sum + x;</code></div>
+            </div>
+            <p>局部变量不初始化里是随机值。累加器置 0、计数器置 0、最大/最小值先取第一个元素（或 <code>INT_MIN</code>）。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">10</div>
+          <div class="check-body">
+            <h4>大数用 <code>long long</code>，别用 <code>int</code> 也别用 <code>long</code></h4>
+            <p>13! = 6,227,020,800 已经超过 <code>int</code> 上限（21 亿）。课件用 <code>unsigned long long</code>。
+              注意 Windows 上 <code>long</code> 只有 32 位，学号这种十位数要用 <code>long long</code> 才稳。</p>
+            <p>顺带一个只在<strong>本机调试</strong>时才会遇到的坑：老式 MSVCRT 运行库不支持
+              <code>%lld</code> / <code>%llu</code>，gcc 会警告 <em>unknown conversion type character 'l'</em>，
+              这时要么加 <code>-D__USE_MINGW_ANSI_STDIO=1</code>，要么改用 <code>%I64d</code>。
+              课程 Lab 用的 MSYS2 UCRT64 支持 <code>%lld</code>，考试手写按 <code>%lld</code> 写就行。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">11</div>
+          <div class="check-body">
+            <h4>char 参与算术会自动变成 int</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错 · 大小写转换写错</span><code>ch = ch + 32;</code>（ch 是小写要变大写）</div>
+              <div class="is-good"><span class="lbl">对</span><code>ch = ch - 32;  /* 'a'(97) → 'A'(65) */</code></div>
+            </div>
+            <p>'A'=65、'a'=97，差 32。大写变小写是 +32，小写变大写是 −32，别弄反。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="lecture" id="g3" data-tags="基础 高频">
+      <div class="lecture-head">
+        <h2>输入输出</h2>
+        <label class="track"><input type="checkbox" data-track="h-3">已复习</label>
+      </div>
+      <div class="lecture-body">
+
+        <div class="check-item">
+          <div class="check-no">12</div>
+          <div class="check-body">
+            <h4>scanf 的变量前要加 <code>&amp;</code></h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>scanf("%d", n);</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>scanf("%d", &amp;n);</code></div>
+            </div>
+            <p>例外：数组名、字符串、已经是地址的指针变量<strong>不加</strong>&nbsp;<code>&amp;</code>（<code>scanf("%s", name)</code>、<code>scanf("%d", p)</code>）。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">13</div>
+          <div class="check-body">
+            <h4><code>%c</code> 会读到上一次留下的换行</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>scanf("%d", &amp;n); scanf("%c", &amp;c);</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>scanf("%d", &amp;n); scanf(" %c", &amp;c);</code>（格式串前加空格）</div>
+            </div>
+            <p><code>%d</code> 读完数字把 <code>\n</code> 留在了缓冲区，下一次 <code>%c</code> 直接吃掉了它。<code>" %c"</code> 里的空格表示"跳过所有空白字符"。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">14</div>
+          <div class="check-body">
+            <h4><code>%s</code> 读不到空格</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错 · 只读到 North</span><code>char name[40]; scanf("%s", name);</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>fgets(name, sizeof name, stdin);</code></div>
+            </div>
+            <p>题目说 "address（含空格）"时就必须用 <code>fgets</code>。而且 <code>fgets</code> 会把末尾的 <code>\n</code> 也存进去，需要的话手动去掉。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">15</div>
+          <div class="check-body">
+            <h4>printf 里要打印一个 <code>%</code>，要写两个</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>printf("special: @ $ ! %");</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>printf("special: @ $ ! %%");</code></div>
+            </div>
+            <p>2025 Q2(a) 要求打印"一个 % 符号"，写成 <code>%%</code>。同理要打印反斜杠写 <code>\\</code>，双引号写 <code>\"</code>。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">16</div>
+          <div class="check-body">
+            <h4>看 scanf 的返回值判断读成功没有</h4>
+            <p><code>scanf</code> 返回成功读到的项数；<code>fscanf</code> 一样。<code>scanf("%d %d", &amp;a, &amp;b) == 2</code>
+              说明两个都读到了。题目要求"输入非法就报错并 <code>return 1</code>"时，这就是最省事的判断方式。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="lecture" id="g4" data-tags="基础 高频">
+      <div class="lecture-head">
+        <h2>分支与循环</h2>
+        <label class="track"><input type="checkbox" data-track="h-4">已复习</label>
+      </div>
+      <div class="lecture-body">
+
+        <div class="check-item">
+          <div class="check-no">17</div>
+          <div class="check-body">
+            <h4><code>=</code> 是赋值，<code>==</code> 是比较</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>if (a = 5) { ... }</code>（把 5 赋给 a，条件恒真）</div>
+              <div class="is-good"><span class="lbl">对</span><code>if (a == 5) { ... }</code></div>
+            </div>
+            <p>这是 C 最著名的坑。习惯性写法：常数写左边 <code>if (5 == a)</code>，写错成 <code>=</code> 会直接编译错误（不能给常数赋值），等于让编译器帮你检查。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">18</div>
+          <div class="check-body">
+            <h4>if 条件后面不要加分号</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错 · 2024 Q2(a) 原题</span><code>if (a &gt; 5); { printf("big\n"); }</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>if (a &gt; 5) { printf("big\n"); }</code></div>
+            </div>
+            <p>分号让 if 的"函数体"变成空语句，后面的花括号成了无条件执行的块。同理会害死 <code>while</code>、<code>for</code>。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">19</div>
+          <div class="check-body">
+            <h4>循环边界差一位，全盘皆错</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错 · 越界</span><code>for (i = 0; i &lt;= n; i++) a[i] ...</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>for (i = 0; i &lt; n; i++) a[i] ...</code></div>
+            </div>
+            <p>长度 n 的数组合法下标是 0 ~ n−1。写 <code>&lt;=</code> 时问自己一句："n 这个下标存在吗？"</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">20</div>
+          <div class="check-body">
+            <h4><code>break</code> 只跳出"当前"这一层循环</h4>
+            <p>两层嵌套里，内层的 <code>break</code> 只结束内层，外层继续。要一次跳出两层，要么在外层加标志变量、要么用 <code>goto</code>、要么把内层循环抽成函数用 <code>return</code>。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">21</div>
+          <div class="check-body">
+            <h4>while / do-while 循环体里必须有"改变条件"的语句</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错 · 死循环</span><code>while (i &lt; 10) { sum += i; }</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>while (i &lt; 10) { sum += i; i++; }</code></div>
+            </div>
+            <p>用 <code>continue</code> 时特别容易踩：如果 <code>i++</code> 在 <code>continue</code> 之后，就永远执行不到。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">22</div>
+          <div class="check-body">
+            <h4><code>do-while</code> 的结尾有分号</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>} while (x &lt; 10)</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>} while (x &lt; 10);</code></div>
+            </div>
+            <p>三种循环里只有 do-while 在右括号后要求分号 —— 因为它是一个以分号结尾的语句。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="lecture" id="g5" data-tags="基础 高频">
+      <div class="lecture-head">
+        <h2>数组与字符串</h2>
+        <label class="track"><input type="checkbox" data-track="h-5">已复习</label>
+      </div>
+      <div class="lecture-body">
+
+        <div class="check-item">
+          <div class="check-no">23</div>
+          <div class="check-body">
+            <h4>下标从 0 开始，不是 1</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>a[1] ... a[n]</code> 表示全部 n 个元素</div>
+              <div class="is-good"><span class="lbl">对</span><code>a[0] ... a[n - 1]</code> 表示全部 n 个元素</div>
+            </div>
+            <p>题目里说"第 i 个"时，要自己减 1（除非常数明确说从 0 编号，比如链表的 sequence）。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">24</div>
+          <div class="check-body">
+            <h4>字符串数组的大小要含 <code>'\0'</code></h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>char code[6] = "AB1234";</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>char code[7] = "AB1234";</code></div>
+            </div>
+            <p>6 个字符 + 1 个终止符 = 7 字节。题目说"最多 50 个字符的地址"，就写 <code>char address[51];</code>。<strong>2025 Q4(a) 的评分点就在这。</strong></p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">25</div>
+          <div class="check-body">
+            <h4>比较字符串用 <code>strcmp</code>，不能用 <code>==</code></h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>if (name == "Mia")</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>if (strcmp(name, "Mia") == 0)</code></div>
+            </div>
+            <p><code>==</code> 比的是两个地址。数组名和字面量永远不会是同一个地址，所以这个条件永远是假。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">26</div>
+          <div class="check-body">
+            <h4>字符数组不能用 <code>=</code> 赋值，要用 <code>strcpy</code></h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>char s[10]; s = "abc";</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>char s[10]; strcpy(s, "abc");</code></div>
+            </div>
+            <p>数组名是常量，不能被赋值。初始化（声明时）可以写 <code>char s[10] = "abc";</code>，那是初始化不是赋值。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">27</div>
+          <div class="check-body">
+            <h4>二维数组传参，第二维必须写出来</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>void f(int a[][], int rows)</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>void f(int a[][4], int rows)</code> 或 <code>void f(int a[3][4], int rows)</code></div>
+            </div>
+            <p>编译器靠第二维算"下一行在哪"。第一维可以省。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">28</div>
+          <div class="check-body">
+            <h4><code>sizeof</code> 在函数里对数组参数无效</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>void f(int a[]) { int n = sizeof(a) / sizeof(a[0]); }</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>void f(int a[], int n)</code> 把长度单独传进来</div>
+            </div>
+            <p>形参 <code>int a[]</code> 其实是指针，<code>sizeof(a)</code> 得到 4 或 8。所以标准做法是"数组 + 长度"两个参数。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="lecture" id="g6" data-tags="进阶 高频">
+      <div class="lecture-head">
+        <h2>指针</h2>
+        <label class="track"><input type="checkbox" data-track="h-6">已复习</label>
+      </div>
+      <div class="lecture-body">
+
+        <div class="check-item">
+          <div class="check-no">29</div>
+          <div class="check-body">
+            <h4>每个指针变量都要有自己的 <code>*</code></h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>int *p, q;</code>（以为 q 也是指针）</div>
+              <div class="is-good"><span class="lbl">对</span><code>int *p, *q;</code></div>
+            </div>
+            <p><code>*</code> 属于变量名，不属于类型。这条在 2025 卷里以"改 char[] 为 char*"的形式出现过。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">30</div>
+          <div class="check-body">
+            <h4>指针不指向合法内存之前，绝不写 <code>*p</code></h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>int *p; *p = 5;</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>int x; int *p = &amp;x; *p = 5;</code></div>
+            </div>
+            <p>没地址就写 <code>int *p = NULL;</code>，解引用 NULL 同样崩。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">31</div>
+          <div class="check-body">
+            <h4>分清 <code>p</code>、<code>*p</code>、<code>&amp;p</code></h4>
+            <p>以 <code>int a = 10; int *p = &amp;a;</code> 为例：<code>p</code> 是 a 的地址，<code>*p</code> 是 a 的值（10），
+              <code>&amp;p</code> 是指针变量自己所在的地址。写函数时想清楚要传哪一个 —— 要改 <code>*p</code> 就传 <code>p</code>，
+              要改 <code>p</code> 本身（换指向）就传 <code>&amp;p</code>（二级指针）。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">32</div>
+          <div class="check-body">
+            <h4>指针算术按"元素"走，不是按字节</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">误解</span><code>p + 1</code> 就是地址加 1</div>
+              <div class="is-good"><span class="lbl">实际</span><code>p + 1</code> 前进 <code>sizeof(*p)</code> 字节</div>
+            </div>
+            <p><code>int *</code> 一次走 4 字节，<code>double *</code> 一次走 8 字节。两个指针相减得到的是<strong>相隔几个元素</strong>。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">33</div>
+          <div class="check-body">
+            <h4>不要返回局部数组/局部变量的地址</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>int *f(void) { int a[3] = {1,2,3}; return a; }</code></div>
+              <div class="is-good"><span class="lbl">对</span>用 <code>malloc</code>，或让调用者传数组进来</div>
+            </div>
+            <p>函数一返回，栈上的那块内存就作废了，返回的指针指向"别人家的数据"。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="lecture" id="g7" data-tags="进阶 高频">
+      <div class="lecture-head">
+        <h2>结构体与链表</h2>
+        <label class="track"><input type="checkbox" data-track="h-7">已复习</label>
+      </div>
+      <div class="lecture-body">
+
+        <div class="check-item">
+          <div class="check-no">34</div>
+          <div class="check-body">
+            <h4>struct 定义结尾的分号</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>struct Node { int data; struct Node *next; }</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>struct Node { int data; struct Node *next; };</code></div>
+            </div>
+            <p>漏了分号，后面所有代码都会接连报错，非常难查。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">35</div>
+          <div class="check-body">
+            <h4>变量用 <code>.</code>，指针用 <code>-&gt;</code></h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>p.data = 5;</code>（p 是 <code>struct Node *</code>）</div>
+              <div class="is-good"><span class="lbl">对</span><code>p-&gt;data = 5;</code> 或 <code>(*p).data = 5;</code></div>
+            </div>
+            <p>链表里几乎所有访问都是 <code>-&gt;</code>。<code>(*p).data</code> 的括号不能丢，因为 <code>.</code> 优先级高于 <code>*</code>。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">36</div>
+          <div class="check-body">
+            <h4>malloc 三件套：乘 sizeof、查 NULL、配对 free</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">缺东西</span><code>node = malloc(sizeof(node));</code></div>
+              <div class="is-good"><span class="lbl">完整</span><code>node = (struct Node *) malloc(sizeof(struct Node));<br>if (node == NULL) { return; }</code></div>
+            </div>
+            <p><code>malloc(sizeof(node))</code> 只申请一个指针的大小 —— 经典错误，要写 <code>sizeof(struct Node)</code>。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">37</div>
+          <div class="check-body">
+            <h4>在函数里改 head，要传二级指针或返回新 head</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错 · 改不到调用者</span><code>void clear(struct Node *head) { head = NULL; }</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>void clear(struct Node **head) { *head = NULL; }</code></div>
+            </div>
+            <p>删除第一个节点、清空链表、反转链表都会改 head，都要注意这一点。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">38</div>
+          <div class="check-body">
+            <h4>遍历时用临时指针，别动 head</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错 · head 丢了链条就断了</span><code>while (head != NULL) { printf("%d", head-&gt;data); head = head-&gt;next; }</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>struct Node *tmp = head; while (tmp != NULL) { ... tmp = tmp-&gt;next; }</code></div>
+            </div>
+            <p>这是链表题最基础的扣分点：函数结束后 head 变成 NULL，整条链就再也找不回来了。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">39</div>
+          <div class="check-body">
+            <h4>删除的顺序：先改链，再 free</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>free(cur); pre-&gt;next = cur-&gt;next;</code>（free 之后不能再用 cur）</div>
+              <div class="is-good"><span class="lbl">对</span><code>pre-&gt;next = cur-&gt;next; free(cur);</code></div>
+            </div>
+            <p>也可以先 <code>struct Node *next = cur-&gt;next;</code> 存起来再 free。总之：释放之后，那个指针上的任何字段都不能再读。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="lecture" id="g8" data-tags="进阶">
+      <div class="lecture-head">
+        <h2>文件与位运算</h2>
+        <label class="track"><input type="checkbox" data-track="h-8">已复习</label>
+      </div>
+      <div class="lecture-body">
+
+        <div class="check-item">
+          <div class="check-no">40</div>
+          <div class="check-body">
+            <h4>fopen 之后必须检查 NULL</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>FILE *f = fopen("a.txt", "r"); fscanf(f, ...);</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>if (f == NULL) { printf("open failed\n"); return 1; }</code></div>
+            </div>
+            <p>文件不存在、没权限都会返回 NULL；对 NULL 用 <code>fscanf</code> 直接崩。这是 Q4 常见的 1–2 分点。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">41</div>
+          <div class="check-body">
+            <h4>打开的文件都要 fclose</h4>
+            <p>每个 <code>fopen</code> 对应一个 <code>fclose</code>，包括提前 <code>return</code> 的错误分支（最好用统一的出口）。
+              不关闭可能丢缓冲区数据，也占系统句柄。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">42</div>
+          <div class="check-body">
+            <h4>别写 <code>while (!feof(f))</code></h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错 · 最后一行重复</span><code>while (!feof(f)) { fscanf(f, "%d", &amp;x); printf("%d\n", x); }</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>while (fscanf(f, "%d", &amp;x) == 1) { printf("%d\n", x); }</code></div>
+            </div>
+            <p><code>feof</code> 是"读取失败之后"才为真的标志，所以循环体总会多跑一次。用返回值判断最可靠。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">43</div>
+          <div class="check-body">
+            <h4><code>&amp;</code> 是位与，<code>&amp;&amp;</code> 是逻辑与</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>if (status &amp;&amp; (1 &lt;&lt; 5))</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>if (status &amp; (1 &lt;&lt; 5))</code></div>
+            </div>
+            <p><code>status &amp;&amp; 0x20</code> 只判断"两个都非 0"，永远是真；要查特定位必须用 <code>&amp;</code>。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">44</div>
+          <div class="check-body">
+            <h4>移位要加括号，并对 unsigned char 做提升</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错</span><code>x &lt;&lt; 1 + 2</code>（先算加法，变成移 3 位）</div>
+              <div class="is-good"><span class="lbl">对</span><code>(x &lt;&lt; 1) + 2</code> 或 <code>x &lt;&lt; (1 + 2)</code>（想清楚）</div>
+            </div>
+            <p>对 8 位字节做循环移位时，先提升到 <code>unsigned int</code> 再移，最后 <code>&amp; 0xFF</code> 截回 8 位；<code>k = 0</code> 要单独返回原值，避免 <code>x &gt;&gt; 8</code>（未定义行为）。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">45</div>
+          <div class="check-body">
+            <h4>查位的返回值要归一化成 0/1</h4>
+            <div class="pair">
+              <div class="is-bad"><span class="lbl">错 · 返回 32 不是 1</span><code>return status &amp; (1 &lt;&lt; 5);</code></div>
+              <div class="is-good"><span class="lbl">对</span><code>return (status &gt;&gt; 5) &amp; 1;</code></div>
+            </div>
+            <p>题目要求"是 1 返回 1，是 0 返回 0"时，得把值压成一位。写成 <code>!= 0</code> 也可以。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="lecture" id="g9" data-tags="基础">
+      <div class="lecture-head">
+        <h2>答题格式与策略</h2>
+        <label class="track"><input type="checkbox" data-track="h-9">已复习</label>
+      </div>
+      <div class="lecture-body">
+
+        <div class="check-item">
+          <div class="check-no">46</div>
+          <div class="check-body">
+            <h4>统一书写格式：4 空格缩进、大括号独占一行</h4>
+            <div class="code-block">
+              <div class="code-label"><span class="lang">C · 建议的答卷格式</span></div>
+<pre><code>int find_max(int a[], int n)
+{
+    int i;
+    int max = a[0];
+
+    for (i = 1; i &lt; n; i++)
+    {
+        if (a[i] &gt; max)
+        {
+            max = a[i];
+        }
+    }
+
+    return max;
+}</code></pre>
+            </div>
+            <p>好处很实际：阅卷人扫一眼就能定位你的循环和 return；你自己检查时也容易发现少一个大括号。全卷统一，别一题一种风格。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">47</div>
+          <div class="check-body">
+            <h4>先写函数框架，再填逻辑</h4>
+            <p>题目常给"补全函数体"，答题时<strong>先把函数头抄一遍</strong>（返回类型、参数一个都不能改），
+              再写 <code>{ }</code>，再写 <code>return</code>，最后填中间。这样即使时间不够，也能拿到框架分。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">48</div>
+          <div class="check-body">
+            <h4>关键步骤写一行注释，思路要"说出来"</h4>
+            <p>真题明确要求 "Use appropriate comments for documentation and clearly explain your reasoning"。
+              写三行注释就够：这段在做什么、循环变量代表什么、边界为什么不越界。
+              注释是<strong>唯一能让阅卷人看见你思路</strong>的东西，尤其在代码有笔误时能救分。</p>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-no">49</div>
+          <div class="check-body">
+            <h4>分值决定投入：2 分的解释题别写成一页</h4>
+            <p>时间分配建议：4 题 × 25 分 / 120 分钟 ≈ 每题 30 分钟。若某小问只有 2 分，
+              写两句结论就走；8–10 分的代码题才值得慢下来检查边界。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="lecture" id="final60">
+      <div class="lecture-head">
+        <h2>交卷前 60 秒：按这个顺序扫一遍</h2>
+      </div>
+      <div class="lecture-body">
+        <p>不要从头重读，按下面的顺序"找茬"，每条 3 秒，正好一分钟。</p>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>#</th><th>看什么</th><th>找什么</th></tr></thead>
+            <tbody>
+              <tr><td class="num-col">1</td><td>每个 <code>scanf</code></td><td>变量前有没有 <code>&amp;</code>（数组名除外）</td></tr>
+              <tr><td class="num-col">2</td><td>每处比较</td><td>是不是 <code>==</code>，有没有写成 <code>=</code></td></tr>
+              <tr><td class="num-col">3</td><td>每处除法</td><td>要小数的地方有没有 <code>(double)</code> 或 <code>10.0</code></td></tr>
+              <tr><td class="num-col">4</td><td>每个循环边界</td><td><code>&lt; n</code> 还是 <code>&lt;= n</code>；下标 0 到 n−1</td></tr>
+              <tr><td class="num-col">5</td><td>每个 <code>if</code> / <code>while</code> / <code>for</code></td><td>括号后面有没有多余的分号</td></tr>
+              <tr><td class="num-col">6</td><td>每个 <code>switch</code></td><td>每个 case 有没有 <code>break</code></td></tr>
+              <tr><td class="num-col">7</td><td>每个非 void 函数</td><td>每条路径都有 <code>return</code> 吗</td></tr>
+              <tr><td class="num-col">8</td><td>每处 <code>malloc</code></td><td>有没有乘 <code>sizeof</code>、检查 NULL、配对 <code>free</code></td></tr>
+              <tr><td class="num-col">9</td><td>每个结构体指针</td><td>用的是 <code>-&gt;</code> 不是 <code>.</code></td></tr>
+              <tr><td class="num-col">10</td><td>每个 <code>fopen</code></td><td>后面有没有检查 <code>NULL</code>，最后有没有 <code>fclose</code></td></tr>
+              <tr><td class="num-col">11</td><td>每个字符串</td><td>数组大小留了 <code>'\0'</code> 的位置吗</td></tr>
+              <tr><td class="num-col">12</td><td>括号与花括号</td><td>成对吗；缩进整齐吗</td></tr>
+              <tr><td class="num-col">13</td><td>每个要打印 <code>%</code> 的 printf</td><td>是不是写成了 <code>%%</code>（官方清单第一条）</td></tr>
+              <tr><td class="num-col">14</td><td><code>typedef struct</code> 的内部</td><td>自引用指针写的是 <code>struct Node *next;</code>，不是 <code>Node *next;</code></td></tr>
+              <tr><td class="num-col">15</td><td>每处 <code>malloc</code> 之后</td><td>有没有 <code>newNode-&gt;next = NULL;</code>（不写后面遍历会崩）</td></tr>
+              <tr><td class="num-col">16</td><td>题号与学号</td><td>每张答题纸都写了两个学号、题号</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">如果时间不够，优先做这四件事</div>
+          <ol>
+            <li>把没写完的函数补上 <code>return</code> —— 少 return 直接 0 分。</li>
+            <li>检查 <code>scanf</code> 的 <code>&amp;</code> —— 一处不写，整题可能判"逻辑错"。</li>
+            <li>整数除法改成 <code>(double)</code> —— 平均值题年年有。</li>
+            <li>循环边界再数一遍 —— <code>&lt;=</code> 多跑一次是最常见的扣分点。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>UESTC1005 / UESTCHN1005 · Introductory Programming · 期末复习站</span>
+    <span>材料来源：课程讲义 12 讲 · Lab 1–5 · 2023–2025 真题</span>
+    <a href="index.html">首页</a>
+    <a href="concepts.html">简答题</a>
+  </div>
+</footer>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

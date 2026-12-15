@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>官方评分细则 · 2025 卷逐条给分 | UESTC1005</title>
+<meta name="description" content="根据 Tutorial 3（Final Exam Review & Marking Scheme）整理的 2025 年期末卷官方评分细则：每小问 +1/+2 得分点、常见扣分、满分习惯清单。">
+<link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function ()
+    {
+      var theme = null;
+      try
+      {
+        theme = window.localStorage.getItem("ip-theme");
+      }
+      catch (e)
+      {
+      }
+
+      if (theme !== "light")
+      {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    }());
+  </script></head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-code">1005</span>
+      <span class="brand-name">Introductory Programming<small>期末复习站</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="knowledge.html">知识点</a>
+      <a href="handwrite.html">手写细节</a>
+      <a href="concepts.html">简答题</a>
+      <a href="exam-2025.html">真题精解</a>
+      <a href="rubric.html" aria-current="page">评分细则</a>
+      <a href="glossary.html">术语表</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-progress" title="全站复习进度">已复习 <span data-progress-global>0 / 47</span></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="layout">
+
+  <aside class="side">
+    <h2>本页</h2>
+    <ol>
+      <li><a href="#how"><span class="num">01</span>阅卷是怎么给分的</a></li>
+      <li><a href="#blueprint"><span class="num">02</span>100 分蓝图</a></li>
+      <li><a href="#q1"><span class="num">Q1</span>级数：7+2+8+8</a></li>
+      <li><a href="#q2"><span class="num">Q2</span>密码：2+7+3+5+8</a></li>
+      <li><a href="#q3"><span class="num">Q3</span>结构体/位/字符串</a></li>
+      <li><a href="#q4"><span class="num">Q4</span>链表/文件/复杂度</a></li>
+      <li><a href="#habits">满分习惯</a></li>
+      <li><a href="#final10">最后 10 分钟</a></li>
+    </ol>
+    <h2>相关</h2>
+    <ol>
+      <li><a href="exam-2025.html"><span class="num">→</span>2025 卷逐题解答</a></li>
+      <li><a href="exams.html"><span class="num">→</span>三年真题总览</a></li>
+    </ol>
+  </aside>
+
+  <div>
+
+    <div class="page-head">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><span>评分细则</span></nav>
+      <h1>官方评分细则</h1>
+      <p class="lede">
+        这一页整理自课程 <strong>Tutorial 3: Final Exam Review, Mark Distribution &amp; Solutions</strong>——
+        也就是老师拿 2025 年真卷逐条讲的评分标准。<em>它不是"参考答案"，而是"分数长在哪"</em>：
+        每条 +1 / +2 对应一个具体的代码元素，写出来就有分，漏了就没了。
+      </p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="how"><span class="sec-num">01</span>阅卷是怎么给分的</h2>
+
+    <div class="callout exam">
+      <div class="callout-title">按点给分，不是"看着差不多"</div>
+      <p>
+        官方原话：<em>Marks are awarded per specific code element (e.g., +2 return-type agreement,
+        +1 base case, +2 loop bounds) — not just "looks roughly right".</em>
+      </p>
+      <p>
+        这意味着两件事：<strong>①</strong> 你写的每个"得分元素"（返回类型、循环边界、基准情况、break、fclose…）
+        都是单独计分的；<strong>②</strong> 即使某一步不确定，<strong>干净的函数头、正确的类型、清晰的中间过程</strong>
+        仍然能拿到大量部分分。
+      </p>
+    </div>
+
+    <p>
+      所以答题策略要变：<strong>先保证"能得分的元素"一个不漏，再去抠算法是否优雅</strong>。
+      下面这份蓝图直接告诉你分数分布在哪：
+    </p>
+
+    <!-- ============================================================ -->
+    <h2 id="blueprint"><span class="sec-num">02</span>100 分蓝图</h2>
+
+    <div class="table-wrap">
+      <table class="compact">
+        <thead>
+          <tr><th>大题</th><th>主题</th><th>小问与分值</th><th>写代码</th><th>解释/追踪</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Q1</strong></td>
+            <td>循环、整数溢出、浮点级数</td>
+            <td>(a) 7 · (b) 2 · (c) 8 · (d) 8</td>
+            <td class="num-col">23</td>
+            <td class="num-col">2</td>
+          </tr>
+          <tr>
+            <td><strong>Q2</strong></td>
+            <td>字符指针、printf/scanf/getch、ASCII 校验</td>
+            <td>(a) 2 · (b) 7 · (c) 3 · (d) 5 · (e) 8</td>
+            <td class="num-col">25</td>
+            <td class="num-col">—</td>
+          </tr>
+          <tr>
+            <td><strong>Q3</strong></td>
+            <td>结构体指针、8 位标志、字符串内存</td>
+            <td>(a) 4+4 · (b) 5+4 · (c) 3+5</td>
+            <td class="num-col">4</td>
+            <td class="num-col">21</td>
+          </tr>
+          <tr>
+            <td><strong>Q4</strong></td>
+            <td>单链表、malloc、文件 I/O、复杂度</td>
+            <td>(a) 4 · (b) 6 · (c) 3 · (d) 4 · (e) 4 · (f) 2 · (g) 2</td>
+            <td class="num-col">21</td>
+            <td class="num-col">4</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-title">73 分写代码 · 27 分解释与追踪</div>
+      <p>
+        想过 80 分，必须<strong>同时</strong>具备两套能力：类型准确的 C 语法，
+        以及<strong>能写出系统的术语</strong>——stack vs read-only memory、bitmask、Big-O、segmentation fault。
+        只背代码会在 Q3 丢掉 21 分；只会讲概念会在 Q1/Q2/Q4 丢掉 48 分。
+      </p>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-title">官方考试要求（卷首原文，容易白丢分）</div>
+      <ul>
+        <li>4 题全部作答，总分 100，方括号里是每一小问的分值。</li>
+        <li><strong>每个大题用一张独立答题纸</strong>（Q1–Q4 分开）——不同老师并行批改。</li>
+        <li>每张答题纸上都要写<strong>两个学号</strong>：UoG 的和 UESTC 的。</li>
+        <li><strong>Show all working</strong>：中间步骤要写出来，<strong>尤其是位运算的每一步</strong>——每步都是分。</li>
+        <li>计算器只允许"不能存储/显示文字、不能画图"的那种。</li>
+        <li>注意题目里的限制语：<em>"not allowed to use any other C functions"</em>、<em>"not allowed to use strings"</em>。</li>
+      </ul>
+    </div>
+
+    <!-- ============================================================ -->
+    <div class="qsec" id="q1">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q1</span>级数展开：7 + 2 + 8 + 8</h2>
+        <span class="qsec-marks">25 marks</span>
+      </div>
+
+      <p class="approach">
+        <b>一条贯穿全题的限制：</b>只允许调用自己写的 <code>factorial</code>，
+        <strong>不许用任何其它 C 库函数</strong>——包括 <code>pow()</code> 和 <code>fabs()</code>。
+        幂要用 <code>pow_x_n *= x</code> 递推，绝对值要自己用 <code>if (term &lt; 0) term = -term;</code> 算。
+      </p>
+
+      <div class="table-wrap">
+        <table class="compact">
+          <thead><tr><th>小问</th><th>官方给分点</th><th>写错就扣</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>(a) 阶乘<br><span class="marks">7 分</span></td>
+              <td>
+                <b>+1</b> 显式处理 <code>n == 0</code>，返回 1（基准情况）<br>
+                <b>+2</b> 累加变量声明成 <code>unsigned long long</code>，与返回类型一致<br>
+                <b>+2</b> 循环边界正确（1 到 n）+ 乘法累加<br>
+                <b>+2</b> 其余正确（<code>result = 1</code> 初始化、<code>return</code>、分号）
+              </td>
+              <td>
+                <code>int result</code> 做累加 → <strong>−2</strong>（循环中溢出）<br>
+                循环从 <code>i = 0</code> 开始 → <strong>−2</strong>（结果永远是 0）
+              </td>
+            </tr>
+            <tr>
+              <td>(b) 为什么 unsigned long long<br><span class="marks">2 分</span></td>
+              <td>
+                <b>+1</b> n! 增长极快，64 位比 32 位 int 上限大得多，防溢出<br>
+                <b>+1</b> 阶乘恒为正：unsigned 把符号位也让给数值，上限再翻一倍
+              </td>
+              <td>
+                <strong>只说 long long 不说 unsigned</strong> → 只拿 1/2。
+                官方原话：<em>50% 的学生栽在这里</em>
+              </td>
+            </tr>
+            <tr>
+              <td>(c) 前 n 项和<br><span class="marks">8 分</span></td>
+              <td>
+                <b>+2</b> 累加器 <code>sum</code>、<code>pow_x_n</code> 都是 double<br>
+                <b>+1</b> 循环变量用 <code>unsigned int</code>，与参数一致<br>
+                <b>+2</b> 循环结构与边界 <code>i = 0; i &lt; n</code>（正好 n 项）<br>
+                <b>+1</b> 幂用独立变量递推 <code>pow_x_n *= x</code><br>
+                <b>+2</b> 其余正确
+              </td>
+              <td>
+                写成 <code>i &lt;= n</code> → 多算一项<br>
+                先乘后加导致顺序错 → 第 0 项变成 x¹<br>
+                用 <code>pow()</code> → 违反限制
+              </td>
+            </tr>
+            <tr>
+              <td>(d) 按精度求和<br><span class="marks">8 分</span></td>
+              <td>
+                <b>+2</b> 不定长循环结构（<code>while (1)</code> + break，或 do-while）<br>
+                <b>+2</b> 不用 fabs，手写绝对值后与 epsilon 比较<br>
+                <b>+2</b> <strong>把 |term| &lt; epsilon 的那一项也加进 sum</strong>（先加、后 break）<br>
+                <b>+2</b> 其余正确（i++、pow 更新、return）
+              </td>
+              <td>
+                忘了 x 可能为负 → 第一项就 break（<strong>−2</strong>）<br>
+                先 break 后加 → 少一项（<strong>−2</strong>）
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">(d) 是整份卷子最反直觉的一处</div>
+        <p>
+          题目写的是 "until the absolute value of the final term becomes less than epsilon"。
+          很多人（包括我第一次写的版本）理解成"<strong>遇到小于 epsilon 的项就停，不加它</strong>"，
+          但<strong>官方评分标准明确要求把它加进去</strong>：
+          "Includes in sum the first term with |term| &lt; epsilon"，并且"先 <code>sum += term;</code>
+          再 <code>if (|term| &lt; epsilon) break;</code>"。
+        </p>
+        <p>
+          也就是说：那个"小到可以忽略"的项，<strong>正是级数的最后一项，属于总和</strong>。
+          按官方写法，<code>sum += term</code> 在 <code>break</code> 之前。
+          本页对应的解答已按官方口径改写，见 <a href="exam-2025.html#q1d">真题 2025 Q1(d)</a>。
+        </p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <div class="qsec" id="q2">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q2</span>密码校验：2 + 7 + 3 + 5 + 8</h2>
+        <span class="qsec-marks">25 marks · 全是写代码</span>
+      </div>
+
+      <p class="approach">
+        <b>整题限制：</b>不许用 string.h，不许用字符串函数（<code>strlen</code> / <code>strcmp</code> / <code>strcpy</code> 都不行），
+        只能一个一个字符处理。这是最容易"习惯性 <code>strlen</code>"而丢掉整题印象分的题。
+      </p>
+
+      <div class="table-wrap">
+        <table class="compact">
+          <thead><tr><th>小问</th><th>官方给分点</th><th>写错就扣</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>(a) instructions<br><span class="marks">2 分</span></td>
+              <td>
+                <b>+1</b> 函数定义 <code>void instructions()</code> + printf<br>
+                <b>+1</b> 第二个 printf 里把 <code>%</code> 写成 <code>%%</code>
+              </td>
+              <td>单个 <code>%</code> → 编译警告且打不出 %</td>
+            </tr>
+            <tr>
+              <td>(b) password<br><span class="marks">7 分</span></td>
+              <td>
+                <b>+1</b> for 循环，上限 12<br>
+                <b>+2</b> <code>scanf("%c", parr + i)</code>（或 <code>&amp;parr[i]</code>）<br>
+                <b>+2</b> 判断回车 <code>parr[i] == '\n'</code> 或超限<br>
+                <b>+1</b> <code>break;</code><br>
+                <b>+1</b> <code>return i;</code> 返回字符数
+              </td>
+              <td>
+                传给 scanf 的是 <code>parr[i]</code>（值不是地址）→ 崩溃<br>
+                <code>&amp;parr + i</code> → 指针类型错
+              </td>
+            </tr>
+            <tr>
+              <td>(c) len_verify<br><span class="marks">3 分</span></td>
+              <td>
+                <b>+2</b> 范围条件（<code>size &gt; 12 || size &lt; 8</code> 或 <code>&gt;=8 &amp;&amp; &lt;=12</code>）<br>
+                <b>+1</b> if-else 结构，分别打印错误/OK
+              </td>
+              <td><code>size &gt; 12 &amp;&amp; size &lt; 8</code> 恒假 → <strong>−2</strong></td>
+            </tr>
+            <tr>
+              <td>(d) getch 掩码<br><span class="marks">5 分</span></td>
+              <td>
+                <b>+2</b> <code>input = getch();</code>（不回显）<br>
+                <b>+2</b> 识别回车（<code>(int)input == 13</code> 或 <code>'\r'</code>）<br>
+                <b>+1</b> else 分支里存字符并打印 <code>*</code>（回车时不打）
+              </td>
+              <td>用 <code>getchar()</code> 代替 getch → 遮不住、丢 2 分</td>
+            </tr>
+            <tr>
+              <td>(e) verify<br><span class="marks">8 分</span></td>
+              <td>
+                <b>+1</b> 循环扫完 <code>0 .. size-1</code><br>
+                <b>+2</b> 大写判断 <code>'A'..'Z'</code><br>
+                <b>+2</b> 数字判断 <code>'0'..'9'</code><br>
+                <b>+2</b> 四个特殊字符之一<br>
+                <b>+1</b> 循环<strong>之后</strong>统一判断三个标志并打印
+              </td>
+              <td>
+                三个标志没初始化为 0 → 栈上垃圾值当"真"<br>
+                循环里就清零/提前 return → 扫描不完整<br>
+                用 65/90 却记错区间
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <div class="qsec" id="q3">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q3</span>结构体 / 位标志 / 字符串内存</h2>
+        <span class="qsec-marks">25 marks · 21 分是追踪与解释</span>
+      </div>
+
+      <p class="approach">
+        <b>这一题几乎没有"算法"</b>，全是"写对术语"：<code>-&gt;</code> 的含义、只读段 vs 栈、
+        bitmask、<code>segmentation fault</code>。术语写对了就有分，写"大概是这样"就没分。
+      </p>
+
+      <div class="table-wrap">
+        <table class="compact">
+          <thead><tr><th>小问</th><th>官方给分点</th><th>关键细节</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>(a)(i) 输出<br><span class="marks">4 分</span></td>
+              <td>
+                <b>+1</b> <code>Station ID: 205</code><br>
+                <b>+1</b> <code>District: Wuhou District</code><br>
+                <b>+2</b> <code>Updated PM2.5: 55.5</code>
+              </td>
+              <td>要逐字抄：标签、大小写、<code>%.1f</code> 的一位小数（55.5，不是 55.50 或 55）</td>
+            </tr>
+            <tr>
+              <td>(a)(ii) 数组改指针<br><span class="marks">4 分</span></td>
+              <td>
+                <b>+1</b> 结构体里从"数组"变成"指针"<br>
+                <b>+3</b> 指针只占一个地址的大小（64 位下 8 字节），<strong>不再包含字符串内容</strong>
+              </td>
+              <td>加分说法：未初始化的 <code>char *</code> 直接 <code>strcpy</code> 是写野地址（UB），必须先 <code>malloc</code></td>
+            </tr>
+            <tr>
+              <td>(b)(i) 位追踪<br><span class="marks">5 分</span></td>
+              <td>
+                <b>每一步 +1</b>：0x07 → 0x47 → 0x57 → 0x56 → 0x16 → <strong>0x36</strong>
+              </td>
+              <td>
+                每一行都要写"四位二进制组 + 十六进制"，例如 <code>[0011 0110] = 0x36</code>；
+                跳过中间步骤最多只能拿 1/5
+              </td>
+            </tr>
+            <tr>
+              <td>(b)(ii) 查位函数<br><span class="marks">4 分</span></td>
+              <td>
+                <b>+2</b> 造出只含 bit5 的掩码 <code>(1 &lt;&lt; 5)</code> 或 0x20<br>
+                <b>+2</b> 与运算后归一化成 0/1（<code>!= 0</code>、if/else 或 <code>&gt;&gt; 5 &amp; 1</code>）
+              </td>
+              <td>
+                <code>return status &amp; (1 &lt;&lt; 5);</code> 在 status=0x36 时返回 <strong>32</strong>，不是 1 → 丢分
+              </td>
+            </tr>
+            <tr>
+              <td>(c)(i) 两种声明<br><span class="marks">3 分</span></td>
+              <td>
+                <b>+0.5</b> <code>char *</code> 是指针变量，存地址<br>
+                <b>+1.0</b> 字面量存在<strong>只读段</strong>，指针指向它<br>
+                <b>+0.5</b> <code>char[]</code> 是字符数组变量<br>
+                <b>+1.0</b> 在<strong>栈上</strong>分配一块可写内存并复制过去
+              </td>
+              <td>关键词：read-only segment / stack / copy</td>
+            </tr>
+            <tr>
+              <td>(c)(ii) 哪个能改<br><span class="marks">5 分</span></td>
+              <td>
+                <b>+2</b> Attempt 2 正确<br>
+                <b>+1</b> 因为数组在可写的栈上<br>
+                <b>+1</b> Attempt 1 错，因为指向只读内存<br>
+                <b>+1</b> 写只读内存 → <strong>segmentation fault</strong>
+              </td>
+              <td>必须写出 "segmentation fault" 这个术语才拿最后 1 分</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <div class="qsec" id="q4">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q4</span>链表 / 文件 / 复杂度</h2>
+        <span class="qsec-marks">25 marks · 21 写代码 + 4 解释</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compact">
+          <thead><tr><th>小问</th><th>官方给分点</th><th>常见扣分</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>(a) 节点结构体<br><span class="marks">4 分</span></td>
+              <td>
+                <b>+1</b> <code>typedef struct Node {</code> 头 + 4 个数据字段<br>
+                <b>+2</b> 自引用指针 <code>struct Node *next;</code><br>
+                <b>+1</b> 收尾 <code>} Node;</code>（带分号）
+              </td>
+              <td>
+                结构体内部写成 <code>Node *next;</code> 错——此时 typedef 名还没生效<br>
+                漏掉 <code>} Node;</code> 后面的分号
+              </td>
+            </tr>
+            <tr>
+              <td>(b) 建表<br><span class="marks">6 分</span></td>
+              <td>
+                <b>+2</b> 循环里 <code>malloc(sizeof(Node))</code><br>
+                <b>+1</b> <code>newNode-&gt;next = NULL;</code><br>
+                <b>+1</b> 空表：<code>if (head == NULL) head = newNode;</code><br>
+                <b>+1</b> 非空：<code>else temp-&gt;next = newNode;</code><br>
+                <b>+1</b> 尾指针前进 + 返回 head
+              </td>
+              <td>
+                在栈上声明 <code>Node n;</code> → 函数返回就没了<br>
+                忘了 <code>next = NULL</code> → 后面遍历会崩<br>
+                <code>scanf</code> 忘记 <code>&amp;</code>（地址是数组的除外）
+              </td>
+            </tr>
+            <tr>
+              <td>(c) 打印<br><span class="marks">3 分</span></td>
+              <td>
+                <b>+1</b> <code>Node *p = head;</code><br>
+                <b>+2</b> <code>while (p != NULL)</code> + 打印 + <code>p = p-&gt;next;</code>
+              </td>
+              <td>写成 <code>while (p-&gt;next != NULL)</code> → <strong>漏掉最后一条记录</strong></td>
+            </tr>
+            <tr>
+              <td>(d) 写文件<br><span class="marks">4 分</span></td>
+              <td>
+                <b>+1</b> <code>fopen("energy_data.txt", "w")</code><br>
+                <b>+2</b> 循环里 <code>fprintf</code> 按格式写<br>
+                <b>+1</b> 循环后 <code>fclose(fp);</code>
+              </td>
+              <td>漏 <code>fclose</code> 白丢 1 分；模式写成 <code>"r"</code> 写不进</td>
+            </tr>
+            <tr>
+              <td>(e) 查找<br><span class="marks">4 分</span></td>
+              <td>
+                <b>+1</b> <code>p = head</code><br>
+                <b>+1</b> <code>while (p != NULL)</code><br>
+                <b>+1</b> <code>if (p-&gt;id == key)</code> + 打印 + <code>return;</code><br>
+                <b>+1</b> 未命中时 <code>p = p-&gt;next;</code>
+              </td>
+              <td>"not found" 写在循环<strong>里面</strong> → 每轮都打印一次</td>
+            </tr>
+            <tr>
+              <td>(f) 按地址查<br><span class="marks">2 分</span></td>
+              <td>
+                <b>+1</b> 改成 <code>strcmp(p-&gt;address, target) == 0</code><br>
+                <b>+1</b> 复杂度<strong>仍是 O(n)</strong>
+              </td>
+              <td><code>p-&gt;address == target</code> 比的是地址不是内容</td>
+            </tr>
+            <tr>
+              <td>(g) 上千条记录<br><span class="marks">2 分</span></td>
+              <td>
+                <b>+2</b> 哈希表（平均 O(1)）<strong>或</strong> 平衡二叉搜索树（O(log n)），并说明比 O(n) 快
+              </td>
+              <td>只说"用数组"／"排序"，不说复杂度 → 拿不满</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="habits">满分习惯：这四条覆盖了大部分失分</h2>
+
+    <div class="callout exam">
+      <div class="callout-title">1. 返回类型与参数类型要对上（每条 +2 分）</div>
+      <ul>
+        <li>累加变量要和返回类型一致：<code>unsigned long long result</code>、<code>double sum</code>。</li>
+        <li>循环变量的符号也要对上：<code>unsigned int</code> 的参数就用 <code>unsigned int i</code>。</li>
+        <li>按位查位要归一化：<code>return (status &amp; mask) != 0;</code>，不要直接返回掩码结果。</li>
+      </ul>
+    </div>
+
+    <div class="callout exam">
+      <div class="callout-title">2. 尊重限制条件与边界情况</div>
+      <ul>
+        <li>题里说 "no other C functions"、"no strings"，就真的不要出现 <code>pow()</code>、<code>fabs()</code>、<code>string.h</code>。</li>
+        <li>显式写 <code>n == 0</code> 的基准情况（有 +1 分）。</li>
+        <li>想清楚 <code>&lt;</code> 还是 <code>&lt;=</code>；级数的最后一项要<strong>先加后判断</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="callout exam">
+      <div class="callout-title">3. 追踪题把中间过程写出来</div>
+      <ul>
+        <li>位运算：每一步都写 <code>[0011 0110] = 0x36</code>，一步 1 分。</li>
+        <li>输出题：连前缀、空格、换行、精度（<code>%.1f → 55.5</code>）都要照抄。</li>
+      </ul>
+    </div>
+
+    <div class="callout exam">
+      <div class="callout-title">4. 解释题要"踩关键词"</div>
+      <ul>
+        <li>类型（Q1b）：生长快/防溢出（+1）+ 恒为正/unsigned 用上符号位（+1）。</li>
+        <li>内存（Q3a/c）：pointer vs array、地址大小 vs 字符串缓冲区、
+          <strong>writable stack vs read-only memory → segmentation fault</strong>。</li>
+        <li>扩展性（Q4f/g）：<code>strcmp</code> 值比较、仍是 O(n)、哈希表 O(1) 或平衡树 O(log n)。</li>
+      </ul>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="final10">最后 10 分钟：官方检查清单</h2>
+    <p>这段是 Tutorial 3 的收尾清单，专门用来堵"白丢的 1–2 分"。逐条打勾，比重新读一遍代码有效。</p>
+
+    <div class="table-wrap">
+      <table class="compact">
+        <thead><tr><th>检查什么</th><th>什么时候会中招</th></tr></thead>
+        <tbody>
+          <tr><td>printf 里要打印 <code>%</code> 时，是不是写了 <code>%%</code></td><td>Q2(a) 直接值 1 分</td></tr>
+          <tr><td>标志变量初始化了吗（<code>chk1 = 0</code>）、指针初始化了吗（<code>head = NULL</code>）</td><td>未初始化的栈值当"真"用</td></tr>
+          <tr><td>scanf 该给地址的地方给了吗（<code>&amp;x</code>、<code>arr + i</code>），字符数组是不是反而不该加 <code>&amp;</code></td><td>Q4(b) 读地址</td></tr>
+          <tr><td><code>typedef struct Node</code> 内部用的是 <code>struct Node *next;</code> 吗</td><td>Q4(a) +2 分</td></tr>
+          <tr><td><code>malloc</code> 之后写了 <code>newNode-&gt;next = NULL;</code> 吗</td><td>Q4(b) +1 分</td></tr>
+          <tr><td>写文件之后 <code>fclose(fp);</code> 了吗</td><td>Q4(d) +1 分</td></tr>
+          <tr><td>每个函数最后都有 <code>return</code>（非 void）／没在 void 里 return 值</td><td>整题归零</td></tr>
+          <tr><td>每张答题纸上两个学号都写了吗、题号写对了吗</td><td>卷面要求</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-title">把它和"手写细节"配合起来用</div>
+      <p>
+        这一页讲的是<strong>分数怎么给</strong>；<a href="handwrite.html">手写细节</a>讲的是<strong>代码怎么写才不出错</strong>；
+        <a href="exam-2025.html">真题精解</a>给的是<strong>完整答案</strong>。
+        考前一天：先过这一页的清单 → 再看手写细节 → 最后挑两道真题手写一遍。
+      </p>
+    </div>
+
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>UESTC1005 / UESTCHN1005 · Introductory Programming · 期末复习站</span>
+    <span>评分细则整理自 Tutorial 3: Final Exam Review, Mark Distribution &amp; Solutions</span>
+    <a href="index.html">首页</a>
+    <a href="exam-2025.html">2025 卷</a>
+    <a href="handwrite.html">手写细节</a>
+  </div>
+</footer>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

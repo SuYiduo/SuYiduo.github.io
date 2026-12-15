@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UESTC1005 Introductory Programming · 期末复习站</title>
+<meta name="description" content="UESTC1005 / UESTCHN1005 Introductory Programming 期末复习站：12 讲知识点、5 次 Lab 要点、手写代码注意事项、简答题，以及 2023–2025 三年真题按小问拆分的答案代码。">
+<link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function ()
+    {
+      var theme = null;
+      try
+      {
+        theme = window.localStorage.getItem("ip-theme");
+      }
+      catch (e)
+      {
+      }
+
+      if (theme !== "light")
+      {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    }());
+  </script></head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-code">1005</span>
+      <span class="brand-name">Introductory Programming<small>期末复习站</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="knowledge.html">知识点</a>
+      <a href="handwrite.html">手写细节</a>
+      <a href="concepts.html">简答题</a>
+      <a href="exams.html">真题精解</a>
+      <a href="rubric.html">评分细则</a>
+      <a href="glossary.html">术语表</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-progress" title="全站复习进度">已复习 <span data-progress-global>0 / 46</span></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <h1>把 12 讲 C 语言<br><span>压成一张能带进考场的脑图</span></h1>
+    <p class="lede">
+      这门课期末<strong>不写程序、只写代码</strong>——不看编译器，只看你的逻辑。
+      所以复习的重点不是"跑通"，而是<em>在纸上一次写对</em>：框架、边界、缩进、注释。
+      这里把 12 次课、5 次 Lab 和三年真题摊开，按小问拆到能直接背的程度。
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="exams.html">从真题开始 <span class="arrow">→</span></a>
+      <a class="btn ghost" href="knowledge.html">按讲复习知识点</a>
+      <a class="btn ghost" href="handwrite.html">手写自查清单</a>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat">
+        <div class="v">40<small>%</small></div>
+        <div class="k">期末占总评，4 题 × 25 分</div>
+      </div>
+      <div class="stat">
+        <div class="v">120<small>分钟</small></div>
+        <div class="k">每题一张答题纸，无选择题</div>
+      </div>
+      <div class="stat">
+        <div class="v">12<small>大题</small></div>
+        <div class="k">2023 / 2024 / 2025 真题，逐小问详解</div>
+      </div>
+      <div class="stat">
+        <div class="v">0<small>次编译</small></div>
+        <div class="k">手写代码，小语法错误可容忍</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <h2 id="format"><span class="sec-num">01</span>这场考试到底考什么</h2>
+  <p>
+    下列信息来自三份真题卷头与 Lecture 12 的考前说明，是复习时最该先知道的东西。
+    很多人失分不是不会写，而是<strong>不知道分数怎么给</strong>。
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>项目</th><th>实际情况</th><th>对你的影响</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>题量分值</td>
+          <td>4 个大题，每题 25 分，共 100 分；每个大题含 4–8 个小问，分值 2–10 分</td>
+          <td>一个小问写错别恋战，2 分的小问不要花 10 分钟</td>
+        </tr>
+        <tr>
+          <td>题型</td>
+          <td>无选择题、无填空（只有"补全函数体"式填空）；写代码 + 写解释 + 读程序输出</td>
+          <td>输出题和解释题是纯记忆 + 手算，性价比最高</td>
+        </tr>
+        <tr>
+          <td>答题方式</td>
+          <td>"写代码在纸上，不在系统上"；每个大题单独一张答题纸</td>
+          <td>先写框架（函数头、变量、循环、return），再填细节</td>
+        </tr>
+        <tr>
+          <td>评分口径</td>
+          <td>Lecture 12 原话：<em>We will ignore small syntax errors, we want to check your logic</em></td>
+          <td>拼错 <code>printf</code> 不致命，但<strong>逻辑错、边界错、传参错</strong>一定扣分</td>
+        </tr>
+        <tr>
+          <td>覆盖范围</td>
+          <td>Lecture 1 到 Lecture 12 全部（含 Lab 内容）</td>
+          <td>文件 I/O、位运算、链表每年压轴，不能放弃</td>
+        </tr>
+        <tr>
+          <td>其他</td>
+          <td>要写 UoG 与 UESTC 两个学号；2023 卷允许用无存储功能的计算器</td>
+          <td>时间 120 分钟，平均每题 30 分钟，读题写逻辑要快</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">阅卷是"按点给分"，不是"看着差不多"</div>
+    <p>
+      课程 Tutorial 3 里给的原话：<em>marks are awarded per specific code element
+      (e.g., +2 return-type agreement, +1 base case, +2 loop bounds) — not just "looks roughly right"</em>。
+      所以每个"得分元素"都要写出来：返回类型、循环边界、基准情况、<code>break</code>、<code>fclose</code>。
+      <strong>部分分给得很细</strong>，写不出完整算法也能拿到一半以上。
+    </p>
+    <p>
+      另一个关键数字：<strong>73 分是写代码，27 分是追踪与解释</strong>（见 <a href="rubric.html#blueprint">评分细则的 100 分蓝图</a>）。
+      只背代码会在 Q3 丢 21 分，只会讲概念会在其余三题丢 48 分。
+    </p>
+  </div>
+
+  <div class="callout exam">
+    <div class="callout-title">三年真题的稳定套路</div>
+    <p>
+      把三份卷子叠在一起看，结构几乎年年一致，这就是复习的骨架：
+    </p>
+    <ul>
+      <li><strong>Q1</strong>：数值计算 + 循环 —— 阶乘/级数、表格生成、读一个数再判断范围（年年有"输入非法就报错并 <code>return 1</code>"）。</li>
+      <li><strong>Q2</strong>：函数 + 数组 —— 写一个小判断函数（target zone / 素数 / 字符统计），再写 main 调用它遍历数组。</li>
+      <li><strong>Q3</strong>：找错题 + 数组处理 —— 给一段有 bug 的代码让你指出错误并解释；再让你写排序或统计函数。</li>
+      <li><strong>Q4</strong>：结构体 + 链表 + 文件 —— 定义 node、建表、遍历、写入文本文件、按某字段查找，最后 2 分问复杂度或改进。</li>
+    </ul>
+    <p>所以顺序建议：<strong>先把 Q1/Q2 拿满（50 分），再攻 Q3，Q4 拿结构分和遍历分。</strong></p>
+  </div>
+
+  <!-- ================================================================== -->
+  <h2 id="entry"><span class="sec-num">02</span>六个入口</h2>
+  <p>前四页对应你提的四件事，后两页是评分口径和用词。建议按 ①→②→③→④ 走一遍，再用 ⑤⑥ 收口。</p>
+
+  <div class="entry-grid">
+    <a class="entry" href="knowledge.html">
+      <h3>知识点复习（12 讲 + 5 次 Lab）</h3>
+      <p>每一讲一屏：本节考点、必须记住的原话、最小代码示例、以及本讲最容易错的地方。侧栏可直接跳到某一讲。</p>
+      <div class="e-foot">17 个复习单元 →</div>
+    </a>
+
+    <a class="entry" href="handwrite.html">
+      <h3>手写代码的小细节</h3>
+      <p>纸上写代码最贵的错误：分号、<code>&amp;</code>、<code>==</code>、整数除法、数组越界、<code>-&gt;</code> 与 <code>.</code>。每条都给出"错的样子 / 对的样子 / 为什么"。</p>
+      <div class="e-foot">9 组 + 交卷前 60 秒清单 →</div>
+    </a>
+
+    <a class="entry" href="concepts.html">
+      <h3>简答题：偏的、本质的</h3>
+      <p>真题里那些"解释为什么"的 2–8 分：数组名为什么不能改、指针传参为什么能改实参、双向链表为什么不能加速查找、<code>feof</code> 为什么会多读一行。<strong>支持自测模式</strong>：先自己回忆再翻面，记不住的进错题重练。</p>
+      <div class="e-foot">9 个主题 · 62 个问答 →</div>
+    </a>
+
+    <a class="entry" href="exams.html">
+      <h3>三年真题 · 按小问拆解</h3>
+      <p>2025 / 2024 / 2023 三份卷，每份拆成 Q1–Q4 共 4 大题、40+ 小问。每个小问给：题目、思路、完整答案代码（大括号独占一行、4 空格缩进）、以及易错提示。<strong>支持隐藏答案 + 120 分钟计时</strong>做模拟考。</p>
+      <div class="e-foot">全部代码已用 gcc 编译验证 →</div>
+    </a>
+
+    <a class="entry" href="rubric.html">
+      <h3>官方评分细则 · 分数到底长在哪</h3>
+      <p>
+        根据课程 Tutorial 3 整理的逐条给分标准：每个 +1 / +2 对应哪个代码元素，哪句解释必须踩到关键词，
+        以及官方列出的高频扣分点（比如"只说了 long long 没说 unsigned，只拿 1/2 分"）。
+        2025 卷的答案已按这份细则校对过。
+      </p>
+      <div class="e-foot">来自 Tutorial 3 · 22 页 →</div>
+    </a>
+
+    <a class="entry" href="glossary.html">
+      <h3>术语表 · 考试里该怎么说</h3>
+      <p>
+        8 组 90 余条：英文术语、中文名、一句话解释，另标出官方评分细则点名的关键词
+        （<em>writable stack memory</em>、<em>segmentation fault</em>、<em>remains O(n)</em>）。
+        简答题卡在措辞时回来查。
+      </p>
+      <div class="e-foot">可搜索 →</div>
+    </a>
+  </div>
+
+  <!-- ================================================================== -->
+  <h2 id="plan"><span class="sec-num">03</span>考前一周怎么排</h2>
+  <p>按 7 天倒推。每天 2–3 小时，重点是"手写"而不是"看懂"——看懂和写出之间差着 10 次练习。</p>
+
+  <div class="plan">
+    <div class="plan-row">
+      <div class="when">D-7 / D-6</div>
+      <div class="what">
+        <b>语法地基：变量、运算符、分支、循环。</b>
+        对照 <a href="knowledge.html#lec2">Lecture 2–4</a>，把 printf 格式符表、整数除法、前后 ++、break/continue 各写一遍。
+        然后只做 <a href="exams.html">2024 Q1</a> 的输出题和数列题——这是最快暴露"手算错"的方式。
+      </div>
+    </div>
+    <div class="plan-row">
+      <div class="when">D-5</div>
+      <div class="what">
+        <b>函数与数组。</b>
+        <a href="knowledge.html#lec5">L5</a> + <a href="knowledge.html#lec6">L6</a>：函数原型、按值传递、static、数组初始化、二维数组传参必须给第二维。
+        手写 <a href="exam-2024.html#q3">2024 Q3</a> 的 voltage/resistance/power 三件套。
+      </div>
+    </div>
+    <div class="plan-row">
+      <div class="when">D-4</div>
+      <div class="what">
+        <b>指针与字符串（最难的一天）。</b>
+        <a href="knowledge.html#lec7">L7</a>–<a href="knowledge.html#lec9">L9</a>。
+        重点：数组名 vs 指针、<code>*(p+i)</code>、malloc/free、<code>char*</code> 与 <code>char[]</code> 的区别。
+        读 <a href="concepts.html">简答题</a>里"内存与存储"整组，并自己复述一遍。
+      </div>
+    </div>
+    <div class="plan-row">
+      <div class="when">D-3</div>
+      <div class="what">
+        <b>结构体、位运算、链表、文件。</b>
+        <a href="knowledge.html#lec10">L10</a>–<a href="knowledge.html#lec12">L12</a>。
+        链表五个动作（建/遍历/插入/删除/释放）必须能默写；位运算把 <code>&amp;</code> <code>|</code> <code>^</code> <code>~</code> <code>&lt;&lt;</code> 的置位/清零/查询/翻转四句式背下来。
+      </div>
+    </div>
+    <div class="plan-row">
+      <div class="when">D-2</div>
+      <div class="what">
+        <b>整卷模拟：<a href="exam-2025.html">2025 卷</a>（最新，最像今年）。</b>
+        120 分钟，真的拿纸笔写，写完对着答案批改。失分点抄到错题本，不要重看整页知识点。
+      </div>
+    </div>
+    <div class="plan-row">
+      <div class="when">D-1</div>
+      <div class="what">
+        <b>回炉错题 + 手写清单。</b>
+        <a href="exam-2023.html">2023</a>/<a href="exam-2024.html">2024</a> 卷只看错的小问；
+        睡前读一遍 <a href="handwrite.html#final60">交卷前 60 秒自查清单</a>。
+      </div>
+    </div>
+    <div class="plan-row">
+      <div class="when">考试日</div>
+      <div class="what">
+        <b>进考场先做的事：</b>4 题各 25 分的题头扫一遍，先挑 Q1、Q2 拿稳 50 分；
+        每题开头写 3 行注释说明思路（评分看逻辑，注释能救分）；最后留 10 分钟检查分号、<code>&amp;</code>、<code>==</code>。
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <h2 id="about"><span class="sec-num">04</span>关于这份资料的说明</h2>
+  <p>
+    页面内容全部从桌面上 <code>IP</code> 文件夹里的原始材料整理而来：
+    <code>Lecture 1–12</code>（其中 6、7 讲为 PPTX，其余为 PDF）、
+    <code>lab 1–5 learning guide</code>、
+    以及 <code>2023 / 2024 / 2025</code> 三份 <em>Introductory Programming</em> 期末卷。
+    真题答案是我按题目要求补写的，<strong>不是官方答案</strong>；
+    所有可以独立运行的完整程序都已在 gcc（<code>-std=c11 -Wall</code>）下编译通过，输出与题目给出的示例逐字核对。
+  </p>
+  <p>
+    各页代码统一用同一套书写规范，方便你在纸上照抄：4 空格缩进、大括号独占一行、
+    先声明变量后写逻辑、关键步骤加一行注释。这套写法不是为了好看，
+    而是为了在阅卷人快速扫过时，<strong>一眼能看出你的循环和边界在哪</strong>。
+  </p>
+
+  <div class="callout tip">
+    <div class="callout-title">进度会被记住</div>
+    <p>
+      知识点、手写清单、简答主题、真题大题旁边都有一个"已复习"小勾。
+      勾过的会存在浏览器本地（localStorage），关掉页面再打开还在，右上角显示全站进度。
+      用法：第一遍读通勾一次；第二遍只看没勾的。
+    </p>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>UESTC1005 / UESTCHN1005 · Introductory Programming · 期末复习站</span>
+    <span>材料来源：课程讲义 12 讲 · Lab 1–5 · 2023–2025 真题</span>
+    <a href="exams.html">真题精解</a>
+      <a href="rubric.html">评分细则</a>
+      <a href="glossary.html">术语表</a>
+    <a href="handwrite.html#final60">交卷前清单</a>
+  </div>
+</footer>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

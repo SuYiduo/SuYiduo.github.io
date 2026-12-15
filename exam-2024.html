@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2024 年 12 月卷 · 逐小问精解 | UESTC1005 真题</title>
+<meta name="description" content="UESTC1005 2024 年期末卷 Q1-Q4 逐小问答案：循环输出、英文数字、移动平均、找错、心率区间、传感器数组排序、空气质量链表。">
+<link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function ()
+    {
+      var theme = null;
+      try
+      {
+        theme = window.localStorage.getItem("ip-theme");
+      }
+      catch (e)
+      {
+      }
+
+      if (theme !== "light")
+      {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    }());
+  </script></head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-code">1005</span>
+      <span class="brand-name">Introductory Programming<small>期末复习站</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="knowledge.html">知识点</a>
+      <a href="handwrite.html">手写细节</a>
+      <a href="concepts.html">简答题</a>
+      <a href="exams.html" aria-current="page">真题精解</a>
+      <a href="rubric.html">评分细则</a>
+      <a href="glossary.html">术语表</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-progress" title="全站复习进度">已复习 <span data-progress-global>0 / 46</span></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="layout">
+
+  <aside class="side">
+    <h2>2024 卷</h2>
+    <ol>
+      <li><a href="#q1"><span class="num">Q1</span>循环输出 · 英文数字 · 移动平均</a></li>
+      <li><a href="#q2"><span class="num">Q2</span>找错 · 心率区间函数</a></li>
+      <li><a href="#q3"><span class="num">Q3</span>传感器数组 · 排序</a></li>
+      <li><a href="#q4"><span class="num">Q4</span>空气质量链表 · 逆向打印</a></li>
+    </ol>
+    <h2>其他年份</h2>
+    <ol>
+      <li><a href="exam-2025.html"><span class="num">25</span>2025 年 12 月</a></li>
+      <li><a href="exam-2023.html"><span class="num">23</span>2023 年 12 月</a></li>
+      <li><a href="exams.html"><span class="num">←</span>返回真题总览</a></li>
+    </ol>
+  </aside>
+
+  <div>
+
+    <div class="page-head">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="exams.html">真题精解</a><span class="crumb-sep" aria-hidden="true">/</span><span>2024 年卷</span></nav>
+      <h1>2024 年 12 月卷</h1>
+      <p class="lede">
+        100 marks · 4 questions × 25 marks。 
+        这份卷子的特点是<strong>程序填空题多、模板感强</strong>：Q1 三个小问都是"写一个完整程序"，
+        Q2 是"找错 + 写函数 + 用函数"，Q3 是一段案例题分 5 步，Q4 是标准的链表套餐。
+        <strong>Q4 的 (g)(h) 两个 2 分简答，是全书最典型的"复杂度"考点。</strong>
+      </p>
+      <div class="meta-row">
+        <span><b>4</b> 道大题</span>
+        <span><b>22</b> 个小问</span>
+        <span><b>Q1(a)</b> 输出题 5 分</span>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <section class="qsec" id="q1">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q1</span>循环输出 · 英文数字 · 移动平均</h2>
+        <span class="qsec-marks">25 marks · 5+10+10</span>
+        <label class="track"><input type="checkbox" data-track="e-2024-q1">Q1 已掌握</label>
+      </div>
+
+      <div class="sub" id="q1a">
+        <div class="sub-head">
+          <h3>Q1(a) 写出程序输出</h3>
+          <span class="marks">5 marks</span>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · Figure Q1(a)</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[])
+{
+    int i, j;
+
+    j = -1;
+
+    for (i = 100; i &gt;= 10; i -= 9)
+    {
+        if (i % 4 == 0 || i % 5 == 0)
+        {
+            printf("i = %d\n", i);
+            j += i;
+        }
+    }
+
+    printf("j = %d\n", j);
+
+    return 0;
+}</code></pre>
+        </div>
+        <p class="approach">
+          <b>思路：</b>画表格。i 从 100 每次减 9，写到 i 小于 10 为止；每一行判断能不能被 4 或 5 整除；
+          能整除就打印并累加。关键是<strong>别漏掉最后一个 i = 10</strong>（10 满足条件），
+          也别误算 i = 1（循环已经结束）。
+        </p>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>i</th><th>i%4</th><th>i%5</th><th>是否打印</th><th>j 累加后</th></tr></thead>
+            <tbody>
+              <tr><td class="num-col">100</td><td>0</td><td>0</td><td>是</td><td>−1 + 100 = 99</td></tr>
+              <tr><td class="num-col">91</td><td>3</td><td>1</td><td>否</td><td>99</td></tr>
+              <tr><td class="num-col">82</td><td>2</td><td>2</td><td>否</td><td>99</td></tr>
+              <tr><td class="num-col">73</td><td>1</td><td>3</td><td>否</td><td>99</td></tr>
+              <tr><td class="num-col">64</td><td>0</td><td>4</td><td>是</td><td>99 + 64 = 163</td></tr>
+              <tr><td class="num-col">55</td><td>3</td><td>0</td><td>是</td><td>163 + 55 = 218</td></tr>
+              <tr><td class="num-col">46</td><td>2</td><td>1</td><td>否</td><td>218</td></tr>
+              <tr><td class="num-col">37</td><td>1</td><td>2</td><td>否</td><td>218</td></tr>
+              <tr><td class="num-col">28</td><td>0</td><td>3</td><td>是</td><td>218 + 28 = 246</td></tr>
+              <tr><td class="num-col">19</td><td>3</td><td>4</td><td>否</td><td>246</td></tr>
+              <tr><td class="num-col">10</td><td>2</td><td>0</td><td>是</td><td>246 + 10 = 256</td></tr>
+              <tr><td class="num-col">1</td><td colspan="3">1 &gt;= 10 不成立，循环结束</td><td>256</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="answer-label">答案（逐字抄）</p>
+        <div class="output-box"><span class="out-label">Output</span>i = 100
+i = 64
+i = 55
+i = 28
+i = 10
+j = 256</div>
+        <div class="callout warn">
+          <div class="callout-title">两个必踩的坑</div>
+          <ul>
+            <li>把 <code>j</code> 初始化成 0：题目给的是 <code>j = -1</code>，最终是 <strong>256</strong> 而不是 257。</li>
+            <li>忘了 <code>i = 10</code>：10 能被 5 整除，要打印。这一行就是 1 分。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub" id="q1b">
+        <div class="sub-head">
+          <h3>Q1(b) 两位数字的英文单词</h3>
+          <span class="marks">10 marks</span>
+        </div>
+        <p class="ask">
+          读一个两位数：<strong>00–09 与 20–49</strong> 输出英文单词；
+          如果是 <strong>10–19 或 50–99</strong> 则打印错误信息并 <code>return 1</code>。
+          注意 0 是特殊情况。要求写注释说明控制流。
+        </p>
+        <p class="approach">
+          <b>思路：</b>把"数字 → 单词"拆成两张表：个位表（0–9）和整十表（20/30/40）。
+          先判断范围合法性，再分成两种输出：<code>≤ 9</code> 直接查个位表；<code>20–49</code> 时用
+          <code>n / 10</code> 查整十表，<code>n % 10</code> 查个位表，个位为 0 就不加连字符。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 完整程序</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int number;
+    int tens;
+    int ones;
+
+    char *ones_word[10] = {"zero", "one", "two", "three", "four",
+                           "five", "six", "seven", "eight", "nine"};
+    char *tens_word[5] = {"", "", "twenty", "thirty", "forty"};
+
+    printf("Enter a two-digit number: ");
+
+    if (scanf("%d", &amp;number) != 1)
+    {
+        printf("Error: input is not a number\n");
+        return 1;
+    }
+
+    /* 只接受 00-09 与 20-49，其余一律报错 */
+    if (number &lt; 0 || (number &gt; 9 &amp;&amp; number &lt; 20) || number &gt; 49)
+    {
+        printf("Error: only numbers 00-09 and 20-49 are supported\n");
+        return 1;
+    }
+
+    if (number &lt;= 9)
+    {
+        /* 0-9 是特殊情况，直接查表 */
+        printf("You entered the number %s\n", ones_word[number]);
+    }
+    else
+    {
+        tens = number / 10;
+        ones = number % 10;
+
+        if (ones == 0)
+        {
+            /* 20、30、40：只有整十，没有连字符 */
+            printf("You entered the number %s\n", tens_word[tens]);
+        }
+        else
+        {
+            printf("You entered the number %s-%s\n",
+                   tens_word[tens], ones_word[ones]);
+        }
+    }
+
+    return 0;
+}</code></pre>
+        </div>
+        <p class="answer-label">运行结果（题目给的样例）</p>
+        <div class="output-box"><span class="out-label">示例</span>Enter a two-digit number: 45
+You entered the number forty-five
+
+Enter a two-digit number: 10
+Error: only numbers 00-09 and 20-49 are supported</div>
+        <div class="callout tip">
+          <div class="callout-title">为什么用"两张表"而不是 switch</div>
+          <p>
+            用 switch 要写 40 个 case，纸上写不下也不容易查错。用两张表 + 除法取余，
+            逻辑只有 3 行。题目要求 "clearly explain your reasoning on how you manage the program control flow"，
+            所以在代码上方写一句注释：<em>"先把所有非法范围一次排除，剩下的只有 0–9 和 20–49 两种形态，
+            再分别处理"</em>——这句话本身就是分数。
+          </p>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">卷面自相矛盾：Figure Q1(b) 里 10 被印成了 "ten"</div>
+          <p>
+            文字要求写得很清楚："10–19 与 50–99 应打印错误信息并 <code>return 1</code>"，
+            但 Figure Q1(b) 的第二个示例却是 <code>10 → ten</code>。两者不可能同时成立，属于出卷笔误。
+          </p>
+          <p>
+            <strong>考试时的处理：</strong>按<strong>文字要求</strong>实现（文字比示例更正式），
+            并在函数开头写一行注释标明你的约定，例如
+            <code>/* 依据题干：10–19 与 50–99 视为非法输入 */</code>。
+            阅卷人看到这句注释，就不会因为你没有覆盖示例中的 10 而扣分。
+          </p>
+          <p>
+            如果想两头都保险，可以再加一张 teens 表处理 10–19（eleven、twelve…），
+            只是多 5 行——但<strong>一定要保留"50–99 报错"</strong>的分支。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q1c">
+        <div class="sub-head">
+          <h3>Q1(c) 移动平均 / 移动最小 / 移动最大</h3>
+          <span class="marks">10 marks</span>
+        </div>
+        <p class="ask">
+          读 5 个整数，每读一个就输出一行：前 i 个数的平均值、最小值、最大值。
+          格式如 <code>(i=1) moving average = 1.00, min = 1, max = 1</code>。
+        </p>
+        <p class="approach">
+          <b>思路：</b>一次循环解决。维护 <code>sum</code>（累加）、<code>min</code>、<code>max</code>。
+          第一个数同时初始化 min 和 max，之后每个数只更新需要的那个。
+          平均值<strong>必须强制转 double</strong>，否则整数除法会把 1.50 算成 1。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 完整程序</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int i;
+    int value;
+    int sum = 0;
+    int min = 0;
+    int max = 0;
+
+    for (i = 1; i &lt;= 5; i++)
+    {
+        printf("Enter integer %d: ", i);
+        scanf("%d", &amp;value);
+
+        sum = sum + value;
+
+        if (i == 1)
+        {
+            /* 第一个数同时作为最小值和最大值的起点 */
+            min = value;
+            max = value;
+        }
+        else
+        {
+            if (value &lt; min)
+            {
+                min = value;
+            }
+
+            if (value &gt; max)
+            {
+                max = value;
+            }
+        }
+
+        /* (double) 强制转换：否则 sum / i 是整数除法 */
+        printf("(i=%d) moving average = %.2f, min = %d, max = %d\n",
+               i, (double) sum / i, min, max);
+    }
+
+    return 0;
+}</code></pre>
+        </div>
+        <p class="answer-label">运行结果</p>
+        <div class="output-box"><span class="out-label">Output（输入 1 2 3 4 5）</span>(i=1) moving average = 1.00, min = 1, max = 1
+(i=2) moving average = 1.50, min = 1, max = 2
+(i=3) moving average = 2.00, min = 1, max = 3
+(i=4) moving average = 2.50, min = 1, max = 4
+(i=5) moving average = 3.00, min = 1, max = 5</div>
+        <div class="callout warn">
+          <div class="callout-title">这 10 分的分布</div>
+          <ul>
+            <li>循环结构 + 累加：3 分。</li>
+            <li>min/max 的初始化与更新：3 分（<strong>第一项特判</strong>是关键，如果初始化为 0，全正数时 min 永远是 0）。</li>
+            <li>格式串完全匹配：2 分（<code>%.2f</code>、逗号后空格、<code>(i=%d)</code>）。</li>
+            <li>整数除法处理：2 分。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="qsec" id="q2">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q2</span>找错 · 心率区间函数</h2>
+        <span class="qsec-marks">25 marks · 3+5+7+10</span>
+        <label class="track"><input type="checkbox" data-track="e-2024-q2">Q2 已掌握</label>
+      </div>
+
+      <div class="sub" id="q2a1">
+        <div class="sub-head">
+          <h3>Q2(a)(i) 找出错误</h3>
+          <span class="marks">3 marks</span>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · Figure Q2(a)</span></div>
+<pre><code>int a = 10;
+
+if (a &gt; 5);
+{
+    printf("a is greater than 5\n");
+}</code></pre>
+        </div>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p><strong>错误：<code>if (a &gt; 5)</code> 后面多了一个分号。</strong></p>
+          <p>分号把 if 的语句体变成了一个<strong>空语句</strong>，于是 if 的判断结果什么都不影响；
+            后面 <code>{ ... }</code> 成了一个独立的代码块，<strong>无条件执行</strong>。</p>
+          <p>结果：不管 a 是多少，"a is greater than 5" 都会打印出来。程序能编译、能运行，
+            <strong>但逻辑完全错了</strong>——这是最典型的"编译通过但答案是错的"。</p>
+        </div>
+      </div>
+
+      <div class="sub" id="q2a2">
+        <div class="sub-head">
+          <h3>Q2(a)(ii) 解释原因并修正</h3>
+          <span class="marks">5 marks</span>
+        </div>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p><strong>原因：</strong>C 里 <code>if (条件) 语句;</code> 的语法是"条件成立时执行一条语句"。
+            多写的那个分号本身<strong>就是一条空语句</strong>，编译器把它当成 if 的唯一语句体。
+            所以 if 的语义变成了"如果 a &gt; 5，就什么也不做"，而后面的花括号块与 if 已经<strong>没有关系</strong>了。</p>
+          <p><strong>修正：</strong>删掉那个分号。</p>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 修正后</span></div>
+<pre><code>int a = 10;
+
+if (a &gt; 5)
+{
+    printf("a is greater than 5\n");
+}</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">同类错误一起记住</div>
+          <p>
+            <code>while (x &lt; 10);</code>、<code>for (i = 0; i &lt; n; i++);</code> 也是同一个道理：
+            循环体变成空语句，结果是"死循环"或"什么都没做"。
+            <strong>手写时看到 <code>)</code> 后面紧跟 <code>;</code>，就要停下来想一下。</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q2b">
+        <div class="sub-head">
+          <h3>Q2(b) 写 <code>isInTargetZone()</code></h3>
+          <span class="marks">7 marks</span>
+        </div>
+        <p class="ask">
+          目标心率区间是 <strong>70–150（含端点）</strong>。写函数：在区间内返回 1，否则返回 0。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · isInTargetZone</span></div>
+<pre><code>int isInTargetZone(int heartRate)
+{
+    if (heartRate &gt;= 70 &amp;&amp; heartRate &lt;= 150)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}</code></pre>
+        </div>
+        <p class="approach">
+          <b>更短的写法：</b><code>return (heartRate &gt;= 70 &amp;&amp; heartRate &lt;= 150);</code>
+          因为关系运算的结果本来就是 0 或 1。但写在纸上的考试，用 if/else 更清楚、更容易被发现"少了边界"。
+        </p>
+        <div class="callout warn">
+          <div class="callout-title">别写 <code>70 &lt;= heartRate &lt;= 150</code></div>
+          <p>
+            这个式子 C 会先算 <code>70 &lt;= heartRate</code> 得到 0 或 1，再算 <code>(0或1) &lt;= 150</code>，
+            恒为真 → 函数永远返回 1。必须写两个比较 + <code>&amp;&amp;</code>。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q2c">
+        <div class="sub-head">
+          <h3>Q2(c) 用这个函数筛选数组</h3>
+          <span class="marks">10 marks</span>
+        </div>
+        <p class="ask">
+          给定 <code>int heartRates[] = {65, 72, 88, 95, 102, 158, 45, 130};</code>，
+          写完整程序，只打印落在目标区间内的读数。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 完整程序</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int isInTargetZone(int heartRate);
+
+int main(void)
+{
+    int heartRates[] = {65, 72, 88, 95, 102, 158, 45, 130};
+    int count = sizeof(heartRates) / sizeof(heartRates[0]);
+    int i;
+
+    printf("Readings inside the target zone (70-150 bpm):\n");
+
+    for (i = 0; i &lt; count; i++)
+    {
+        if (isInTargetZone(heartRates[i]) == 1)
+        {
+            printf("%d ", heartRates[i]);
+        }
+    }
+
+    printf("\n");
+
+    return 0;
+}
+
+int isInTargetZone(int heartRate)
+{
+    if (heartRate &gt;= 70 &amp;&amp; heartRate &lt;= 150)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}</code></pre>
+        </div>
+        <p class="answer-label">运行结果</p>
+        <div class="output-box"><span class="out-label">Output</span>Readings inside the target zone (70-150 bpm):
+72 88 95 102 130</div>
+        <p class="approach">
+          <b>要点：</b>① 数组长度用 <code>sizeof(arr) / sizeof(arr[0])</code>
+          或直接写 8；② 必须<strong>先声明原型</strong>（函数定义在 main 后面）；
+          ③ 循环 <code>i &lt; 8</code>，不是 <code>&lt;= 8</code>；④ 筛选条件是"函数返回 1"，
+          写 <code>if (isInTargetZone(heartRates[i]))</code> 也可以（非 0 即真）。
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="qsec" id="q3">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q3</span>电路传感器数据：数组 + 排序</h2>
+        <span class="qsec-marks">25 marks · 3+5+7+7+3</span>
+        <label class="track"><input type="checkbox" data-track="e-2024-q3">Q3 已掌握</label>
+      </div>
+
+      <div class="qsec-scenario">
+        五个小问是<strong>同一个程序</strong>的五步：读 n（带校验）→ 读电压和电阻并算功率 → 找异常点 →
+        降序排序 → 打印结果。<strong>逐年最稳定的题型</strong>（2023 年 Q3 几乎一样，只是算的是电流 I = V/R）。
+        本卷这题有个额外要求：排序"可以用指针表示法"，以及 (e) 要"把功率和对应的电压、电阻一起显示"。
+      </div>
+
+      <div class="sub" id="q3a">
+        <div class="sub-head">
+          <h3>Q3(a) 定义三个数组并校验 n</h3>
+          <span class="marks">3 marks</span>
+        </div>
+        <p class="ask">
+          声明 <code>voltage</code>、<code>resistance</code>、<code>power</code> 三个最大 100 的数组；
+          让用户输入读数个数 n，<strong>必须满足 1 ≤ n ≤ 100，非法就反复提示</strong>。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 声明与校验</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+#define MAX_READINGS 100
+
+int main(void)
+{
+    double voltage[MAX_READINGS];
+    double resistance[MAX_READINGS];
+    double power[MAX_READINGS];
+    int n;
+
+    printf("Enter the number of readings (1-100): ");
+    scanf("%d", &amp;n);
+
+    /* 非法输入就继续问，直到合法为止 */
+    while (n &lt; 1 || n &gt; 100)
+    {
+        printf("Invalid value. Enter a number between 1 and 100: ");
+        scanf("%d", &amp;n);
+    }
+
+    /* 后面 (b)-(e) 的内容接在这里 */
+
+    return 0;
+}</code></pre>
+        </div>
+        <p class="approach">
+          <b>要点：</b>① 用 <code>#define</code> 常量比到处写 100 好（改一处即可）；
+          ② 校验用 <code>while</code> 而不是 <code>if</code>——题目说 "continue prompting until a valid value is entered"；
+          ③ 三个数组都用 <code>double</code>，因为电压可能是小数，功率更要小数。
+        </p>
+      </div>
+
+      <div class="sub" id="q3b">
+        <div class="sub-head">
+          <h3>Q3(b) 读数据并计算功率（处理除零）</h3>
+          <span class="marks">5 marks</span>
+        </div>
+        <p class="ask">
+          用 for 循环读入 voltage 和 resistance，按
+          <code>power[i] = (voltage[i] * voltage[i]) / resistance[i]</code> 计算功率，
+          <strong>必须处理 resistance[i] == 0 的情况</strong>。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 输入与计算</span></div>
+<pre><code>    for (i = 0; i &lt; n; i++)
+    {
+        printf("Reading %d - voltage: ", i + 1);
+        scanf("%lf", &amp;voltage[i]);
+
+        printf("Reading %d - resistance: ", i + 1);
+        scanf("%lf", &amp;resistance[i]);
+
+        if (resistance[i] == 0.0)
+        {
+            /* 防止除以 0：把功率当作 0 并给出提示 */
+            power[i] = 0.0;
+            printf("Warning: resistance is zero at reading %d\n", i + 1);
+        }
+        else
+        {
+            power[i] = (voltage[i] * voltage[i]) / resistance[i];
+        }
+    }</code></pre>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">两个格式符的坑</div>
+          <p>
+            数组是 <code>double</code>，所以 <strong><code>scanf</code> 必须用 <code>%lf</code></strong>，
+            <code>printf</code> 用 <code>%f</code> 或 <code>%lf</code> 都行。
+            用 <code>%f</code> 读 double 只会写进 4 个字节，数据直接错位 —— 这是本题最常见的失分点。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q3c">
+        <div class="sub-head">
+          <h3>Q3(c) <code>find_abnormal_readings()</code> 返回异常下标</h3>
+          <span class="marks">7 marks</span>
+        </div>
+        <p class="ask">
+          扫描 power 数组，找出<strong>功率超过用户阈值</strong>的点，返回这些点的下标。
+        </p>
+        <p class="approach">
+          <b>关键设计：</b>C 函数<strong>不能返回局部数组</strong>（函数返回后栈上的数组就没了）。
+          所以标准做法是"调用者准备好一个数组传进来，函数往里填，再返回<strong>找到的个数</strong>"。
+          如果题目坚持"返回一个数组"，就用 <code>malloc</code> 在堆上分配再返回（调用者负责 free）。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · find_abnormal_readings</span></div>
+<pre><code>int find_abnormal_readings(double power[], int n, double threshold, int abnormal[])
+{
+    int count = 0;
+    int i;
+
+    for (i = 0; i &lt; n; i++)
+    {
+        if (power[i] &gt; threshold)
+        {
+            abnormal[count] = i;      /* 记下下标，不是数值 */
+            count++;
+        }
+    }
+
+    return count;                     /* 返回找到几个异常点 */
+}</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">调用方式（在主函数里）</div>
+          <div class="code-block">
+            <div class="code-label"><span class="lang">C</span></div>
+<pre><code>int abnormal[MAX_READINGS];
+int abnormal_count;
+double threshold;
+
+printf("Enter the power threshold: ");
+scanf("%lf", &amp;threshold);
+
+abnormal_count = find_abnormal_readings(power, n, threshold, abnormal);
+
+printf("%d abnormal readings found\n", abnormal_count);
+
+for (i = 0; i &lt; abnormal_count; i++)
+{
+    j = abnormal[i];
+    printf("Reading %d: power = %.2f (voltage %.2f, resistance %.2f)\n",
+           j, power[j], voltage[j], resistance[j]);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub" id="q3d">
+        <div class="sub-head">
+          <h3>Q3(d) <code>sort_power_descending()</code> 降序排序（指针表示法）</h3>
+          <span class="marks">7 marks</span>
+        </div>
+        <p class="ask">
+          把 power 数组按<strong>降序</strong>排序，允许使用指针表示法。
+        </p>
+        <p class="approach">
+          <b>选择排序 + 指针</b>：每轮从剩下的元素里挑出最大的，放到当前位。
+          用 <code>*(power + i)</code> 代替 <code>power[i]</code> 来体现"指针表示法"。
+          <strong>关键：因为 (e) 要显示"排序后的功率 + 对应的电压电阻"，三个数组必须同步交换</strong>，
+          否则功率和电压电阻就对不上了。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · sort_power_descending</span></div>
+<pre><code>void sort_power_descending(double power[], double voltage[],
+                           double resistance[], int n)
+{
+    int i;
+    int j;
+    int best;
+    double temp;
+
+    for (i = 0; i &lt; n - 1; i++)
+    {
+        best = i;
+
+        /* 在 i 之后找最大值的下标 */
+        for (j = i + 1; j &lt; n; j++)
+        {
+            if (*(power + j) &gt; *(power + best))
+            {
+                best = j;
+            }
+        }
+
+        if (best != i)
+        {
+            /* 三个数组同步交换，保证对应关系不乱 */
+            temp = *(power + i);
+            *(power + i) = *(power + best);
+            *(power + best) = temp;
+
+            temp = *(voltage + i);
+            *(voltage + i) = *(voltage + best);
+            *(voltage + best) = temp;
+
+            temp = *(resistance + i);
+            *(resistance + i) = *(resistance + best);
+            *(resistance + best) = temp;
+        }
+    }
+}</code></pre>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">只排 power 是 5 分，排三个是 7 分</div>
+          <p>
+            题目 (d) 说"sort the power array"，但紧接着 (e) 说"display the sorted power values
+            <strong>alongside their corresponding</strong> voltage and resistance values"。
+            如果只交换 power，打印出来的电压电阻就是<strong>原来那个位置</strong>的，物理意义全错。
+            阅卷人看到你把三个数组一起换，会额外给分。
+          </p>
+          <p>
+            如果不想写这么长的交换，也可以<strong>排序下标数组</strong>（间接排序），再用下标去取值打印，思路更高级。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q3e">
+        <div class="sub-head">
+          <h3>Q3(e) 显示排序结果</h3>
+          <span class="marks">3 marks</span>
+        </div>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 打印</span></div>
+<pre><code>    sort_power_descending(power, voltage, resistance, n);
+
+    printf("\n%-8s %-10s %-12s %-10s\n", "Index", "Voltage", "Resistance", "Power");
+
+    for (i = 0; i &lt; n; i++)
+    {
+        printf("%-8d %-10.2f %-12.2f %-10.2f\n",
+               i, voltage[i], resistance[i], power[i]);
+    }</code></pre>
+        </div>
+        <p class="approach">
+          <b>这 3 分给的是：</b>① 先调用排序函数；② 一个 for 循环打印三个数组的<strong>同一个下标</strong>；
+          ③ 格式对齐（用 <code>%-10.2f</code> 之类）。三样都有就是满分。
+        </p>
+        <details class="qa">
+          <summary>
+            <span class="qa-id">完整</span>
+            <span class="qa-q">把 Q3 (a)–(e) 拼成可运行的程序</span>
+            <span class="qa-meta">可选</span>
+          </summary>
+          <div class="qa-a">
+            <div class="code-block">
+              <div class="code-label"><span class="lang">C · 完整程序</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+#define MAX_READINGS 100
+
+int find_abnormal_readings(double power[], int n, double threshold, int abnormal[]);
+void sort_power_descending(double power[], double voltage[],
+                           double resistance[], int n);
+
+int main(void)
+{
+    double voltage[MAX_READINGS];
+    double resistance[MAX_READINGS];
+    double power[MAX_READINGS];
+    int abnormal[MAX_READINGS];
+    int abnormal_count;
+    double threshold;
+    int n;
+    int i;
+
+    printf("Enter the number of readings (1-100): ");
+    scanf("%d", &amp;n);
+
+    while (n &lt; 1 || n &gt; 100)
+    {
+        printf("Invalid value. Enter a number between 1 and 100: ");
+        scanf("%d", &amp;n);
+    }
+
+    for (i = 0; i &lt; n; i++)
+    {
+        printf("Reading %d - voltage: ", i + 1);
+        scanf("%lf", &amp;voltage[i]);
+
+        printf("Reading %d - resistance: ", i + 1);
+        scanf("%lf", &amp;resistance[i]);
+
+        if (resistance[i] == 0.0)
+        {
+            power[i] = 0.0;
+            printf("Warning: resistance is zero at reading %d\n", i + 1);
+        }
+        else
+        {
+            power[i] = (voltage[i] * voltage[i]) / resistance[i];
+        }
+    }
+
+    printf("Enter the power threshold: ");
+    scanf("%lf", &amp;threshold);
+
+    abnormal_count = find_abnormal_readings(power, n, threshold, abnormal);
+
+    printf("\n%d abnormal readings found\n", abnormal_count);
+
+    for (i = 0; i &lt; abnormal_count; i++)
+    {
+        printf("  reading %d: power = %.2f\n", abnormal[i], power[abnormal[i]]);
+    }
+
+    sort_power_descending(power, voltage, resistance, n);
+
+    printf("\n%-8s %-10s %-12s %-10s\n", "Index", "Voltage", "Resistance", "Power");
+
+    for (i = 0; i &lt; n; i++)
+    {
+        printf("%-8d %-10.2f %-12.2f %-10.2f\n",
+               i, voltage[i], resistance[i], power[i]);
+    }
+
+    return 0;
+}
+
+int find_abnormal_readings(double power[], int n, double threshold, int abnormal[])
+{
+    int count = 0;
+    int i;
+
+    for (i = 0; i &lt; n; i++)
+    {
+        if (power[i] &gt; threshold)
+        {
+            abnormal[count] = i;
+            count++;
+        }
+    }
+
+    return count;
+}
+
+void sort_power_descending(double power[], double voltage[],
+                           double resistance[], int n)
+{
+    int i;
+    int j;
+    int best;
+    double temp;
+
+    for (i = 0; i &lt; n - 1; i++)
+    {
+        best = i;
+
+        for (j = i + 1; j &lt; n; j++)
+        {
+            if (*(power + j) &gt; *(power + best))
+            {
+                best = j;
+            }
+        }
+
+        if (best != i)
+        {
+            temp = *(power + i);
+            *(power + i) = *(power + best);
+            *(power + best) = temp;
+
+            temp = *(voltage + i);
+            *(voltage + i) = *(voltage + best);
+            *(voltage + best) = temp;
+
+            temp = *(resistance + i);
+            *(resistance + i) = *(resistance + best);
+            *(resistance + best) = temp;
+        }
+    }
+}</code></pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="qsec" id="q4">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q4</span>空气质量链表：从文件读到反序打印</h2>
+        <span class="qsec-marks">25 marks · 2+4+2+3+6+4+2+2</span>
+        <label class="track"><input type="checkbox" data-track="e-2024-q4">Q4 已掌握</label>
+      </div>
+
+      <div class="qsec-scenario">
+        Susan 记录了五个城市的空气质量和 AQI，数据存在一个 <code>.txt</code> 文件里，
+        每行两个数：<strong>城市编号 和 AQI</strong>（<code>1 33</code> / <code>2 93</code> / …）。
+        要读进链表，然后打印、反序打印、按 AQI 查找。<strong>(g)(h) 是纯复杂度问答，各 2 分。</strong>
+      </div>
+
+      <div class="sub" id="q4a">
+        <div class="sub-head">
+          <h3>Q4(a) 定义节点结构体</h3>
+          <span class="marks">2 marks</span>
+        </div>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · struct Node</span></div>
+<pre><code>struct Node
+{
+    int city_number;
+    int aqi;
+    struct Node *next;
+};</code></pre>
+        </div>
+        <p class="approach">2 分的题：类型对、成员对、有 next、<strong>结尾有分号</strong>——四点齐了就是满分。</p>
+      </div>
+
+      <div class="sub" id="q4b">
+        <div class="sub-head">
+          <h3>Q4(b) <code>Data_Entry()</code>：从文件建链表</h3>
+          <span class="marks">4 marks</span>
+        </div>
+        <p class="approach">
+          <b>思路：</b>这次数据来自<strong>文件</strong>而不是键盘，所以要有
+          <code>fopen</code> → 检查 NULL → 循环 <code>fscanf</code> → <code>fclose</code> 四件套。
+          读到的每一项 <code>malloc</code> 一个新节点，尾插到链表末尾（保持文件里的顺序）。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · Data_Entry</span></div>
+<pre><code>#include &lt;stdlib.h&gt;
+
+struct Node *Data_Entry(const char *filename)
+{
+    FILE *fp;
+    struct Node *head = NULL;
+    struct Node *tail = NULL;
+    struct Node *node;
+    int city_number;
+    int aqi;
+
+    fp = fopen(filename, "r");
+
+    if (fp == NULL)
+    {
+        printf("Cannot open %s\n", filename);
+        return NULL;
+    }
+
+    /* fscanf 返回成功读到的项数，读到 2 才说明这一行完整 */
+    while (fscanf(fp, "%d %d", &amp;city_number, &amp;aqi) == 2)
+    {
+        node = (struct Node *) malloc(sizeof(struct Node));
+
+        if (node == NULL)
+        {
+            printf("Memory allocation failed\n");
+            break;
+        }
+
+        node-&gt;city_number = city_number;
+        node-&gt;aqi = aqi;
+        node-&gt;next = NULL;
+
+        if (head == NULL)
+        {
+            head = node;
+        }
+        else
+        {
+            tail-&gt;next = node;
+        }
+
+        tail = node;
+    }
+
+    fclose(fp);
+
+    return head;
+}</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">用 <code>fscanf(...) == 2</code> 而不是 <code>while (!feof(fp))</code></div>
+          <p>
+            这是本题的隐藏考点。用 <code>feof</code> 判断会多读一次（读到文件尾之后循环体还会再跑一遍），
+            屏幕上会多出一条重复或垃圾数据。用返回值判断既安全又短。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q4c">
+        <div class="sub-head">
+          <h3>Q4(c) 按读入顺序打印</h3>
+          <span class="marks">2 marks</span>
+        </div>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · Print_List</span></div>
+<pre><code>void Print_List(struct Node *head)
+{
+    struct Node *tmp = head;
+
+    while (tmp != NULL)
+    {
+        printf("City %d: AQI = %d\n", tmp-&gt;city_number, tmp-&gt;aqi);
+        tmp = tmp-&gt;next;
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="sub" id="q4d">
+        <div class="sub-head">
+          <h3>Q4(d) 要反序打印，程序需要改什么</h3>
+          <span class="marks">3 marks</span>
+        </div>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p>单链表的指针是<strong>单向</strong>的，只能从头往后走，没有办法"倒着走"。三种改法，任写一种并说清原因：</p>
+          <ol>
+            <li><strong>改成双向链表</strong>：给节点加一个 <code>struct Node *prev</code>，插入时同时维护
+              <code>node-&gt;prev = tail</code>。打印时先走到尾节点，再沿 <code>prev</code> 往回输出。
+              <strong>（这是本题 (e) 的前提，也就是出题人想要的答案）</strong></li>
+            <li><strong>借助数组/栈</strong>：从头遍历，把每个节点的地址存进一个数组，然后从数组末尾往前打印。
+              不改结构，但要额外的空间。</li>
+            <li><strong>递归</strong>：先递归处理 <code>next</code>，回来后再打印当前节点。不用改结构，
+              但要占用调用栈，链表很长时可能栈溢出。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="sub" id="q4e">
+        <div class="sub-head">
+          <h3>Q4(e) <code>Reverse_Print()</code></h3>
+          <span class="marks">6 marks</span>
+        </div>
+        <p class="ask">假设必要的结构改动已经完成，写函数按相反顺序输出。</p>
+        <p class="answer-label">答案代码（双向链表版）</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 改后的节点 + Reverse_Print</span></div>
+<pre><code>struct Node
+{
+    int city_number;
+    int aqi;
+    struct Node *prev;         /* 新增：指向前一个 */
+    struct Node *next;
+};
+
+void Reverse_Print(struct Node *head)
+{
+    struct Node *tmp = head;
+
+    if (head == NULL)
+    {
+        return;
+    }
+
+    /* 先走到最后一个节点 */
+    while (tmp-&gt;next != NULL)
+    {
+        tmp = tmp-&gt;next;
+    }
+
+    /* 再沿着 prev 往回走 */
+    while (tmp != NULL)
+    {
+        printf("City %d: AQI = %d\n", tmp-&gt;city_number, tmp-&gt;aqi);
+        tmp = tmp-&gt;prev;
+    }
+}</code></pre>
+        </div>
+        <p class="answer-label">备选答案（单链表 + 递归，不需要改结构）</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 递归版</span></div>
+<pre><code>void Reverse_Print(struct Node *head)
+{
+    if (head == NULL)
+    {
+        return;
+    }
+
+    Reverse_Print(head-&gt;next);        /* 先处理后面 */
+    printf("City %d: AQI = %d\n", head-&gt;city_number, head-&gt;aqi);
+}</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">递归版为什么也能拿分</div>
+          <p>
+            它只用了 4 行、不需要改结构，而且"先递归到尾部再回来打印"正好实现了逆序。
+            缺点是栈深度等于链表长度。手写时若时间紧，这个版本更快更不容易错——
+            但要在旁边写一句"利用调用栈，代价是 O(n) 栈空间"，阅卷人才知道你想清楚了。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q4f">
+        <div class="sub-head">
+          <h3>Q4(f) <code>Search_City()</code>：按 AQI 查找</h3>
+          <span class="marks">4 marks</span>
+        </div>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · Search_City</span></div>
+<pre><code>void Search_City(struct Node *head, int target_aqi)
+{
+    struct Node *tmp = head;
+    int found = 0;
+
+    while (tmp != NULL)
+    {
+        if (tmp-&gt;aqi == target_aqi)
+        {
+            printf("City %d has AQI %d\n", tmp-&gt;city_number, tmp-&gt;aqi);
+            found = 1;
+        }
+
+        tmp = tmp-&gt;next;
+    }
+
+    if (found == 0)
+    {
+        printf("No city with AQI %d\n", target_aqi);
+    }
+}</code></pre>
+        </div>
+        <p class="approach">
+          <b>小细节：</b>这里<strong>没有在找到时 return</strong>，因为不同城市可能有相同的 AQI，
+          题目说"searches for the corresponding city… and prints the city's data"，全找出来更稳。
+          如果只要求找一个，找到就 <code>return</code> 更简洁（见 2025 Q4(e)）。
+        </p>
+      </div>
+
+      <div class="sub" id="q4g">
+        <div class="sub-head">
+          <h3>Q4(g) 双向链表能降低 <code>Search_City</code> 的复杂度吗</h3>
+          <span class="marks">2 marks</span>
+        </div>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p><strong>不能，仍然是 O(n)。</strong></p>
+          <p>双向链表多出的 <code>prev</code> 只是让你能<strong>从尾部往前走</strong>，
+            但查找时你并不知道目标在哪个方向，还是得逐个节点比较，最坏情况要看遍所有节点。
+            从两头同时找虽然能快一倍（常数因子），但数量级仍然是 O(n)。</p>
+          <p>双向链表真正能改善的是"已知某节点时删除它/找它的前驱"这类操作——从 O(n) 降到 O(1)。
+            <strong>它优化的是"导航"，不是"搜索"。</strong></p>
+        </div>
+      </div>
+
+      <div class="sub" id="q4h">
+        <div class="sub-head">
+          <h3>Q4(h) 改按城市编号查找，且已知中点，怎么降复杂度</h3>
+          <span class="marks">2 marks</span>
+        </div>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p>前提是链表<strong>已按城市编号排好序</strong>。这时可以<strong>二分查找</strong>：
+            取中点比较，目标比中点小就去左半段、大就去右半段，每次砍掉一半 →
+            最坏 <strong>O(log n)</strong>。</p>
+          <p>因为链表中点"已知"（题目给的条件），不需要 O(n) 走到中点，
+            所以二分真正能生效。若中点未知，每次找中点都要 O(n)，总复杂度反而退化——这一点如果能补一句，很加分。</p>
+          <p>另一种同样正确的说法：建<strong>哈希表</strong>，用城市编号作 key，平均 O(1)。</p>
+        </div>
+        <p class="approach">
+          <b>为什么这题 2 分却重要：</b>它和 (g) 成对出现，考的是同一个判断——
+          <strong>改变数据结构能不能改变数量级，取决于这个结构是否利用了数据的有序性</strong>。
+          双向链表没有利用有序性，二分利用了。
+        </p>
+        <details class="qa">
+          <summary>
+            <span class="qa-id">完整</span>
+            <span class="qa-q">把 Q4 (a)–(f) 拼成可运行的程序（含示例数据文件）</span>
+            <span class="qa-meta">可选</span>
+          </summary>
+          <div class="qa-a">
+            <p>先建一个 <code>air.txt</code>，内容就是题目 Table Q4：</p>
+            <div class="code-block">
+              <div class="code-label"><span class="lang">air.txt</span></div>
+<pre><code>1 33
+2 93
+3 86
+4 60
+5 73</code></pre>
+            </div>
+            <p>然后编译运行下面的程序（双向链表版，包含 Reverse_Print）：</p>
+            <div class="code-block">
+              <div class="code-label"><span class="lang">C · 完整程序</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Node
+{
+    int city_number;
+    int aqi;
+    struct Node *prev;
+    struct Node *next;
+};
+
+struct Node *Data_Entry(const char *filename);
+void Print_List(struct Node *head);
+void Reverse_Print(struct Node *head);
+void Search_City(struct Node *head, int target_aqi);
+void Free_List(struct Node *head);
+
+int main(void)
+{
+    struct Node *head;
+    int target;
+
+    head = Data_Entry("air.txt");
+
+    printf("--- In order ---\n");
+    Print_List(head);
+
+    printf("\n--- In reverse order ---\n");
+    Reverse_Print(head);
+
+    printf("\nEnter an AQI to search: ");
+    scanf("%d", &amp;target);
+    Search_City(head, target);
+
+    Free_List(head);
+
+    return 0;
+}
+
+struct Node *Data_Entry(const char *filename)
+{
+    FILE *fp;
+    struct Node *head = NULL;
+    struct Node *tail = NULL;
+    struct Node *node;
+    int city_number;
+    int aqi;
+
+    fp = fopen(filename, "r");
+
+    if (fp == NULL)
+    {
+        printf("Cannot open %s\n", filename);
+        return NULL;
+    }
+
+    while (fscanf(fp, "%d %d", &amp;city_number, &amp;aqi) == 2)
+    {
+        node = (struct Node *) malloc(sizeof(struct Node));
+
+        if (node == NULL)
+        {
+            printf("Memory allocation failed\n");
+            break;
+        }
+
+        node-&gt;city_number = city_number;
+        node-&gt;aqi = aqi;
+        node-&gt;prev = NULL;
+        node-&gt;next = NULL;
+
+        if (head == NULL)
+        {
+            head = node;
+        }
+        else
+        {
+            tail-&gt;next = node;
+            node-&gt;prev = tail;
+        }
+
+        tail = node;
+    }
+
+    fclose(fp);
+
+    return head;
+}
+
+void Print_List(struct Node *head)
+{
+    struct Node *tmp = head;
+
+    while (tmp != NULL)
+    {
+        printf("City %d: AQI = %d\n", tmp-&gt;city_number, tmp-&gt;aqi);
+        tmp = tmp-&gt;next;
+    }
+}
+
+void Reverse_Print(struct Node *head)
+{
+    struct Node *tmp = head;
+
+    if (head == NULL)
+    {
+        return;
+    }
+
+    while (tmp-&gt;next != NULL)
+    {
+        tmp = tmp-&gt;next;
+    }
+
+    while (tmp != NULL)
+    {
+        printf("City %d: AQI = %d\n", tmp-&gt;city_number, tmp-&gt;aqi);
+        tmp = tmp-&gt;prev;
+    }
+}
+
+void Search_City(struct Node *head, int target_aqi)
+{
+    struct Node *tmp = head;
+    int found = 0;
+
+    while (tmp != NULL)
+    {
+        if (tmp-&gt;aqi == target_aqi)
+        {
+            printf("City %d has AQI %d\n", tmp-&gt;city_number, tmp-&gt;aqi);
+            found = 1;
+        }
+
+        tmp = tmp-&gt;next;
+    }
+
+    if (found == 0)
+    {
+        printf("No city with AQI %d\n", target_aqi);
+    }
+}
+
+void Free_List(struct Node *head)
+{
+    struct Node *tmp;
+
+    while (head != NULL)
+    {
+        tmp = head-&gt;next;
+        free(head);
+        head = tmp;
+    }
+}</code></pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>UESTC1005 / UESTCHN1005 · Introductory Programming · 期末复习站</span>
+    <span>真题答案由复习站整理，非官方答案；代码已用 gcc 编译验证</span>
+    <a href="exams.html">真题总览</a>
+    <a href="exam-2025.html">2025 卷</a>
+    <a href="exam-2023.html">2023 卷</a>
+  </div>
+</footer>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>真题精解 · 2023–2025 三年期末卷 | UESTC1005</title>
+<meta name="description" content="UESTC1005 Introductory Programming 2023/2024/2025 三年期末真题按小问拆分的答案代码与思路，含高频考点统计和时间分配。">
+<link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function ()
+    {
+      var theme = null;
+      try
+      {
+        theme = window.localStorage.getItem("ip-theme");
+      }
+      catch (e)
+      {
+      }
+
+      if (theme !== "light")
+      {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    }());
+  </script></head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-code">1005</span>
+      <span class="brand-name">Introductory Programming<small>期末复习站</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="knowledge.html">知识点</a>
+      <a href="handwrite.html">手写细节</a>
+      <a href="concepts.html">简答题</a>
+      <a href="exams.html" aria-current="page">真题精解</a>
+      <a href="rubric.html">评分细则</a>
+      <a href="glossary.html">术语表</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-progress" title="全站复习进度">已复习 <span data-progress-global>0 / 46</span></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="layout">
+
+  <aside class="side">
+    <h2>本页</h2>
+    <ol>
+      <li><a href="#papers"><span class="num">01</span>三份卷子</a></li>
+      <li><a href="#anatomy"><span class="num">02</span>四道题的结构</a></li>
+      <li><a href="#hot"><span class="num">03</span>高频考点排行</a></li>
+      <li><a href="#timing"><span class="num">04</span>时间怎么分</a></li>
+      <li><a href="#rule"><span class="num">05</span>这份答案怎么用</a></li>
+    </ol>
+  </aside>
+
+  <div>
+
+    <div class="page-head">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><span>真题精解</span></nav>
+      <h1>真题精解</h1>
+      <p class="lede">
+        三年卷子全部按<strong>小问</strong>拆开，每个小问给"题目要求 → 思路 → 完整答案代码 → 评分点 / 易错"。
+        代码统一 4 空格缩进、大括号独占一行，可以直接照抄到答题纸上；
+        所有能独立运行的完整程序都已在 <code>gcc -std=c11 -Wall</code> 下编译通过。
+      </p>
+      <div class="meta-row">
+        <span><b>3</b> 份卷子</span>
+        <span><b>12</b> 道大题</span>
+        <span><b>61</b> 个小问</span>
+        <span><b>100</b> 分 / 卷</span>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="papers"><span class="sec-num">01</span>三份卷子</h2>
+    <p>
+      <strong>先做 2025，再做 2024，最后 2023。</strong>理由：2025 最新、限制条件最刁；
+      2024 结构最标准；2023 小问最碎，适合查漏。
+    </p>
+
+    <div class="paper-list">
+      <a class="paper" href="exam-2025.html">
+        <div class="yr">2025<small>DEC 28</small></div>
+        <div>
+          <div class="p-title">最新卷 · 限制最多</div>
+          <div class="p-sub">
+            级数展开（阶乘 / 按项 / 按精度）· 密码校验（<strong>禁止用 string.h</strong>、getch 掩码）·
+            结构体输出 + 位标志 + 字符数组 · 智能电表链表写文件
+          </div>
+        </div>
+        <div class="p-arrow">→</div>
+      </a>
+
+      <a class="paper" href="exam-2024.html">
+        <div class="yr">2024<small>DEC</small></div>
+        <div>
+          <div class="p-title">结构最标准的一份</div>
+          <div class="p-sub">
+            循环输出手算 · 英文数字 · 移动平均 · 找错（if 后多分号）· 心率区间函数 ·
+            传感器数组（三数组同步排序）· 空气质量链表（<strong>双向链表与复杂度的两连问</strong>）
+          </div>
+        </div>
+        <div class="p-arrow">→</div>
+      </a>
+
+      <a class="paper" href="exam-2023.html">
+        <div class="yr">2023<small>DEC 27</small></div>
+        <div>
+          <div class="p-title">小问最碎，适合练基本功</div>
+          <div class="p-sub">
+            psi 换算表（宽度 / 精度）· 两段找错 · 三维距离（逗号分隔 scanf）·
+            数位求和 · 求最大值 · 电流数组 + 指针排序 · 反转单词 · swap 传参
+          </div>
+        </div>
+        <div class="p-arrow">→</div>
+      </a>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="anatomy"><span class="sec-num">02</span>四道题的结构：三年对照</h2>
+    <p>
+      把三份卷子按题号横向对齐，会发现<strong>骨架几乎没变</strong>。这张表是复习的地图：
+      哪一格你写不出来，就回去补对应的一讲。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>2025</th>
+            <th>2024</th>
+            <th>2023</th>
+            <th>本质在考</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Q1</strong></td>
+            <td>阶乘 + 级数求和（按项 / 按精度）</td>
+            <td>循环读输出 + 英文数字 + 移动平均</td>
+            <td>换算表 + 两段找错 + 三维距离</td>
+            <td>循环与边界、格式符、整数除法</td>
+          </tr>
+          <tr>
+            <td><strong>Q2</strong></td>
+            <td>密码校验（字符数组 + 计数）</td>
+            <td>找错 + 心率区间函数 + 遍历筛选</td>
+            <td>数位求和 + 读 n 个数求最大</td>
+            <td>函数封装、单次遍历、标志变量</td>
+          </tr>
+          <tr>
+            <td><strong>Q3</strong></td>
+            <td>读输出 + 位标志手算 + 字符串可改性</td>
+            <td>数组校验 + 算功率 + 找异常 + 排序</td>
+            <td>数组校验 + 算电流 + 指针排序</td>
+            <td>数组、指针、结构体、位运算</td>
+          </tr>
+          <tr>
+            <td><strong>Q4</strong></td>
+            <td>链表 struct + 建表 + 打印 + 写文件 + 查找 + 复杂度</td>
+            <td>链表 struct + 从文件建表 + 反序打印 + 查找 + 复杂度</td>
+            <td>反转单词 + swap 传参为什么失败</td>
+            <td>链表全流程、传参机制、文件</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout exam">
+      <div class="callout-title">这三年反复出现的六件事</div>
+      <ol>
+        <li><strong>写一个"判断型"小函数</strong>（区间判断、查位、素数），再在 main 里用它遍历数组。</li>
+        <li><strong>"输入非法就报错并 return 1"</strong>，或"非法就一直重问"。</li>
+        <li><strong>找错题</strong>：if 后多分号、<code>=</code> 与 <code>==</code>、未初始化变量、按值传递改不了实参。</li>
+        <li><strong>数组的排序</strong>（冒泡或选择），并要求"用指针"或"保持多个数组同步"。</li>
+        <li><strong>链表五连</strong>：定义 → 建表 → 打印 → 查找 → 复杂度问答。</li>
+        <li><strong>读程序输出</strong>：循环 + 取余 + 累加，必须画表格手算。</li>
+      </ol>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="hot"><span class="sec-num">03</span>高频考点排行</h2>
+    <p>按"三年出现次数 × 分值"排序。左边是考点，右边是去哪个页面复习。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>考点</th><th>出现情况</th><th>典型分值</th><th>去哪看</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>链表（定义/建表/遍历/查找）</td>
+            <td>2025 Q4、2024 Q4 全题</td>
+            <td class="num-col">20–25</td>
+            <td><a href="knowledge.html#lec11">L11</a> · <a href="concepts.html#t6">简答 T6</a></td>
+          </tr>
+          <tr>
+            <td>数组 + 排序（含指针写法）</td>
+            <td>2024 Q3、2023 Q3、2025 Q4</td>
+            <td class="num-col">7–13</td>
+            <td><a href="knowledge.html#lec6">L6</a> · <a href="handwrite.html#g5">手写 G5</a></td>
+          </tr>
+          <tr>
+            <td>函数 + 按值/按引用传参</td>
+            <td>2024 Q2、2023 Q4(b)、2025 Q2</td>
+            <td class="num-col">5–10</td>
+            <td><a href="knowledge.html#lec5">L5</a> · <a href="concepts.html#c8">C-08</a></td>
+          </tr>
+          <tr>
+            <td>循环 + 边界 + 整数除法</td>
+            <td>每卷 Q1 都考</td>
+            <td class="num-col">5–10</td>
+            <td><a href="knowledge.html#lec3">L3</a> · <a href="handwrite.html#g4">手写 G4</a></td>
+          </tr>
+          <tr>
+            <td>位运算 / 位标志</td>
+            <td>2025 Q3(b)</td>
+            <td class="num-col">9</td>
+            <td><a href="knowledge.html#lec10">L10</a> · <a href="concepts.html#c29">C-29</a></td>
+          </tr>
+          <tr>
+            <td>结构体（定义 / 访问 / 内存）</td>
+            <td>2025 Q3(a)、Q4(a)</td>
+            <td class="num-col">4–8</td>
+            <td><a href="knowledge.html#lec10">L10</a> · <a href="concepts.html#c2">C-02</a></td>
+          </tr>
+          <tr>
+            <td>字符串（字面量 vs 数组、可改性）</td>
+            <td>2025 Q3(c)、2023 Q4(a)</td>
+            <td class="num-col">8–13</td>
+            <td><a href="knowledge.html#lec9">L9</a> · <a href="concepts.html#c16">C-16</a></td>
+          </tr>
+          <tr>
+            <td>文件 I/O（fopen / 写文件 / 读文件）</td>
+            <td>2025 Q4(d)、2024 Q4(b)</td>
+            <td class="num-col">4</td>
+            <td><a href="knowledge.html#lec12">L12</a> · <a href="concepts.html#c49">C-49</a></td>
+          </tr>
+          <tr>
+            <td>找错题（分号 / 赋值 / 未初始化）</td>
+            <td>2024 Q2(a)、2023 Q1(b)</td>
+            <td class="num-col">3–8</td>
+            <td><a href="handwrite.html#g4">手写 G4</a></td>
+          </tr>
+          <tr>
+            <td>复杂度简答（O(n) / O(log n)）</td>
+            <td>2024 Q4(g)(h)、2025 Q4(f)(g)</td>
+            <td class="num-col">4</td>
+            <td><a href="concepts.html#c32">C-32</a> 起</td>
+          </tr>
+          <tr>
+            <td>读程序输出（手算）</td>
+            <td>2024 Q1(a)、2025 Q3(a)</td>
+            <td class="num-col">4–5</td>
+            <td><a href="knowledge.html#lec4">L4</a></td>
+          </tr>
+          <tr>
+            <td>printf 格式控制（宽度 / 精度）</td>
+            <td>2023 Q1(a)、2025 Q1(c)</td>
+            <td class="num-col">2–12</td>
+            <td><a href="knowledge.html#lec2">L2</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="timing"><span class="sec-num">04</span>120 分钟怎么分</h2>
+
+    <div class="plan">
+      <div class="plan-row">
+        <div class="when">0–5 分钟</div>
+        <div class="what">
+          <b>先浏览全卷。</b>把四个大题的小问扫一遍，在题号旁标"会 / 半会 / 不会"。
+          这一步能防止你在某个 2 分的小问上被困 15 分钟。
+        </div>
+      </div>
+      <div class="plan-row">
+        <div class="when">5–45 分钟</div>
+        <div class="what">
+          <b>Q1 + Q2（50 分）。</b>这两个大题通常是"写完整程序"，套路最固定。
+          先写框架（函数头、变量声明、循环骨架、return），再填细节。
+          <strong>写完立刻检查 <code>scanf</code> 的 <code>&amp;</code> 和循环边界。</strong>
+        </div>
+      </div>
+      <div class="plan-row">
+        <div class="when">45–80 分钟</div>
+        <div class="what">
+          <b>Q3（25 分）。</b>找错题先把错误一条一条列出来（每处错误就是一个得分点），再改代码；
+          数组题注意"排序时多个数组要同步交换"。读输出题一定要<strong>画表格</strong>，不要心算。
+        </div>
+      </div>
+      <div class="plan-row">
+        <div class="when">80–110 分钟</div>
+        <div class="what">
+          <b>Q4（25 分）。</b>链表题先把 struct 和"遍历骨架"默出来（这部分几乎白送分），
+          再补建表、查找、写文件。最后两个复杂度小问用 2 分钟写结论即可，不要展开。
+        </div>
+      </div>
+      <div class="plan-row">
+        <div class="when">110–120 分钟</div>
+        <div class="what">
+          <b>按清单扫一遍。</b>用 <a href="handwrite.html#final60">交卷前 60 秒清单</a>：
+          <code>&amp;</code>、<code>==</code>、整数除法、循环边界、<code>return</code>、<code>fclose</code>、
+          每张答题纸的学号与题号。
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="rule"><span class="sec-num">05</span>这份答案怎么用</h2>
+    <p>不要"读一遍觉得自己会了"。最有效的用法是三轮：</p>
+    <ol>
+      <li>
+        <strong>第一轮（按题型刷）。</strong>先不看答案，只看题目，在纸上写 10 分钟；
+        写完再展开对照。<em>差异最大的地方就是你的弱点。</em>
+      </li>
+      <li>
+        <strong>第二轮（整卷计时）。</strong>把 2025 整卷当模拟考，120 分钟手写，
+        中间不查资料、不编译。批改时按小问给分，算总分。
+      </li>
+      <li>
+        <strong>第三轮（只过错题）。</strong>考前最后一天，只看你第一、二轮写错的那些小问，
+        以及 <a href="handwrite.html#final60">交卷前 60 秒清单</a>。
+      </li>
+    </ol>
+
+    <div class="callout warn">
+      <div class="callout-title">关于答案的边界</div>
+      <ul>
+        <li>这些答案是根据题目要求<strong>补写</strong>的，不是官方评分标准。如果你的写法逻辑正确、边界正确、格式匹配，
+          即使和我不同也应该得分——评分看的是逻辑。</li>
+        <li>卷面本身有几处笔误（例如 2024 Q1(b) 的示例与文字矛盾、2023 Q1(a) 的常数与表格不一致），
+          各页都已标注，并给了考试时的处理建议。</li>
+        <li>所有完整程序都编译验证过，但<strong>考试是手写</strong>，重点永远是"逻辑清楚 + 边界正确 + 格式统一"。</li>
+        <li>2025 卷还有一份<strong>官方评分细则</strong>（来自课程 Tutorial 3），逐条说明每个 +1/+2 对应哪个代码元素，
+          已整理在 <a href="rubric.html">评分细则</a> 页；本页 2025 卷的答案也按它校对过。</li>
+      </ul>
+    </div>
+
+    <div class="entry-grid" style="margin-top:32px">
+      <a class="entry" href="exam-2025.html">
+        <h3>2025 年 12 月卷</h3>
+        <p>从这一份开始。</p>
+        <div class="e-foot">22 个小问 →</div>
+      </a>
+      <a class="entry" href="exam-2024.html">
+        <div class="e-kicker">Paper 02</div>
+        <h3>2024 年 12 月卷</h3>
+        <p>结构最标准，适合整卷模拟。</p>
+        <div class="e-foot">22 个小问 →</div>
+      </a>
+      <a class="entry" href="exam-2023.html">
+        <div class="e-kicker">Paper 03</div>
+        <h3>2023 年 12 月卷</h3>
+        <p>小问细碎，适合查漏。</p>
+        <div class="e-foot">17 个小问 →</div>
+      </a>
+      <a class="entry" href="handwrite.html">
+        <div class="e-kicker">Checklist</div>
+        <h3>手写细节 49 条</h3>
+        <p>考前一天过一遍，能省 5 分。</p>
+        <div class="e-foot">去自查 →</div>
+      </a>
+    </div>
+
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>UESTC1005 / UESTCHN1005 · Introductory Programming · 期末复习站</span>
+    <span>真题答案由复习站整理，非官方答案；代码已用 gcc 编译验证</span>
+    <a href="index.html">首页</a>
+    <a href="knowledge.html">知识点</a>
+  </div>
+</footer>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

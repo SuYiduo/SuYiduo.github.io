@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2023 年 12 月卷 · 逐小问精解 | UESTC1005 真题</title>
+<meta name="description" content="UESTC1005 2023 年期末卷 Q1-Q4 逐小问答案：psi 转换表、找错、三维距离、数位求和、最大値、电流数组排序、反转单词、swap 传参。">
+<link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function ()
+    {
+      var theme = null;
+      try
+      {
+        theme = window.localStorage.getItem("ip-theme");
+      }
+      catch (e)
+      {
+      }
+
+      if (theme !== "light")
+      {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    }());
+  </script></head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-code">1005</span>
+      <span class="brand-name">Introductory Programming<small>期末复习站</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="knowledge.html">知识点</a>
+      <a href="handwrite.html">手写细节</a>
+      <a href="concepts.html">简答题</a>
+      <a href="exams.html" aria-current="page">真题精解</a>
+      <a href="rubric.html">评分细则</a>
+      <a href="glossary.html">术语表</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-progress" title="全站复习进度">已复习 <span data-progress-global>0 / 46</span></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="layout">
+
+  <aside class="side">
+    <h2>2023 卷</h2>
+    <ol>
+      <li><a href="#q1"><span class="num">Q1</span>转换表 · 找错 · 三维距离</a></li>
+      <li><a href="#q2"><span class="num">Q2</span>数位求和 · 求最大值</a></li>
+      <li><a href="#q3"><span class="num">Q3</span>电流数组 · 指针排序</a></li>
+      <li><a href="#q4"><span class="num">Q4</span>反转单词 · swap 传参</a></li>
+    </ol>
+    <h2>其他年份</h2>
+    <ol>
+      <li><a href="exam-2025.html"><span class="num">25</span>2025 年 12 月</a></li>
+      <li><a href="exam-2024.html"><span class="num">24</span>2024 年 12 月</a></li>
+      <li><a href="exams.html"><span class="num">←</span>返回真题总览</a></li>
+    </ol>
+  </aside>
+
+  <div>
+
+    <div class="page-head">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="exams.html">真题精解</a><span class="crumb-sep" aria-hidden="true">/</span><span>2023 年卷</span></nav>
+      <h1>2023 年 12 月卷</h1>
+      <p class="lede">
+        Date: 27th Dec 2023 · 19:00–21:00 · 100 marks。 
+        这是<strong>最早的一份</strong>，题型比后两年"碎"：Q1 由三个毫不相干的小题拼成，
+        Q2 是纯算法，Q3 是数组，Q4 是字符串 + 传参。
+        <strong>好处是每一小问都很独立，适合拿来练基本功。</strong>
+        注意 2023 卷还允许用不带存储功能的计算器。
+      </p>
+      <div class="meta-row">
+        <span><b>4</b> 道大题</span>
+        <span><b>17</b> 个小问</span>
+        <span><b>120</b> 分钟</span>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <section class="qsec" id="q1">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q1</span>转换表 · 找错 · 三维距离</h2>
+        <span class="qsec-marks">25 marks · 2+3+5+1+1 + 3+5 + 5</span>
+        <label class="track"><input type="checkbox" data-track="e-2023-q1">Q1 已掌握</label>
+      </div>
+
+      <div class="qsec-scenario">
+        (a) 为天府绿道骑行队生成 psi → bar / kPa 的换算表，要求每列宽 10、浮点保留 2 位、用 while 一直到 50。
+        (b) 两段代码找错。(c) 用 <code>sqrt</code> 算三维两点距离，<strong>一次 scanf 用逗号分隔</strong>。
+      </div>
+
+      <div class="sub" id="q1a">
+        <div class="sub-head">
+          <h3>Q1(a) 胎压换算表</h3>
+          <span class="marks">12 marks · 2+3+5+1+1</span>
+        </div>
+        <p class="ask">
+          读一个整数 psi，换算 <code>1 psi = 0.0689476 bar</code>、<code>1 psi = 6.895 kPa</code>；
+          用 while 循环每次 +1 直到 50；每列宽 10 个字符；bar 和 kPa 保留 2 位小数。
+        </p>
+        <p class="approach">
+          <b>思路：</b>输入的 psi 当循环变量，边打印边自增。<strong>表格要先打表头</strong>
+          （题目示例第一行就是 <code>psi bar kPa</code>）。宽度用 <code>%10s</code> / <code>%10d</code> / <code>%10.2f</code>。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 完整程序</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int psi;
+    double bar;
+    double kpa;
+
+    printf("Enter the starting psi value: ");
+    scanf("%d", &amp;psi);
+
+    /* 表头：每列同样宽 10 */
+    printf("%10s%10s%10s\n", "psi", "bar", "kPa");
+
+    while (psi &lt;= 50)
+    {
+        bar = psi * 0.0689476;
+        kpa = psi * 6.895;
+
+        printf("%10d%10.2f%10.2f\n", psi, bar, kpa);
+
+        psi++;
+    }
+
+    return 0;
+}</code></pre>
+        </div>
+        <p class="answer-label">运行结果（从 40 开始的前几行）</p>
+        <div class="output-box"><span class="out-label">Output</span>Enter the starting psi value: 40
+       psi       bar       kPa
+        40      2.76    275.80
+        41      2.83    282.69
+        42      2.90    289.59
+        43      2.96    296.48
+        44      3.03    303.38
+        45      3.10    310.27
+        46      3.17    317.17
+        47      3.24    324.07
+        ...</div>
+        <div class="callout warn">
+          <div class="callout-title">题目自身有个小矛盾：表格里的 kPa 是 6.89476 算出来的</div>
+          <p>
+            卷面给的公式是 <code>1 psi = 6.895 kPa</code>，但题目示例表格里的数值是用
+            <strong>6.89476</strong> 算出来的：40 psi 卷面写 <strong>275.79</strong>（用 6.895 得 275.80）、
+            42 psi 卷面写 <strong>289.58</strong>（得 289.59）、45 psi 卷面写 <strong>310.26</strong>（得 310.27）。
+            也就是<strong>每行都会差 0.01</strong>。
+          </p>
+          <p>
+            <strong>怎么处理：</strong>按题目给的公式写（<code>6.895</code>），这是最稳的，
+            并在代码旁写一行注释 <code>/* 按题干 1 psi = 6.895 kPa */</code>。
+            阅卷看的是循环结构和 <code>%10.2f</code> 的格式，不是最后一位小数。
+            如果想让输出和卷面表格<strong>逐字一致</strong>，把常数换成 <code>6.89476</code> 即可。
+          </p>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">五个小问对应五个给分点</div>
+          <ul>
+            <li>i. <code>scanf("%d", &amp;psi)</code> —— 2 分。</li>
+            <li>ii. 两个换算公式写对 —— 3 分。</li>
+            <li>iii. <code>while (psi &lt;= 50)</code> + 自增 —— 5 分（最容易漏 <code>psi++</code> 造成死循环）。</li>
+            <li>iv. 每列 <code>%10</code> —— 1 分。</li>
+            <li>v. <code>%10.2f</code> —— 1 分。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub" id="q1b1">
+        <div class="sub-head">
+          <h3>Q1(b)(i) 找出这段代码的问题</h3>
+          <span class="marks">3 marks</span>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · Figure Q1(b).i（题目原样，故意有错）</span></div>
+<pre><code>/* [broken] 这是题目给出的错误代码，编译会警告，仅供分析 */
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int x, y;
+
+    y = x;
+    printf("The values of x and y are %d and %d\n", x, y);
+
+    return 0;
+}</code></pre>
+        </div>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p><strong>问题：<code>x</code> 没有初始化就被使用了</strong>（先 <code>y = x</code>，再打印 x 和 y）。</p>
+          <p>局部变量不会自动清零，x 里是<strong>随机的垃圾值</strong>。所以：① 打印出来的是不可预测的数字；
+            ② 编译器会给出警告（warning），说的是 "variable 'x' is uninitialized when used here"；
+            ③ 严格来说读取未初始化的值属于未定义行为。</p>
+          <p><strong>修法：</strong>声明时给初值，例如 <code>int x = 0, y = 0;</code>，
+            或者在 <code>y = x;</code> 之前写 <code>x = 5;</code>（或让用户 <code>scanf</code> 输入）。</p>
+        </div>
+      </div>
+
+      <div class="sub" id="q1b2">
+        <div class="sub-head">
+          <h3>Q1(b)(ii) 找出 if 里的所有问题</h3>
+          <span class="marks">5 marks</span>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · Figure Q1(b).ii（题目原样，故意有错）</span></div>
+<pre><code>/* [broken] 这段代码编译通不过：F 未声明、= 与 &amp; 用法错误 */
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int day = 10;
+    char month = 'F';          /* Feb */
+
+    if (day = 10 &amp; month = F)
+    {
+        printf("Its new year! \n");
+    }
+
+    return 0;
+}</code></pre>
+        </div>
+        <p class="answer-label">参考答案（这里有三处错，逐条写）</p>
+        <div class="callout exam">
+          <ol>
+            <li><strong><code>day = 10</code> 是赋值，不是比较。</strong>应该写 <code>day == 10</code>。
+              写成 <code>=</code> 会把 10 赋给 day，表达式的结果是 10（非 0 = 真）。</li>
+            <li><strong><code>month = F</code> 里的 <code>F</code> 没有引号。</strong>
+              <code>F</code> 会被当成一个变量名，而程序里根本没有这个变量 → 编译错误。
+              字符必须写在单引号里：<code>month == 'F'</code>。</li>
+            <li><strong>应该用逻辑与 <code>&amp;&amp;</code>，而不是位与 <code>&amp;</code>。</strong>
+              这里要表达的是"两个条件同时成立"，属于逻辑判断，用 <code>&amp;&amp;</code>。
+              另外 <code>&amp;</code> 的优先级比 <code>=</code> 高，整个表达式会先算
+              <code>10 &amp; month</code>，得到的是一个右值，再对它赋值 → 直接编译错误。</li>
+          </ol>
+          <p><strong>修正后：</strong></p>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 修正</span></div>
+<pre><code>if (day == 10 &amp;&amp; month == 'F')
+{
+    printf("Its new year! \n");
+}</code></pre>
+        </div>
+        <div class="qa-hint" style="border:0;padding:0">
+          <b>阅卷提示：</b>这题 5 分，基本是"一处错误一分 + 整体修对一分"。
+          把三处都点出来，比只改代码更容易拿满。
+        </div>
+      </div>
+
+      <div class="sub" id="q1c">
+        <div class="sub-head">
+          <h3>Q1(c) 三维两点距离</h3>
+          <span class="marks">5 marks</span>
+        </div>
+        <p class="ask">
+          求 <code>√((x₂−x₁)² + (y₂−y₁)² + (z₂−z₁)²)</code>。
+          输入用<strong>一次 scanf、逗号分隔</strong>（例如 <code>P1 = 1.1,20,-10</code>），用 <code>sqrt()</code>。
+        </p>
+        <p class="approach">
+          <b>思路：</b><code>scanf("%lf,%lf,%lf", ...)</code> 的格式串里<strong>逗号要原样写</strong>，
+          这样用户输入的逗号才能匹配上。注意 <code>sqrt</code> 在 <code>math.h</code> 里。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 完整程序</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main(void)
+{
+    double x1, y1, z1;
+    double x2, y2, z2;
+    double dx, dy, dz;
+    double distance;
+
+    printf("Enter point 1 (x,y,z): ");
+    scanf("%lf,%lf,%lf", &amp;x1, &amp;y1, &amp;z1);
+
+    printf("Enter point 2 (x,y,z): ");
+    scanf("%lf,%lf,%lf", &amp;x2, &amp;y2, &amp;z2);
+
+    dx = x2 - x1;
+    dy = y2 - y1;
+    dz = z2 - z1;
+
+    distance = sqrt(dx * dx + dy * dy + dz * dz);
+
+    printf("Distance = %.3f\n", distance);
+
+    return 0;
+}</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">三个细节</div>
+          <ul>
+            <li>用 <code>%lf</code> 读 double（不是 <code>%f</code>）。</li>
+            <li>格式串里的逗号<strong>必须和用户输入一致</strong>；如果写成 <code>"%lf %lf %lf"</code>（空格分隔），
+              用户输入 <code>1.1,20,-10</code> 时第二、三个数会读失败。</li>
+            <li>编译时要加 <code>-lm</code>（链接数学库）：<code>gcc main.c -o app -lm</code>。
+              考试时写出 <code>#include &lt;math.h&gt;</code> 就够，不用管链接。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="qsec" id="q2">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q2</span>数位求和 · 求最大值</h2>
+        <span class="qsec-marks">25 marks · 3+7+7+8</span>
+        <label class="track"><input type="checkbox" data-track="e-2023-q2">Q2 已掌握</label>
+      </div>
+
+      <div class="sub" id="q2a">
+        <div class="sub-head">
+          <h3>Q2(a) 求一个非零整数的各位数字之和</h3>
+          <span class="marks">10 marks · 3+7</span>
+        </div>
+        <p class="approach">
+          <b>经典套路：</b><code>n % 10</code> 取出最后一位，<code>n / 10</code> 去掉最后一位，
+          循环到 n 变成 0 为止。<strong>负数要特殊处理</strong>（先取绝对值，否则 <code>%</code> 会得到负数）。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 完整程序</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    long long number;
+    long long remaining;
+    int digit;
+    int sum = 0;
+
+    printf("Enter a non-zero integer: ");
+    scanf("%lld", &amp;number);
+
+    /* 负数先转成正数再处理 */
+    if (number &lt; 0)
+    {
+        remaining = -number;
+    }
+    else
+    {
+        remaining = number;
+    }
+
+    while (remaining != 0)
+    {
+        digit = remaining % 10;        /* 取最后一位 */
+        sum = sum + digit;
+        remaining = remaining / 10;    /* 去掉最后一位 */
+    }
+
+    printf("Sum of digits = %d\n", sum);
+
+    return 0;
+}</code></pre>
+        </div>
+        <p class="answer-label">运行结果</p>
+        <div class="output-box"><span class="out-label">示例</span>Enter a non-zero integer: 123
+Sum of digits = 6</div>
+        <div class="callout warn">
+          <div class="callout-title">负数的陷阱</div>
+          <p>
+            <code>-123 % 10</code> 在 C 里是 <strong>−3</strong>（不是 3），因为取余保留被除数的符号。
+            所以 <code>sum</code> 会变成负数。必须先取绝对值——这也是"非零整数"这个措辞在提示你：可能有负数。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q2b">
+        <div class="sub-head">
+          <h3>Q2(b) 读 n 个整数（n &gt; 2）并找最大值</h3>
+          <span class="marks">15 marks · 7+8</span>
+        </div>
+        <p class="ask">
+          i. 从键盘读 n 个整数，n 必须大于 2（7 分）；ii. 找出其中的最大值（8 分）。
+        </p>
+        <p class="answer-label">答案代码（(i) 读入 + (ii) 求最大）</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 完整程序</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+#define MAX_COUNT 100
+
+int main(void)
+{
+    int numbers[MAX_COUNT];
+    int n;
+    int i;
+    int largest;
+
+    /* (i) 读 n，必须大于 2 */
+    printf("How many integers (more than 2)? ");
+    scanf("%d", &amp;n);
+
+    while (n &lt;= 2 || n &gt; MAX_COUNT)
+    {
+        printf("Invalid. Enter a number greater than 2 (at most %d): ", MAX_COUNT);
+        scanf("%d", &amp;n);
+    }
+
+    /* (i) 逐个读入 */
+    for (i = 0; i &lt; n; i++)
+    {
+        printf("Number %d: ", i + 1);
+        scanf("%d", &amp;numbers[i]);
+    }
+
+    /* (ii) 找最大值：先用第一个元素做起点 */
+    largest = numbers[0];
+
+    for (i = 1; i &lt; n; i++)
+    {
+        if (numbers[i] &gt; largest)
+        {
+            largest = numbers[i];
+        }
+    }
+
+    printf("The largest value is %d\n", largest);
+
+    return 0;
+}</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">如果不想用数组（题目没强制）</div>
+          <p>
+            也可以在读入的同时比较，一个数组都不需要：
+          </p>
+          <div class="code-block">
+            <div class="code-label"><span class="lang">C · 流式写法</span></div>
+<pre><code>int value;
+int largest;
+int i;
+
+for (i = 0; i &lt; n; i++)
+{
+    scanf("%d", &amp;value);
+
+    if (i == 0 || value &gt; largest)
+    {
+        largest = value;
+    }
+}</code></pre>
+          </div>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">最大值初始化的两种正确写法</div>
+          <ul>
+            <li><code>largest = numbers[0];</code> 然后从 <strong>i = 1</strong> 开始比 —— 最常用。</li>
+            <li><code>largest = INT_MIN;</code>（需要 <code>limits.h</code>）—— 输入全是负数时也对。</li>
+          </ul>
+          <p><strong>错误写法：</strong><code>largest = 0;</code> 然后从 i = 0 开始比。如果输入全是负数，最大值得 0，错。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="qsec" id="q3">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q3</span>电流数组 + 指针排序</h2>
+        <span class="qsec-marks">25 marks · 2+5+5 + 8+5</span>
+        <label class="track"><input type="checkbox" data-track="e-2023-q3">Q3 已掌握</label>
+      </div>
+
+      <div class="qsec-scenario">
+        电子工程师要分析若干元件的电压和电阻测量值：建两个最大 100 的数组，输入长度、输入数据、算电流
+        <code>I = V / R</code>，然后把电流数组<strong>升序排序</strong>（要求用指针传参）并显示。
+        <strong>这是 2024 Q3 的"前身"</strong>，两年几乎只换了被排序的量（电流 vs 功率）。
+      </div>
+
+      <div class="sub" id="q3a">
+        <div class="sub-head">
+          <h3>Q3(a) 建数组、读数据、算电流</h3>
+          <span class="marks">12 marks · 2+5+5</span>
+        </div>
+        <p class="ask">
+          i. 声明 <code>voltage</code> 和 <code>resistance</code> 两个最大 100 元素的数组，让用户输入长度（2 分）；<br>
+          ii. 用 for 循环读入两个数组的元素（5 分）；<br>
+          iii. 新建 <code>current</code> 数组，计算每个测量点的电流（5 分）。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 三步</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+#define MAX_SIZE 100
+
+int main(void)
+{
+    double voltage[MAX_SIZE];
+    double resistance[MAX_SIZE];
+    double current[MAX_SIZE];
+    int n;
+    int i;
+
+    /* (i) 读长度，并校验范围 */
+    printf("Enter the number of measurements (1-100): ");
+    scanf("%d", &amp;n);
+
+    while (n &lt; 1 || n &gt; MAX_SIZE)
+    {
+        printf("Invalid. Enter a number between 1 and 100: ");
+        scanf("%d", &amp;n);
+    }
+
+    /* (ii) 用 for 循环读两个数组 */
+    for (i = 0; i &lt; n; i++)
+    {
+        printf("Voltage %d: ", i + 1);
+        scanf("%lf", &amp;voltage[i]);
+
+        printf("Resistance %d: ", i + 1);
+        scanf("%lf", &amp;resistance[i]);
+    }
+
+    /* (iii) 计算电流 */
+    for (i = 0; i &lt; n; i++)
+    {
+        if (resistance[i] == 0.0)
+        {
+            /* 电阻为 0 是短路，这里记 0 并给出提示 */
+            current[i] = 0.0;
+            printf("Warning: short circuit at point %d\n", i + 1);
+        }
+        else
+        {
+            current[i] = voltage[i] / resistance[i];
+        }
+    }
+
+    /* 下面接 (b) 的排序与显示 */
+
+    return 0;
+}</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">关于除零：题目没要求，但写了加分</div>
+          <p>
+            2023 卷没像 2024 那样明说"要处理电阻为 0"，但"短路"正是这题的物理背景，
+            写一句 <code>if (resistance[i] == 0.0)</code> 既能防崩溃，也说明你懂题意。
+            <strong>不过一定要注意：这不能妨碍主流程</strong>，别因为多做一步导致数组没用上。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q3b">
+        <div class="sub-head">
+          <h3>Q3(b) <code>sort_array()</code> 升序排序 + 显示</h3>
+          <span class="marks">13 marks · 8+5</span>
+        </div>
+        <p class="ask">
+          i. 写 <code>sort_array()</code>，接受一个数组并升序排序，<strong>用指针传递 current 数组</strong>（8 分）；<br>
+          ii. 把排序后的电流数组显示在屏幕上（5 分）。
+        </p>
+        <p class="answer-label">答案代码（i：排序函数）</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · sort_array</span></div>
+<pre><code>void sort_array(double *arr, int n)
+{
+    int i;
+    int j;
+    double temp;
+
+    for (i = 0; i &lt; n - 1; i++)                 /* n-1 趟 */
+    {
+        for (j = 0; j &lt; n - 1 - i; j++)         /* 已排好的尾部不再看 */
+        {
+            if (*(arr + j) &gt; *(arr + j + 1))    /* 前面比后面大就交换 */
+            {
+                temp = *(arr + j);
+                *(arr + j) = *(arr + j + 1);
+                *(arr + j + 1) = temp;
+            }
+        }
+    }
+}</code></pre>
+        </div>
+        <p class="answer-label">答案代码（ii：调用并显示）</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · main 里</span></div>
+<pre><code>    sort_array(current, n);          /* 数组名就是首元素地址 */
+
+    printf("\nSorted current values (ascending):\n");
+
+    for (i = 0; i &lt; n; i++)
+    {
+        printf("%.3f\n", current[i]);
+    }</code></pre>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">"用指针传参"的两种写法都对</div>
+          <ul>
+            <li><code>void sort_array(double *arr, int n)</code> —— 形参写成指针。</li>
+            <li><code>void sort_array(double arr[], int n)</code> —— 形参写成数组，<strong>本质上也是指针</strong>。</li>
+          </ul>
+          <p>
+            但函数体里用 <code>*(arr + j)</code> 而不是 <code>arr[j]</code>，
+            能明确向阅卷人展示你在用"指针表示法"，这是题目要求的加分点。
+          </p>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">冒泡 vs 选择：都行，但别丢边界</div>
+          <p>
+            上面的写法是冒泡（相邻比较）。用选择排序（每轮挑最小放到前面）也是满分。
+            唯一必须写对的是内层上界 <code>n - 1 - i</code>：随着 i 增大，尾部 i 个元素已经排好，不用再比。
+            写成 <code>j &lt; n - 1</code> 也对（只是多比几次），写成 <code>j &lt;= n - 1</code> 就越界了。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="qsec" id="q4">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q4</span>反转句子里的单词 · swap 为什么失效</h2>
+        <span class="qsec-marks">25 marks · 10 + 3+7+5</span>
+        <label class="track"><input type="checkbox" data-track="e-2023-q4">Q4 已掌握</label>
+      </div>
+
+      <div class="sub" id="q4a">
+        <div class="sub-head">
+          <h3>Q4(a) <code>reverseWords</code>：把 "Hello World" 变成 "World Hello"</h3>
+          <span class="marks">10 marks</span>
+        </div>
+        <p class="ask">
+          写函数 <code>reverseWords</code>，输入一个句子（字符串），<strong>反转单词的顺序</strong>。
+          单词定义为"非空格字符的序列"，单词之间用<strong>单个空格</strong>分隔。
+        </p>
+        <p class="approach">
+          <b>最优雅的解法（10 分的标准答案）：</b>两步反转。<br>
+          ① 先把<strong>整个字符串</strong>反转 → <code>"Hello World"</code> 变成 <code>"dlroW olleH"</code>；<br>
+          ② 再把<strong>每个单词内部</strong>反转回来 → <code>"World Hello"</code>。<br>
+          好处：全程原地操作，不需要第二个字符串、不需要 malloc。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 反转区间（辅助函数）</span></div>
+<pre><code>void reverse_range(char *text, int start, int end)
+{
+    char temp;
+
+    while (start &lt; end)
+    {
+        temp = text[start];
+        text[start] = text[end];
+        text[end] = temp;
+
+        start++;
+        end--;
+    }
+}</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · reverseWords</span></div>
+<pre><code>void reverseWords(char *sentence)
+{
+    int length = 0;
+    int i = 0;
+    int word_start;
+
+    /* 求长度（不用 strlen 也写得出） */
+    while (sentence[length] != '\0')
+    {
+        length++;
+    }
+
+    /* 第一步：整体反转 */
+    reverse_range(sentence, 0, length - 1);
+
+    /* 第二步：逐个单词反转回来 */
+    while (i &lt; length)
+    {
+        while (i &lt; length &amp;&amp; sentence[i] == ' ')    /* 跳过空格 */
+        {
+            i++;
+        }
+
+        word_start = i;
+
+        while (i &lt; length &amp;&amp; sentence[i] != ' ')    /* 找到单词结尾 */
+        {
+            i++;
+        }
+
+        reverse_range(sentence, word_start, i - 1);
+    }
+}</code></pre>
+        </div>
+        <p class="answer-label">运行结果</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 测试用的 main</span></div>
+<pre><code>/* [fragment] 把上面 reverse_range 和 reverseWords 两段放在同一个文件里，
+   再接上这段 main，即可编译运行 */
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    char text[] = "Hello World";
+
+    reverseWords(text);
+
+    printf("%s\n", text);      /* 输出 World Hello */
+
+    return 0;
+}</code></pre>
+        </div>
+        <div class="output-box"><span class="out-label">Output</span>World Hello</div>
+        <div class="callout warn">
+          <div class="callout-title">为什么测试必须用 <code>char text[]</code></div>
+          <p>
+            写成 <code>char *text = "Hello World";</code> 再传给 <code>reverseWords</code>，
+            函数会去<strong>修改只读区的字符串字面量</strong> → 未定义行为、通常直接崩溃。
+            参数声明成 <code>char *</code> 是可以的（因为数组传进来会退化成指针），
+            但调用处必须传一个<strong>可写的字符数组</strong>。
+          </p>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">另一种解法：切词后倒序输出</div>
+          <p>
+            先用循环把每个单词的起始下标存进一个数组，再倒着打印。
+            这种方法更直观，但需要额外的数组，而且如果要求"把原字符串改掉"就做不到。
+            <strong>题目说 "transform it into"，意味着要原地改</strong>，所以两步反转更贴合题意。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q4b1">
+        <div class="sub-head">
+          <h3>Q4(b)(i) 找出 swapScores 的错误</h3>
+          <span class="marks">3 marks</span>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · Figure Q4(b)</span></div>
+<pre><code>void swapScores(int p1Score, int p2Score)
+{
+    int temp = p1Score;
+    p1Score = p2Score;
+    p2Score = temp;
+}
+
+int main(void)
+{
+    int player1 = 10;
+    int player2 = 20;
+
+    swapScores(player1, player2);
+
+    printf("Player 1 score: %d, Player 2 score: %d", player1, player2);
+
+    return 0;
+}</code></pre>
+        </div>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p><strong>核心错误：参数是按值传递的。</strong><code>p1Score</code> 和 <code>p2Score</code>
+            只是 <code>player1</code>、<code>player2</code> 的<strong>副本</strong>，
+            函数里交换的是这两个副本，函数一返回就消失了，调用者的变量一点没变。
+            所以输出仍然是 <code>Player 1 score: 10, Player 2 score: 20</code>。</p>
+          <p><strong>附带的问题：</strong>代码里用了 <code>printf</code> 却没有 <code>#include &lt;stdio.h&gt;</code>，
+            而且末尾没有换行符 <code>\n</code>。这两点不算"逻辑错误"，但可以一并指出。</p>
+        </div>
+      </div>
+
+      <div class="sub" id="q4b2">
+        <div class="sub-head">
+          <h3>Q4(b)(ii) 改正，让交换生效</h3>
+          <span class="marks">7 marks</span>
+        </div>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · 指针版</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+
+void swapScores(int *p1Score, int *p2Score)
+{
+    int temp = *p1Score;       /* 取出 p1 指向的值 */
+    *p1Score = *p2Score;       /* 把 p2 的值写进 p1 指向的位置 */
+    *p2Score = temp;
+}
+
+int main(void)
+{
+    int player1 = 10;
+    int player2 = 20;
+
+    swapScores(&amp;player1, &amp;player2);    /* 传地址 */
+
+    printf("Player 1 score: %d, Player 2 score: %d\n", player1, player2);
+
+    return 0;
+}</code></pre>
+        </div>
+        <div class="output-box"><span class="out-label">Output</span>Player 1 score: 20, Player 2 score: 10</div>
+        <p class="approach">
+          <b>三处改动：</b>① 形参改成 <code>int *</code>；② 函数体里所有 <code>p1Score</code> 改成 <code>*p1Score</code>；
+          ③ 调用处加 <code>&amp;</code>。少任何一处都不生效（少 ① 报类型错，少 ② 交换的是指针，少 ③ 编译错）。
+        </p>
+      </div>
+
+      <div class="sub" id="q4b3">
+        <div class="sub-head">
+          <h3>Q4(b)(iii) 解释为什么原来的写法不行</h3>
+          <span class="marks">5 marks</span>
+        </div>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p>C 语言<strong>只有按值传递（pass by value）</strong>。调用 <code>swapScores(player1, player2)</code> 时，
+            系统在函数自己的栈帧里新建了两个变量 <code>p1Score</code>、<code>p2Score</code>，
+            并把 <code>player1</code>、<code>player2</code> 的<strong>值</strong>复制进去。</p>
+          <p>函数里的三行代码交换的是这两个副本。函数返回时栈帧被回收，副本消失，
+            而 <code>main</code> 里的 <code>player1</code>、<code>player2</code> <strong>从头到尾没有被访问过</strong>，
+            自然保持原样。</p>
+          <p><strong>为什么传指针就行：</strong>传 <code>&amp;player1</code> 时，复制的是<strong>地址</strong>。
+            函数通过这个地址（<code>*p</code>）直接读写调用者的内存，
+            所以改的是"原件"而不是副本。</p>
+          <p><strong>严格的说法：</strong>C 里没有 C++ 那种引用传递。所谓"按引用传递"，
+            在 C 里其实是"按值传递了一个地址"。阅卷人通常希望看到这句话。</p>
+        </div>
+        <div class="qa-hint" style="border:0;padding:0">
+          <b>对应简答：</b><a href="concepts.html#c8">C-08</a> 就是这一问的完整版本。
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>UESTC1005 / UESTCHN1005 · Introductory Programming · 期末复习站</span>
+    <span>真题答案由复习站整理，非官方答案；代码已用 gcc 编译验证</span>
+    <a href="exams.html">真题总览</a>
+    <a href="exam-2025.html">2025 卷</a>
+    <a href="exam-2024.html">2024 卷</a>
+  </div>
+</footer>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

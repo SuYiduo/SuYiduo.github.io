@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>术语表 · C 语言考试常见说法 | UESTC1005</title>
+<meta name="description" content="UESTC1005 Introductory Programming 术语总结：程序与编译、类型与内存、指针与数组、函数与字符串、结构体与位运算、链表与复杂度、文件 I/O，共 90 余条，附考试里的标准说法。">
+<link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function ()
+    {
+      var theme = null;
+      try
+      {
+        theme = window.localStorage.getItem("ip-theme");
+      }
+      catch (e)
+      {
+      }
+
+      if (theme !== "light")
+      {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    }());
+  </script></head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-code">1005</span>
+      <span class="brand-name">Introductory Programming<small>期末复习站</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="knowledge.html">知识点</a>
+      <a href="handwrite.html">手写细节</a>
+      <a href="concepts.html">简答题</a>
+      <a href="exam-2025.html">真题精解</a>
+      <a href="rubric.html">评分细则</a>
+      <a href="glossary.html" aria-current="page">术语表</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-progress" title="全站复习进度">已复习 <span data-progress-global>0 / 47</span></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="layout">
+
+  <aside class="side">
+    <h2>八组术语</h2>
+    <ol>
+      <li><a href="#g1"><span class="num">01</span>程序、编译与错误</a></li>
+      <li><a href="#g2"><span class="num">02</span>数据与类型</a></li>
+      <li><a href="#g3"><span class="num">03</span>作用域与存储</a></li>
+      <li><a href="#g4"><span class="num">04</span>指针与数组</a></li>
+      <li><a href="#g5"><span class="num">05</span>函数与字符串</a></li>
+      <li><a href="#g6"><span class="num">06</span>结构体与位运算</a></li>
+      <li><a href="#g7"><span class="num">07</span>链表与复杂度</a></li>
+      <li><a href="#g8"><span class="num">08</span>文件 I/O</a></li>
+    </ol>
+  </aside>
+
+  <div>
+
+    <div class="page-head">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><span>术语表</span></nav>
+      <h1>术语表</h1>
+      <p class="lede">
+        简答题和"解释为什么"是按<strong>关键词</strong>给分的——说"数组在可写内存里"不如说
+        <em>writable stack memory</em>，说"程序崩了"不如说 <em>segmentation fault</em>。
+        这里把整门课的说法收在一起，每条给<strong>英文术语、中文名、一句话解释</strong>，
+        考试里该用哪个词也标了出来。
+      </p>
+      <div class="filter-bar">
+        <input type="search" id="gfilter" placeholder="搜术语：mask、segmentation、O(n)…" data-filter-input data-filter-item=".term" data-filter-count="#gcount" aria-label="搜索术语">
+        <span class="filter-count" id="gcount"></span>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="g1"><span class="sec-num">01</span>程序、编译与错误</h2>
+    <div class="glossary">
+      <div class="term">
+        <div class="term-name"><span class="term-en">source code</span><span class="term-cn">源代码</span></div>
+        <div class="term-def">人写的 <code>.c</code> 文本，还没经过编译。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">preprocessor</span><span class="term-cn">预处理器</span></div>
+        <div class="term-def">编译之前处理所有 <code>#</code> 开头的行：展开头文件、替换宏、删注释。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">preprocessor directive</span><span class="term-cn">预处理指令</span></div>
+        <div class="term-def"><code>#include</code>、<code>#define</code>、<code>#ifdef</code> 这类行。<strong>末尾不加分号</strong>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">header file</span><span class="term-cn">头文件</span></div>
+        <div class="term-def"><code>.h</code> 文件，放函数原型、类型、宏。用 <code>&lt;&gt;</code> 找标准库，用 <code>""</code> 先找当前目录。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">macro</span><span class="term-cn">宏</span></div>
+        <div class="term-def"><code>#define</code> 定义的<strong>文本替换</strong>，没有类型、没有作用域；带参数的宏要给每个参数加括号。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">include guard</span><span class="term-cn">头文件保护</span></div>
+        <div class="term-def"><code>#ifndef X_H / #define X_H … #endif</code>，防止同一个头被包含两次导致重复定义。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">compiler</span><span class="term-cn">编译器</span></div>
+        <div class="term-def">把 C 源代码翻译成目标文件 <code>.o</code>；语法错误在这一步报出来。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">linker</span><span class="term-cn">链接器</span></div>
+        <div class="term-def">把多个 <code>.o</code> 和库拼成可执行文件，确定函数地址。找不到实现时报 <em>undefined reference</em>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">syntax error</span><span class="term-cn">语法错误</span></div>
+        <div class="term-def">编译期就能发现：少分号、括号不配对、类型对不上。<strong>不生成可执行文件</strong>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">runtime error</span><span class="term-cn">运行时错误</span></div>
+        <div class="term-def">跑起来才出问题：除零、越界、野指针、栈溢出、无限递归。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">logic error</span><span class="term-cn">逻辑错误</span></div>
+        <div class="term-def">能编译、能运行、不崩溃，<strong>但结果不对</strong>。找错题考的基本都是它。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">undefined behaviour</span><span class="term-cn">未定义行为</span></div>
+        <div class="term-def">标准没规定结果的状态（越界、解引用野指针、有符号溢出）。<strong>不报错，最危险</strong>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">segmentation fault</span><span class="term-cn">段错误</span></div>
+        <div class="term-def">访问了不允许访问的内存（写只读段、解引用 NULL、野指针）。</div>
+        <div class="term-use">考试关键词：trying to write to read-only memory → <b>segmentation fault</b></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="g2"><span class="sec-num">02</span>数据与类型</h2>
+    <div class="glossary">
+      <div class="term">
+        <div class="term-name"><span class="term-en">bit / byte</span><span class="term-cn">位 / 字节</span></div>
+        <div class="term-def">1 byte = 8 bits；<code>unsigned char</code> 正好装 0–255。十六进制 1 位 = 4 位二进制。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">keyword</span><span class="term-cn">关键字</span></div>
+        <div class="term-def">C 只有 32 个（<code>int</code>、<code>struct</code>、<code>return</code>…），<strong>不能当变量名</strong>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">identifier</span><span class="term-cn">标识符</span></div>
+        <div class="term-def">变量/函数的名字：首字符是字母或下划线，只含字母数字下划线，<strong>区分大小写</strong>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">literal</span><span class="term-cn">字面量</span></div>
+        <div class="term-def">直接写在代码里的值：<code>10</code>、<code>3.5</code>、<code>'A'</code>、<code>"abc"</code>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">signed / unsigned</span><span class="term-cn">有符号 / 无符号</span></div>
+        <div class="term-def">unsigned 没有符号位，正数范围翻倍；混用比较时 <code>int</code> 会被转成 unsigned。</div>
+        <div class="term-use">考试关键词：<b>unsigned dedicates all 64 bits to positive values</b></div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">overflow</span><span class="term-cn">溢出</span></div>
+        <div class="term-def">值超出类型能表示的范围（<code>13!</code> 超 <code>int</code>）。有符号溢出是未定义行为，典型的"静默算错"。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">type conversion / cast</span><span class="term-cn">类型转换</span></div>
+        <div class="term-def">隐式：<code>int / double</code> 自动提升；显式：<code>(double) sum / n</code>。不做的话整数除法会丢小数。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">integer division</span><span class="term-cn">整数除法</span></div>
+        <div class="term-def">两个整数相除，结果仍是整数，小数部分<strong>截断</strong>（<code>7 / 2 == 3</code>）。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">modulo</span><span class="term-cn">取余</span></div>
+        <div class="term-def"><code>%</code>：<code>123 % 10 == 3</code>，取最后一位；结合 <code>/ 10</code> 可以逐位拆数。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">ASCII</span><span class="term-cn">字符编码</span></div>
+        <div class="term-def"><code>'A'</code>=65、<code>'a'</code>=97（差 32）、<code>'0'</code>=48。字符在 C 里就是小整数。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">sizeof</span><span class="term-cn">求大小运算符</span></div>
+        <div class="term-def">编译期求字节数，<strong>不是函数</strong>；<code>sizeof('a')</code> 在 C 里是 4（字符常量是 int）。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">two's complement</span><span class="term-cn">补码</span></div>
+        <div class="term-def">负数在内存里的表示方式：<code>-1</code> 是"所有位都是 1"，转成 unsigned 会变成最大值。</div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="g3"><span class="sec-num">03</span>作用域与存储</h2>
+    <div class="glossary">
+      <div class="term">
+        <div class="term-name"><span class="term-en">scope</span><span class="term-cn">作用域</span></div>
+        <div class="term-def">名字可见的范围，由 <code>{ }</code> 决定。出了作用域就用不到这个名字。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">lifetime</span><span class="term-cn">生命周期</span></div>
+        <div class="term-def">变量占用的内存在什么时候存在：局部变量随函数调用创建、返回销毁；static 一直存在。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">global variable</span><span class="term-cn">全局变量</span></div>
+        <div class="term-def">定义在所有函数之外，整个程序可见，默认初始化为 0。用得越少越好。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">static</span><span class="term-cn">静态</span></div>
+        <div class="term-def">修饰局部变量：只初始化一次、函数返回仍在；修饰全局变量/函数：<strong>只在本文件可见</strong>（内部链接）。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">stack memory</span><span class="term-cn">栈内存</span></div>
+        <div class="term-def">放局部变量的区域，由编译器自动分配/释放，快但小，后进先出。</div>
+        <div class="term-use">考试关键词：<b>writable stack memory</b>（可写的栈）</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">heap memory</span><span class="term-cn">堆内存</span></div>
+        <div class="term-def">大而灵活的内存池，用 <code>malloc</code> 申请、<code>free</code> 归还，由程序员负责。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">memory leak</span><span class="term-cn">内存泄漏</span></div>
+        <div class="term-def"><code>malloc</code> 了却没 <code>free</code>，或者指针丢了——这块内存再也还不回去。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">dangling pointer</span><span class="term-cn">悬垂指针</span></div>
+        <div class="term-def">指向已经 <code>free</code> 掉的内存，或指向已返回函数的局部变量。<strong>再解引用就是未定义行为</strong>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">padding / alignment</span><span class="term-cn">对齐填充</span></div>
+        <div class="term-def">为了让成员按自身大小对齐而插入的空字节，所以 <code>sizeof(struct)</code> 常大于成员之和。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">dynamic memory allocation</span><span class="term-cn">动态内存分配</span></div>
+        <div class="term-def">运行时才决定大小：<code>malloc(n * sizeof(int))</code>，要强制转换并检查 <code>NULL</code>。</div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="g4"><span class="sec-num">04</span>指针与数组</h2>
+    <div class="glossary">
+      <div class="term">
+        <div class="term-name"><span class="term-en">pointer</span><span class="term-cn">指针</span></div>
+        <div class="term-def">存放<strong>内存地址</strong>的变量。64 位系统上一个指针占 8 字节。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">address-of operator</span><span class="term-cn">取地址 <code>&amp;</code></span></div>
+        <div class="term-def">取出变量的地址，<code>scanf</code> 里就靠它。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">dereference operator</span><span class="term-cn">解引用 <code>*</code></span></div>
+        <div class="term-def">取出指针所指向的值；<code>*p</code> 与 <code>&amp;<var>x</var></code> 互为逆运算。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">NULL pointer</span><span class="term-cn">空指针</span></div>
+        <div class="term-def">不指向任何东西的指针（值为 0）。<strong>解引用 NULL 会崩</strong>，所以先判空。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">void pointer</span><span class="term-cn">无类型指针</span></div>
+        <div class="term-def">可以装任意类型的地址，但<strong>不能直接解引用</strong>，要先强转。<code>malloc</code> 返回的就是它。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">double pointer</span><span class="term-cn">二级指针</span></div>
+        <div class="term-def"><code>int **pp</code>：指向指针的指针。要在函数里改调用者的指针（比如链表 head）就得用它。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">pointer arithmetic</span><span class="term-cn">指针算术</span></div>
+        <div class="term-def"><code>p + 1</code> 前进 <code>sizeof(*p)</code> 字节；<code>p2 - p1</code> 得到相隔的<strong>元素个数</strong>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">array</span><span class="term-cn">数组</span></div>
+        <div class="term-def">同类型、连续内存的一组元素，<strong>下标从 0</strong>；<code>a[i]</code> 等价 <code>*(a + i)</code>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">out-of-bounds</span><span class="term-cn">越界</span></div>
+        <div class="term-def">访问了 <code>0 .. n-1</code> 之外的下标。C 不检查，结果是垃圾值或崩溃。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">array decay</span><span class="term-cn">数组退化</span></div>
+        <div class="term-def">数组名在表达式里变成首元素地址；传进函数后形参是指针，<code>sizeof</code> 失效，所以要额外传长度。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">row-major order</span><span class="term-cn">行优先</span></div>
+        <div class="term-def">二维数组内存里先放完第 0 行再放第 1 行；所以作参数时<strong>第二维必须写</strong>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">pass by value</span><span class="term-cn">按值传递</span></div>
+        <div class="term-def">把实参的值拷贝给形参，函数里改的是副本，<strong>改不到实参</strong>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">pass by reference</span><span class="term-cn">按引用传递</span></div>
+        <div class="term-def">C 里其实是"传地址"：把指针拷一份，但仍指向调用者的变量，所以能改到实参。</div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="g5"><span class="sec-num">05</span>函数与字符串</h2>
+    <div class="glossary">
+      <div class="term">
+        <div class="term-name"><span class="term-en">function prototype</span><span class="term-cn">函数原型</span></div>
+        <div class="term-def">只写返回类型、名字、参数类型，<strong>以分号结尾</strong>；让编译器在调用前知道它存在。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">argument / parameter</span><span class="term-cn">实参 / 形参</span></div>
+        <div class="term-def">调用时传进去的值是实参；函数定义里接收它的变量是形参。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">recursion</span><span class="term-cn">递归</span></div>
+        <div class="term-def">函数调用自己，必须有 <strong>base case</strong>；每次调用都压栈，所以比循环慢。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">base case</span><span class="term-cn">基准情况</span></div>
+        <div class="term-def">递归的终止条件（如 <code>sum(0) = 0</code>）。没有它就是无限递归 → 栈溢出。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">stack overflow</span><span class="term-cn">栈溢出</span></div>
+        <div class="term-def">栈空间用尽：递归太深，或局部数组太大。<strong>和整数溢出不是一回事</strong>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">function pointer</span><span class="term-cn">函数指针</span></div>
+        <div class="term-def"><code>int (*fp)(int, int);</code> 存的函数的入口地址；用于回调、动态选函数、传比较器。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">string</span><span class="term-cn">字符串</span></div>
+        <div class="term-def">以 <code>'\0'</code> 结尾的 char 数组；<code>"abc"</code> 占 4 个字节。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">null character</span><span class="term-cn">空字符 <code>'\0'</code></span></div>
+        <div class="term-def">值为 0 的字符，标记字符串结束。<strong>不等于字符 <code>'0'</code>（值 48）</strong>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">string literal</span><span class="term-cn">字符串字面量</span></div>
+        <div class="term-def"><code>"Hainan"</code> 存在<strong>只读内存</strong>里，不能改；<code>char[]</code> 才是副本、可改。</div>
+        <div class="term-use">考试关键词：stored in <b>read-only memory</b> / <b>read-only segment</b></div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">buffer</span><span class="term-cn">缓冲区</span></div>
+        <div class="term-def">存放输入输出数据的临时区域。<code>char buf[40]</code>；用 <code>fgets</code> 时容量含 <code>'\0'</code>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">buffer overflow</span><span class="term-cn">缓冲区溢出</span></div>
+        <div class="term-def">写入超过数组容量（<code>strcpy</code>、裸 <code>%s</code>）。是未定义行为，也是经典安全漏洞。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">strlen / strcpy / strcmp</span><span class="term-cn">string.h 常用函数</span></div>
+        <div class="term-def"><code>strlen</code> 数到 <code>'\0'</code>；<code>strcpy</code> 复制（不检查长度）；<code>strcmp</code> 比较内容，<strong>返回 0 才相等</strong>。</div>
+        <div class="term-use">考试关键词：<b>strcmp(a, b) == 0</b>（值比较，不是地址比较）</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">strstr / strchr</span><span class="term-cn">查找子串 / 字符</span></div>
+        <div class="term-def">找到返回指针，找不到返回 <code>NULL</code>。</div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="g6"><span class="sec-num">06</span>结构体与位运算</h2>
+    <div class="glossary">
+      <div class="term">
+        <div class="term-name"><span class="term-en">structure</span><span class="term-cn">结构体</span></div>
+        <div class="term-def">把不同类型的数据打包成一个类型，定义<strong>以分号结尾</strong>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">member</span><span class="term-cn">成员</span></div>
+        <div class="term-def">结构体里的一个字段。变量用 <code>.</code>，指针用 <code>-&gt;</code>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">arrow operator</span><span class="term-cn"><code>-&gt;</code> 运算符</span></div>
+        <div class="term-def"><code>p-&gt;id</code> 等价于 <code>(*p).id</code>。链表里几乎所有访问都是它。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">typedef</span><span class="term-cn">类型别名</span></div>
+        <div class="term-def">给类型起外号：<code>typedef struct Node { … } Node;</code> 之后可以写 <code>Node n;</code>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">self-referential structure</span><span class="term-cn">自引用结构</span></div>
+        <div class="term-def">结构体里有指向同类型的指针。<strong>写 <code>struct Node *next;</code></strong>，因为 typedef 名此时还没生效。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">enum</span><span class="term-cn">枚举</span></div>
+        <div class="term-def">给整数常量起名字，比如 <code>RECORD_META = 0</code>、<code>RECORD_DATA = 1</code>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">bitwise operator</span><span class="term-cn">位运算符</span></div>
+        <div class="term-def"><code>&amp;</code> 与、<code>|</code> 或、<code>^</code> 异或、<code>~</code> 取反、<code>&lt;&lt;</code> 左移、<code>&gt;&gt;</code> 右移——逐位操作。</div>
+        <div class="term-use">别和逻辑运算符 <code>&amp;&amp;</code> <code>||</code> <code>!</code> 混：那几个只看整体真假</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">mask</span><span class="term-cn">掩码</span></div>
+        <div class="term-def">用来"选出某些位"的数：想要保留的位置写 1，其余写 0，再与运算。</div>
+        <div class="term-use">考试关键词：<b>mask = (1 &lt;&lt; 5)</b>，即 0x20</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">set / clear / toggle a bit</span><span class="term-cn">置位 / 清零 / 翻转</span></div>
+        <div class="term-def"><code>x |= (1 &lt;&lt; n)</code> 置 1；<code>x &amp;= ~(1 &lt;&lt; n)</code> 清 0；<code>x ^= (1 &lt;&lt; n)</code> 翻转。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">bit field</span><span class="term-cn">位域 / 位标志</span></div>
+        <div class="term-def">把若干个 0/1 状态压进一个字节里（如 8 位状态字）。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">short-circuit evaluation</span><span class="term-cn">短路求值</span></div>
+        <div class="term-def"><code>&amp;&amp;</code> 左边假右边不算；<code>||</code> 左边真右边不算。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">fall-through</span><span class="term-cn">贯穿</span></div>
+        <div class="term-def"><code>switch</code> 的 case 后面没写 <code>break</code>，会接着执行下一个 case。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">ternary operator</span><span class="term-cn">三目运算符</span></div>
+        <div class="term-def"><code>cond ? a : b</code>，是 if-else 的表达式写法。</div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="g7"><span class="sec-num">07</span>链表与复杂度</h2>
+    <div class="glossary">
+      <div class="term">
+        <div class="term-name"><span class="term-en">node</span><span class="term-cn">节点</span></div>
+        <div class="term-def">链表的一块：<strong>数据 + 指向下一个节点的指针</strong>。用 <code>malloc</code> 在堆上创建。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">head</span><span class="term-cn">头节点 / 头指针</span></div>
+        <div class="term-def">整条链的入口。空链表的 head 是 <code>NULL</code>；<strong>遍历时要保留它</strong>，用临时指针走。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">traverse</span><span class="term-cn">遍历</span></div>
+        <div class="term-def"><code>for (p = head; p != NULL; p = p-&gt;next)</code>。循环条件写 <code>p-&gt;next != NULL</code> 会漏掉最后一个节点。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">tail pointer</span><span class="term-cn">尾指针</span></div>
+        <div class="term-def">指向最后一个节点，让"末尾追加"不必每次都从头走到尾。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">singly linked list</span><span class="term-cn">单向链表</span></div>
+        <div class="term-def">只有一个方向，只能从头往后走；尾节点的 next 是 <code>NULL</code>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">doubly linked list</span><span class="term-cn">双向链表</span></div>
+        <div class="term-def">每个节点多一个 <code>prev</code>，可从尾往前；<strong>不会降低查找复杂度</strong>（仍是 O(n)）。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">circular linked list</span><span class="term-cn">循环链表</span></div>
+        <div class="term-def">尾节点的 next 指回第一个节点。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">time complexity</span><span class="term-cn">时间复杂度</span></div>
+        <div class="term-def">操作次数随数据量 n 增长的量级，用 Big-O 表示。写答案时要写出 <strong>O(n)</strong> 这种记号。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">Big-O notation</span><span class="term-cn">大 O 记号</span></div>
+        <div class="term-def">只保留增长最快的项、忽略常数。O(1) 常数；O(log n) 二分；O(n) 线性；O(n²) 冒泡。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">linear search</span><span class="term-cn">线性查找</span></div>
+        <div class="term-def">从头逐个比较，最坏要看 n 个。<strong>数组和链表都是 O(n)</strong>，数组没优势。</div>
+        <div class="term-use">考试关键词：linear search <b>remains O(n)</b>（worst case inspects all n nodes）</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">binary search</span><span class="term-cn">二分查找</span></div>
+        <div class="term-def">要求有序 + 能直接取中点，每次砍一半 → O(log n)。链表中点未知时要 O(n) 走一半，会退化。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">hash table</span><span class="term-cn">哈希表</span></div>
+        <div class="term-def">用 key 直接算出槽位，平均 <strong>O(1)</strong>；要处理冲突（链地址法）。</div>
+        <div class="term-use">考试关键词：hash table → <b>O(1) average</b></div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">balanced BST</span><span class="term-cn">平衡二叉搜索树</span></div>
+        <div class="term-def">AVL / 红黑树，每层砍掉一半 → <strong>O(log n)</strong>，还支持有序查询。</div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="g8"><span class="sec-num">08</span>文件 I/O</h2>
+    <div class="glossary">
+      <div class="term">
+        <div class="term-name"><span class="term-en">stream</span><span class="term-cn">流</span></div>
+        <div class="term-def">C 把输入输出看成字节/字符的序列。程序启动时已打开 <code>stdin</code>、<code>stdout</code>、<code>stderr</code>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">FILE *</span><span class="term-cn">文件指针</span></div>
+        <div class="term-def"><code>fopen</code> 返回的句柄；打开失败返回 <code>NULL</code>，<strong>必须检查</strong>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">file mode</span><span class="term-cn">打开模式</span></div>
+        <div class="term-def"><code>"r"</code> 读（不存在则失败）；<code>"w"</code> 写（<strong>先清空</strong>）；<code>"a"</code> 追加。加 <code>b</code> 是二进制。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">fclose</span><span class="term-cn">关闭文件</span></div>
+        <div class="term-def">释放文件句柄并<strong>刷新缓冲区</strong>；成功返回 0。忘了它会丢数据，也白丢 1 分。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">fflush</span><span class="term-cn">刷新缓冲区</span></div>
+        <div class="term-def">把缓冲区里还没写盘的数据立刻写出去；只对输出流有意义。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">fprintf / fscanf</span><span class="term-cn">格式化读写</span></div>
+        <div class="term-def">用法和 printf/scanf 一样，只是第一个参数是文件。<code>fscanf</code> 返回成功读到的项数。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">fgets / fputs</span><span class="term-cn">按行读写</span></div>
+        <div class="term-def"><code>fgets</code> 读一行、保留换行、到 EOF 返回 <code>NULL</code>；<code>fputs</code> 写字符串。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">fgetc / fputc</span><span class="term-cn">按字符读写</span></div>
+        <div class="term-def">读/写一个字符；读到文件尾返回 <code>EOF</code>。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">EOF</span><span class="term-cn">文件结束标志</span></div>
+        <div class="term-def">一个特殊常量（通常是 -1），不是文件里的某个字符。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">feof</span><span class="term-cn">是否到文件尾</span></div>
+        <div class="term-def">在上一次读取<strong>失败之后</strong>才变真，所以 <code>while (!feof(f))</code> 会多处理一次。</div>
+      </div>
+      <div class="term">
+        <div class="term-name"><span class="term-en">buffering</span><span class="term-cn">缓冲</span></div>
+        <div class="term-def">读写先攒在内存里再成块传输；程序崩溃时缓冲区里的数据会丢。</div>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-title">怎么用这一页</div>
+      <p>
+        做简答题时如果卡在"不知道怎么措辞"，回来查一下这里给的英文说法。
+        其中标了<strong>考试关键词</strong>的几条（<em>writable stack memory</em>、<em>segmentation fault</em>、
+        <em>remains O(n)</em>、<em>read-only memory</em>）是官方评分细则里明确点名的词，写进答案里就是分。
+      </p>
+      <p>
+        想按考点复习，去 <a href="concepts.html">简答题</a>；想看这些词在真题里怎么用，去
+        <a href="exam-2025.html">2025 卷</a> 和 <a href="rubric.html">评分细则</a>。
+      </p>
+    </div>
+
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>UESTC1005 / UESTCHN1005 · Introductory Programming · 期末复习站</span>
+    <span>术语取自课程讲义 12 讲 · Tutorial 3 评分细则</span>
+    <a href="index.html">首页</a>
+    <a href="rubric.html">评分细则</a>
+    <a href="concepts.html">简答题</a>
+  </div>
+</footer>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

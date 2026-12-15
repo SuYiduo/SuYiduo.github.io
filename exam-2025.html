@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2025 年 12 月卷 · 逐小问精解 | UESTC1005 真题</title>
+<meta name="description" content="UESTC1005 Introductory Programming 2025 年 12 月期末卷 Q1-Q4 按小问拆分：阶乘与级数、密码校验、结构体输出与位运算、链表与文件，含完整答案代码。">
+<link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function ()
+    {
+      var theme = null;
+      try
+      {
+        theme = window.localStorage.getItem("ip-theme");
+      }
+      catch (e)
+      {
+      }
+
+      if (theme !== "light")
+      {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    }());
+  </script></head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-code">1005</span>
+      <span class="brand-name">Introductory Programming<small>期末复习站</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="knowledge.html">知识点</a>
+      <a href="handwrite.html">手写细节</a>
+      <a href="concepts.html">简答题</a>
+      <a href="exams.html" aria-current="page">真题精解</a>
+      <a href="rubric.html">评分细则</a>
+      <a href="glossary.html">术语表</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-progress" title="全站复习进度">已复习 <span data-progress-global>0 / 46</span></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="layout">
+
+  <aside class="side">
+    <h2>2025 卷</h2>
+    <ol>
+      <li><a href="#q1"><span class="num">Q1</span>阶乘与指数级数</a></li>
+      <li><a href="#q2"><span class="num">Q2</span>密码校验（不许用字符串）</a></li>
+      <li><a href="#q3"><span class="num">Q3</span>结构体输出 + 位标志 + 字符串</a></li>
+      <li><a href="#q4"><span class="num">Q4</span>智能电表：链表 + 文件</a></li>
+    </ol>
+    <h2>其他年份</h2>
+    <ol>
+      <li><a href="exam-2024.html"><span class="num">24</span>2024 年 12 月</a></li>
+      <li><a href="exam-2023.html"><span class="num">23</span>2023 年 12 月</a></li>
+      <li><a href="exams.html"><span class="num">←</span>返回真题总览</a></li>
+    </ol>
+  </aside>
+
+  <div>
+
+    <div class="page-head">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="exams.html">真题精解</a><span class="crumb-sep" aria-hidden="true">/</span><span>2025 年卷</span></nav>
+      <h1>2025 年 12 月卷</h1>
+      <p class="lede">
+        Date: Dec. 28th, 2025 · 09:30–11:30 · 100 marks · 4 questions × 25 marks。 
+        这一份是<strong>最新、最该先做</strong>的。四道题的骨架和 2024 几乎一致，但把"指针回归"换成了
+        "结构体 + 位运算 + 字符数组不许用 string.h"，是三年里<strong>限制条件最多</strong>的一份。
+      </p>
+      <div class="meta-row">
+        <span><b>4</b> 道大题</span>
+        <span><b>22</b> 个小问（含 i / ii 分项）</span>
+        <span><b>120</b> 分钟</span>
+        <span>满分 100</span>
+      </div>
+      <div class="callout exam" style="margin:22px 0 0">
+        <div class="callout-title">这一卷有官方评分细则</div>
+        <p>
+          Tutorial 3 逐条讲了这一卷怎么给分（每个 +1 / +2 对应哪个代码元素）。
+          <strong>本页的答案已按官方口径校对过</strong>——包括 Q1(d) 要把"小于 epsilon 的那一项"算进总和。
+          想直接看"分数长在哪"，去 <a href="rubric.html">评分细则</a>；想查术语用词，去 <a href="glossary.html">术语表</a>。
+        </p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <section class="qsec" id="q1">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q1</span>指数函数的级数展开</h2>
+        <span class="qsec-marks">25 marks · 7+2+8+8</span>
+        <label class="track"><input type="checkbox" data-track="e-2025-q1">Q1 已掌握</label>
+      </div>
+
+      <div class="qsec-scenario">
+        题目背景：e<sup>x</sup> = Σ<sub>k=0</sub><sup>∞</sup> x<sup>k</sup>/k! = 1 + x + x²/2! + x³/3! + …。
+        四个小问层层递进：先写阶乘，再按"项数"求和，最后按"精度"求和。
+        <strong>难点全在 (c)(d) 的两层关系：项数 vs 精度。</strong>
+      </div>
+
+      <div class="sub" id="q1a">
+        <div class="sub-head">
+          <h3>Q1(a) 补全 factorial</h3>
+          <span class="marks">7 marks</span>
+        </div>
+        <p class="ask">
+          补全 C 函数，计算非负整数 <code>n</code> 的阶乘。函数头已给：
+          <code>unsigned long long factorial(unsigned int n)</code>。
+        </p>
+        <p class="approach">
+          <b>思路：</b>循环从 2 乘到 n，结果用 1 起步。这样 <code>n = 0</code> 或 <code>n = 1</code> 时循环一次都不执行，
+          直接返回 1 —— 正好满足 0! = 1，不必写特判。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · factorial</span></div>
+<pre><code>unsigned long long factorial(unsigned int n)
+{
+    unsigned long long result = 1;
+    unsigned int i;
+
+    if (n == 0)                  /* 基准情况显式写出来：官方 +1 分 */
+    {
+        return 1;
+    }
+
+    for (i = 1; i &lt;= n; i++)
+    {
+        result = result * i;
+    }
+
+    return result;
+}</code></pre>
+        </div>
+        <div class="callout exam">
+          <div class="callout-title">官方 7 分细则（Tutorial 3）</div>
+          <ul>
+            <li><b>+1</b> <code>n == 0</code> 的基准情况返回 1。</li>
+            <li><b>+2</b> 累加变量声明为 <code>unsigned long long</code>，与返回类型一致。</li>
+            <li><b>+2</b> 循环边界正确（1 到 n）+ 乘法累加。</li>
+            <li><b>+2</b> 其余正确（<code>result = 1</code> 初始化、<code>return result;</code>、无语法错）。</li>
+          </ul>
+          <p>
+            所以这里<strong>故意写了显式的 <code>if (n == 0)</code></strong>：
+            虽然从 2 开始循环也能得到 0! = 1，但把基准情况写出来，阅卷时那 +1 分才拿得 unquestionable。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q1b">
+        <div class="sub-head">
+          <h3>Q1(b) 为什么返回 unsigned long long 而不是 int</h3>
+          <span class="marks">2 marks</span>
+        </div>
+        <p class="ask">这种题只值 2 分，写两句结论即可，不要展开成小作文。</p>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p><strong>① 范围更大，避免溢出。</strong><code>int</code> 通常只有 32 位，最大 2,147,483,647，
+            而 13! = 6,227,020,800 已经超过它，从 13 开始结果就错了。
+            <code>unsigned long long</code> 至少 64 位，能表达到 20!。</p>
+          <p><strong>② 阶乘永远非负，用 unsigned 更合适。</strong>符号位被让出来当数值位，正数上限再翻一倍。</p>
+        </div>
+        <p class="approach">
+          <b>写法建议：</b>"unsigned long long has a much larger range (≥64 bits) than int (32 bits), so factorial
+          values that overflow int can still be represented. Factorials are never negative, so an unsigned type
+          better matches the data and makes full use of all the bits."
+        </p>
+      </div>
+
+      <div class="sub" id="q1c">
+        <div class="sub-head">
+          <h3>Q1(c) 求前 n 项之和 <code>exp_n</code></h3>
+          <span class="marks">8 marks</span>
+        </div>
+        <p class="ask">
+          补全 <code>double exp_n(double x, unsigned int n)</code>：把级数的前 n 项加起来。
+          可以用 <code>factorial</code>，但<strong>不许用任何其他 C 函数</strong>（意思是不能用 <code>pow</code>）。
+        </p>
+        <p class="approach">
+          <b>思路：</b>第 k 项是 x<sup>k</sup>/k!。用一个变量 <code>power</code> 逐次乘 x 得到 x<sup>k</sup>
+          （因为不能用 <code>pow</code>），分母直接调 <code>factorial(k)</code>。
+          循环 <code>k = 0 … n-1</code> 正好是 n 项。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · exp_n</span></div>
+<pre><code>double exp_n(double x, unsigned int n)
+{
+    double sum = 0.0;
+    double power = 1.0;          /* x 的 k 次幂，从 x^0 = 1 开始 */
+    unsigned int k;
+
+    for (k = 0; k &lt; n; k++)
+    {
+        sum = sum + power / (double) factorial(k);
+        power = power * x;       /* 下一轮是 x^(k+1) */
+    }
+
+    return sum;
+}</code></pre>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">三个容易丢分的点</div>
+          <ul>
+            <li><strong>n 项 = k 从 0 到 n-1</strong>。写 <code>k &lt;= n</code> 就变成 n+1 项了。若阅卷按 k=0…n 理解，
+              循环条件改成 <code>k &lt;= n</code> 并加一句注释说明"n 项含第 0 项"也行——<strong>关键是把你的约定写清楚</strong>。</li>
+            <li><code>power / (double) factorial(k)</code> 里的强制转换：<code>power</code> 已经是 double，
+              所以其实会自动提升；但写出来更稳，也表明你知道整数除法的问题。</li>
+            <li>不要每次循环都重新算 x<sup>k</sup> 和 k!（嵌套循环），<strong>能用一个变量递推就用一个变量</strong>——这题的"效率意识"常被写进评分标准。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub" id="q1d">
+        <div class="sub-head">
+          <h3>Q1(d) 按精度求和 <code>exp_epsilon</code></h3>
+          <span class="marks">8 marks</span>
+        </div>
+        <p class="ask">
+          补全 <code>double exp_epsilon(double x, double epsilon)</code>：不断累加级数的项，
+          <strong>直到最后一项的绝对值小于 epsilon 为止</strong>。同样只能用 <code>factorial</code>。
+        </p>
+        <p class="approach">
+          <b>思路：</b>这题比 (c) 聪明的地方在于：<strong>不用 factorial 更快</strong>。
+          相邻两项的关系是 <code>term(k+1) = term(k) * x / (k+1)</code>，于是不需要重新算阶乘，
+          也不会因为阶乘溢出而崩。<code>epsilon</code> 是正的小数（如 1e-6），
+          每轮要用<strong>绝对值</strong>判断——因为 x 为负时项会正负交替，不能用 <code>term &lt; epsilon</code> 直接判。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · exp_epsilon</span></div>
+<pre><code>double exp_epsilon(double x, double epsilon)
+{
+    double sum = 0.0;
+    double term = 1.0;           /* 第 0 项：x^0 / 0! = 1 */
+    double absolute_term;
+    unsigned int k = 0;
+
+    while (1)
+    {
+        sum = sum + term;        /* 关键：先加进去，这一项就是“最后一项” */
+
+        if (term &lt; 0.0)
+        {
+            absolute_term = -term;   /* 手写绝对值，不用 fabs */
+        }
+        else
+        {
+            absolute_term = term;
+        }
+
+        if (absolute_term &lt; epsilon)
+        {
+            break;               /* 加完之后再停 */
+        }
+
+        k++;
+        term = term * x / (double) k;   /* 递推下一项 */
+    }
+
+    return sum;
+}</code></pre>
+        </div>
+        <div class="callout exam">
+          <div class="callout-title">这一问的官方口径：小于 epsilon 的项也要加进去</div>
+          <p>
+            题目说 "until the absolute value of the final term becomes less than epsilon"。
+            官方评分标准把它解释为：<strong>那个"小到可以忽略"的项，就是级数的最后一项，属于总和</strong>。
+            所以顺序必须是 <strong>先 <code>sum += term;</code>，再 <code>if (|term| &lt; epsilon) break;</code></strong>。
+          </p>
+          <p>
+            官方评分细则（Tutorial 3）里写得很直白：
+            <em>"Includes in sum the first term with |term| &lt; epsilon, and adds no smaller terms"</em>，
+            并且把"先 break 后加"列为 <strong>−2 分</strong>的典型错误。
+            换成"当 |term| ≥ epsilon 就继续加"的写法会少加这一项——数字上看只差 1e-7，
+            但按评分标准就是丢 2 分。详见 <a href="rubric.html#q1">评分细则 Q1</a>。
+          </p>
+          <p>
+            <strong>为什么这里用"相邻项递推"而不是官方解里的 <code>power / factorial(k)</code>：</strong>
+            两者数学上等价，但 <code>unsigned long long</code> 最大只到 20!。<code>|x| ≥ 4</code> 时要收敛到 1e-6
+            需要算到二十多项，阶乘一溢出，项的大小就乱跳，<strong>循环可能永远退不出来</strong>。
+            递推式 <code>term = term * x / k</code> 不带阶乘，任意 x 都稳定。两种写法都能拿满这 8 分。
+          </p>
+        </div>
+        <p class="approach">
+          <b>易错提示：</b>① 忘了绝对值 → x 为负时第一项就 <code>&lt; epsilon</code>，直接返回 1 项就停；
+          ② <strong>先 break 后加</strong> → 少一项，官方明确扣 2 分；
+          ③ 调用 <code>fabs</code> / <code>pow</code> → 题目禁止用其他 C 函数。
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="qsec" id="q2">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q2</span>密码校验（不许用字符串库）</h2>
+        <span class="qsec-marks">25 marks · 2+7+3+5+8</span>
+        <label class="track"><input type="checkbox" data-track="e-2025-q2">Q2 已掌握</label>
+      </div>
+
+      <div class="qsec-scenario">
+        朋友在做一个游戏网站，要你写 C 语言注册页的密码校验。<strong>硬性限制：You are not allowed to use strings.</strong>
+        意思是不能 <code>#include &lt;string.h&gt;</code>、不能用 <code>strlen</code>/<code>strcmp</code>，
+        只能一个一个字符地处理。这是整份卷子最容易因为"习惯性 strcat"而丢分的题。
+      </div>
+
+      <div class="sub" id="q2a">
+        <div class="sub-head">
+          <h3>Q2(a) 打印说明文字 instructions</h3>
+          <span class="marks">2 marks</span>
+        </div>
+        <p class="ask">
+          写一个函数 <code>instructions</code>，在屏幕上打印两条规则：
+          ① 密码长度 8–12 个字符；② 密码必须含至少一个大写字母、一个数字、以及 @ $ ! % 中的一个特殊字符。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · instructions</span></div>
+<pre><code>void instructions(void)
+{
+    printf("1) Password must be between 8-12 characters long\n");
+    printf("2) Password must contain at least one capital letter (A), ");
+    printf("one digit (1), and one special character from @, $, !, and %%\n");
+}</code></pre>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">就一个陷阱：% 要写两次</div>
+          <p>
+            要打印一个 <code>%</code> 符号，printf 里必须写 <code>%%</code>。
+            写成单个 <code>%</code> 会被当成格式符的开始，后面的 <code>\n"</code> 被当成转换说明，输出乱掉甚至崩溃。
+            这题只值 2 分，但名字都白送。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q2b">
+        <div class="sub-head">
+          <h3>Q2(b) 读入密码 <code>int password(char *parr)</code></h3>
+          <span class="marks">7 marks</span>
+        </div>
+        <p class="ask">
+          写 <code>int password(char *parr)</code>：提示用户输入密码，把字符一个个存进 <code>*parr</code>；
+          <strong>遇到回车或超过最大长度就停止存储</strong>；返回用户输入的字符个数。
+        </p>
+        <p class="approach">
+          <b>思路：</b>用 <code>getchar()</code> 一次一个字符地读，读到 <code>'\n'</code> 结束。
+          计数没到上限就存进数组并 <code>count++</code>；到上限就<strong>继续读但不再存</strong>（把多余的字符吃掉），
+          最后补一个 <code>'\0'</code>，返回 <code>count</code>。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · password</span></div>
+<pre><code>#define MAX_LENGTH 12
+
+int password(char *parr)
+{
+    int count = 0;
+    char ch;
+
+    printf("Enter your password: ");
+
+    do
+    {
+        ch = getchar();
+
+        if (ch != '\n' &amp;&amp; count &lt; MAX_LENGTH)
+        {
+            parr[count] = ch;
+            count++;
+        }
+
+        /* 超过上限的字符被读掉但不存储，避免留在缓冲区里 */
+    } while (ch != '\n');
+
+    parr[count] = '\0';
+
+    return count;
+}</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">为什么"继续读但不存"更好</div>
+          <p>
+            如果一超过 12 个字符就 <code>break</code>，用户剩下的字符还留在输入缓冲区里，
+            下一个 <code>scanf</code>/<code>getchar</code> 会读到这些"残渣"，后面的程序全部错位。
+            把它读完、只丢掉，是最稳的写法 —— 这也是 Lab 3 讲的"consume the rest of the line"。
+          </p>
+          <p>
+            另外注意题目说的是"<strong>存进 *parr</strong>"，即用下标 <code>parr[count]</code> 或
+            <code>*(parr + count)</code> 都行；数组和指针在这里是等价的。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q2c">
+        <div class="sub-head">
+          <h3>Q2(c) 长度校验 <code>void len_verify(int size)</code></h3>
+          <span class="marks">3 marks</span>
+        </div>
+        <p class="ask">
+          检查密码长度是否符合第 1 条规则（8–12）。不符合打印错误信息，符合打印 OK。
+          <code>size</code> 就是 <code>password</code> 的返回值。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · len_verify</span></div>
+<pre><code>void len_verify(int size)
+{
+    if (size &gt;= 8 &amp;&amp; size &lt;= 12)
+    {
+        printf("Password length OK\n");
+    }
+    else
+    {
+        printf("Error: password must be between 8 and 12 characters long\n");
+    }
+}</code></pre>
+        </div>
+        <p class="approach">
+          <b>易错：</b>不能写 <code>8 &lt;= size &lt;= 12</code> —— C 会先算 <code>8 &lt;= size</code> 得到 0 或 1，
+          再算 <code>(0 或 1) &lt;= 12</code>，结果恒为真。必须写成两个比较用 <code>&amp;&amp;</code> 连起来。
+        </p>
+      </div>
+
+      <div class="sub" id="q2d">
+        <div class="sub-head">
+          <h3>Q2(d) 加掩码：用 getch() 不显示明文</h3>
+          <span class="marks">5 marks</span>
+        </div>
+        <p class="ask">
+          修改 (b) 里的 <code>password</code>，让用户每输入一个字符就显示一个 <code>*</code>。
+          提示：<code>#include &lt;conio.h&gt;</code>，用 <code>getch()</code> 读字符。
+        </p>
+        <p class="approach">
+          <b>思路：</b><code>getch()</code> 读字符但<strong>不回显</strong>，所以你要自己 <code>printf("*")</code>。
+          Windows 的 <code>getch()</code> 在按回车时返回的是 <code>'\r'</code>（13）而不是 <code>'\n'</code>（10），
+          所以先把它统一成 <code>'\n'</code>，否则回车循环退不出去。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · password（带掩码）</span></div>
+<pre><code>#include &lt;conio.h&gt;
+
+#define MAX_LENGTH 12
+
+int password(char *parr)
+{
+    int count = 0;
+    char ch;
+
+    printf("Enter your password: ");
+
+    do
+    {
+        ch = getch();              /* 不回显 */
+
+        if (ch == '\r')            /* 回车键在 Windows 下返回 '\r' */
+        {
+            ch = '\n';
+        }
+
+        if (ch != '\n' &amp;&amp; count &lt; MAX_LENGTH)
+        {
+            parr[count] = ch;
+            count++;
+            printf("*");           /* 自己回显一个星号 */
+        }
+    } while (ch != '\n');
+
+    parr[count] = '\0';
+    printf("\n");
+
+    return count;
+}</code></pre>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">这题的三个给分点</div>
+          <ul>
+            <li>用 <code>getch()</code> 而不是 <code>getchar()</code>（getchar 会自动回显，遮不住）。</li>
+            <li>每读一个有效字符打印一个 <code>*</code>（<strong>不是</strong>最后统一打印 count 个星号，那样退格就错了）。</li>
+            <li>回车要能退出循环（处理 <code>'\r'</code>）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub" id="q2e">
+        <div class="sub-head">
+          <h3>Q2(e) 内容校验 <code>void verify(char *parr, int size)</code></h3>
+          <span class="marks">8 marks</span>
+        </div>
+        <p class="ask">
+          检查密码是否满足第 2 条规则：至少一个大写、至少一个数字、至少一个 @ $ ! %。
+          全部满足打印 <code>password accepted</code>，否则打印 <code>password unaccepted</code>。
+        </p>
+        <p class="approach">
+          <b>思路：</b>三个标志变量全置 0，遍历 <code>size</code> 个字符，满足哪一类就把对应标志置 1；
+          最后三个都为 1 才算通过。<strong>不能一发现不符合就返回</strong>——因为一个字符只可能属于一类，
+          要靠遍历把它们分别找出来。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · verify</span></div>
+<pre><code>void verify(char *parr, int size)
+{
+    int i;
+    int has_capital = 0;
+    int has_digit = 0;
+    int has_special = 0;
+    char ch;
+
+    for (i = 0; i &lt; size; i++)
+    {
+        ch = parr[i];
+
+        if (ch &gt;= 'A' &amp;&amp; ch &lt;= 'Z')
+        {
+            has_capital = 1;
+        }
+        else if (ch &gt;= '0' &amp;&amp; ch &lt;= '9')
+        {
+            has_digit = 1;
+        }
+        else if (ch == '@' || ch == '$' || ch == '!' || ch == '%')
+        {
+            has_special = 1;
+        }
+    }
+
+    if (has_capital == 1 &amp;&amp; has_digit == 1 &amp;&amp; has_special == 1)
+    {
+        printf("password accepted\n");
+    }
+    else
+    {
+        printf("password unaccepted\n");
+    }
+}</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">也可以更短，但要看清题目限制</div>
+          <p>
+            如果允许用 <code>ctype.h</code>，可以写 <code>if (isupper(ch))</code> / <code>if (isdigit(ch))</code>，
+            更短也更清楚。但题目开头说了 "You are not allowed to use strings"，
+            保守起见用 ASCII 范围比较（<code>'A' ~ 'Z'</code>）最安全，也最容易在纸上写对。
+          </p>
+          <p>
+            另外判 <code>parr[i]</code> 还是 <code>*(parr + i)</code> 都对；但循环上界写 <code>i &lt; size</code>，
+            不要写 <code>i &lt;= size</code>（那会把 <code>'\0'</code> 也算一遍，虽然无害但边界不严谨）。
+          </p>
+        </div>
+        <details class="qa">
+          <summary>
+            <span class="qa-id">完整</span>
+            <span class="qa-q">把 (a)–(e) 拼成可运行的程序（用于自己验证）</span>
+            <span class="qa-meta">可选</span>
+          </summary>
+          <div class="qa-a">
+            <div class="code-block">
+              <div class="code-label"><span class="lang">C · 完整程序</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+#define MAX_LENGTH 12
+
+void instructions(void);
+int password(char *parr);
+void len_verify(int size);
+void verify(char *parr, int size);
+
+int main(void)
+{
+    char buffer[MAX_LENGTH + 1];
+    int size;
+
+    instructions();
+
+    size = password(buffer);
+    printf("\nYou entered %d characters.\n", size);
+
+    len_verify(size);
+    verify(buffer, size);
+
+    return 0;
+}
+
+void instructions(void)
+{
+    printf("1) Password must be between 8-12 characters long\n");
+    printf("2) Password must contain at least one capital letter (A), ");
+    printf("one digit (1), and one special character from @, $, !, and %%\n");
+}
+
+int password(char *parr)
+{
+    int count = 0;
+    char ch;
+
+    printf("Enter your password: ");
+
+    do
+    {
+        ch = getch();
+
+        if (ch == '\r')
+        {
+            ch = '\n';
+        }
+
+        if (ch != '\n' &amp;&amp; count &lt; MAX_LENGTH)
+        {
+            parr[count] = ch;
+            count++;
+            printf("*");
+        }
+    } while (ch != '\n');
+
+    parr[count] = '\0';
+    printf("\n");
+
+    return count;
+}
+
+void len_verify(int size)
+{
+    if (size &gt;= 8 &amp;&amp; size &lt;= 12)
+    {
+        printf("Password length OK\n");
+    }
+    else
+    {
+        printf("Error: password must be between 8 and 12 characters long\n");
+    }
+}
+
+void verify(char *parr, int size)
+{
+    int i;
+    int has_capital = 0;
+    int has_digit = 0;
+    int has_special = 0;
+    char ch;
+
+    for (i = 0; i &lt; size; i++)
+    {
+        ch = parr[i];
+
+        if (ch &gt;= 'A' &amp;&amp; ch &lt;= 'Z')
+        {
+            has_capital = 1;
+        }
+        else if (ch &gt;= '0' &amp;&amp; ch &lt;= '9')
+        {
+            has_digit = 1;
+        }
+        else if (ch == '@' || ch == '$' || ch == '!' || ch == '%')
+        {
+            has_special = 1;
+        }
+    }
+
+    if (has_capital == 1 &amp;&amp; has_digit == 1 &amp;&amp; has_special == 1)
+    {
+        printf("password accepted\n");
+    }
+    else
+    {
+        printf("password unaccepted\n");
+    }
+}</code></pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="qsec" id="q3">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q3</span>读输出 · 位标志 · 两种字符串</h2>
+        <span class="qsec-marks">25 marks · 4+4+5+4+3+5</span>
+        <label class="track"><input type="checkbox" data-track="e-2025-q3">Q3 已掌握</label>
+      </div>
+
+      <div class="qsec-scenario">
+        这一题是三段独立的"小知识"：(a) 读一段结构体 + 指针的代码输出，再问把数组换成指针会怎样；
+        (b) 8 位状态字的位运算手算 + 写一个查位函数；
+        (c) 字符串字面量 vs 字符数组，能不能改。
+        <strong>三问都不长，但都是"会就是会、不会就是不会"的判断，性价比最高。</strong>
+      </div>
+
+      <div class="sub" id="q3a1">
+        <div class="sub-head">
+          <h3>Q3(a)(i) 这段程序打印什么</h3>
+          <span class="marks">4 marks</span>
+        </div>
+        <p class="ask">
+          程序用结构体存成都的空气采样数据，并通过结构体指针赋值。写出<strong>完全一致</strong>的输出文本。
+        </p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · Figure Q3(a)（已把卷面上的笔误改正）</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+struct AQI_Sample
+{
+    int stationID;
+    char district[20];
+    double pm25_level;
+};
+
+int main(void)
+{
+    struct AQI_Sample reading;
+    struct AQI_Sample *dataPtr = &amp;reading;
+
+    dataPtr-&gt;stationID = 205;
+    strcpy(dataPtr-&gt;district, "Wuhou District");
+    dataPtr-&gt;pm25_level = 75.5;
+
+    printf("Station ID: %d\n", reading.stationID);
+    printf("District: %s\n", reading.district);
+
+    dataPtr-&gt;pm25_level = dataPtr-&gt;pm25_level - 20.0;
+    printf("Updated PM2.5: %.1f\n", dataPtr-&gt;pm25_level);
+
+    return 0;
+}</code></pre>
+        </div>
+        <p class="answer-label">答案（逐字抄）</p>
+        <div class="output-box"><span class="out-label">Output</span>Station ID: 205
+District: Wuhou District
+Updated PM2.5: 55.5</div>
+        <p class="approach">
+          <b>关键点：</b>① 通过指针 <code>dataPtr</code> 改的就是 <code>reading</code> 本身（指针指向它），
+          所以 <code>reading.stationID</code> 读到 205；② 75.5 − 20.0 = <strong>55.5</strong>，
+          <code>%.1f</code> 保留一位小数；③ 每行末尾都有 <code>\n</code>，所以要分行写。
+        </p>
+        <div class="callout warn">
+          <div class="callout-title">卷面上有两个笔误，不要被带偏</div>
+          <ul>
+            <li><code>Struct AQI_Sample</code> 首字母大写 —— C 的关键字是小写 <code>struct</code>。</li>
+            <li><code>dataPtr-&gt;pm25_level – 20.0</code> 里用的是全角/短横线 <code>–</code>，不是减号 <code>-</code>；引号也是弯引号。</li>
+          </ul>
+          <p>答题时按"这段代码逻辑上会输出什么"写即可，不必写编译错误。这类笔误是出题排版造成的，阅卷人知道。</p>
+        </div>
+      </div>
+
+      <div class="sub" id="q3a2">
+        <div class="sub-head">
+          <h3>Q3(a)(ii) 把 <code>char district[20]</code> 改成 <code>char *district</code>，内存怎么变</h3>
+          <span class="marks">4 marks</span>
+        </div>
+        <p class="ask">只问内存，不需要写代码。4 分要写到"结构体大小变化"和"谁来存字符串"两层。</p>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p><strong>原来（数组）：</strong>每个 <code>struct AQI_Sample</code> 对象内部都<strong>内嵌了 20 个字节</strong>，
+            字符串内容直接存在结构体里。<code>strcpy</code> 把字符拷进这 20 字节，字符串随结构体一起创建、一起销毁；
+            结构体整体赋值时，20 个字符也一起被复制（深拷贝）。</p>
+          <p><strong>现在（指针）：</strong>结构体里只剩下一个指针（64 位系统 8 字节、32 位 4 字节），
+            它<strong>只记地址、不存字符</strong>。字符串必须另外分配：要么指向字符串字面量（只读），
+            要么指向另一个数组，要么 <code>malloc</code> 一块堆内存由你负责 <code>free</code>。</p>
+          <p><strong>三个连带后果：</strong></p>
+          <ul>
+            <li><code>sizeof(struct AQI_Sample)</code> 变小（少了 20 字节，多了 4/8 字节）。</li>
+            <li>原来的 <code>strcpy(dataPtr-&gt;district, "Wuhou District")</code> 变成<strong>向未初始化的指针写入</strong>，
+              是未定义行为，通常直接崩溃。必须先 <code>district = malloc(20);</code>。</li>
+            <li>结构体赋值变成<strong>浅拷贝</strong>：两个结构体指向同一块字符内存，改一个另一个也变，释放时还会二次 free。</li>
+          </ul>
+        </div>
+        <div class="qa-hint" style="border:0;padding:0">
+          <b>一句话总结：</b>数组是"自带仓库"，指针是"一张地址条"；改成指针后，编译器不再替你分配那 20 字节，责任转给了你。
+          同类题参见 <a href="concepts.html#c2">简答题 C-02</a>。
+        </div>
+      </div>
+
+      <div class="sub" id="q3b1">
+        <div class="sub-head">
+          <h3>Q3(b)(i) 五次操作后 station_status 是多少</h3>
+          <span class="marks">5 marks</span>
+        </div>
+        <p class="ask">
+          初始 <code>station_status = 0x07</code>（bit0、1、2 为 1，表示 uplink 和两个传感器正常）。
+          执行 5 次置位/清零后，求最终值（<strong>用十六进制表示，并且要写出每一步</strong>）。
+        </p>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead>
+              <tr><th>步骤</th><th>操作</th><th>二进制（8 位）</th><th>十六进制</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="num-col">初值</td><td><code>0x07</code></td><td>0000 0111</td><td><strong>0x07</strong></td></tr>
+              <tr><td class="num-col">1</td><td><code>| (1 &lt;&lt; 6)</code> 置 RAIN_WARNING</td><td>0100 0111</td><td><strong>0x47</strong></td></tr>
+              <tr><td class="num-col">2</td><td><code>| 0b00010000</code> 置 LOW_BATTERY</td><td>0101 0111</td><td><strong>0x57</strong></td></tr>
+              <tr><td class="num-col">3</td><td><code>&amp; ~(1 &lt;&lt; 0)</code> 清 SENSOR_A_OK</td><td>0101 0110</td><td><strong>0x56</strong></td></tr>
+              <tr><td class="num-col">4</td><td><code>&amp; 0b10111111</code> 清 RAIN_WARNING</td><td>0001 0110</td><td><strong>0x16</strong></td></tr>
+              <tr><td class="num-col">5</td><td><code>| (1 &lt;&lt; 5)</code> 置 FROST_WARNING</td><td>0011 0110</td><td><strong>0x36</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="answer-label">答案</p>
+        <div class="output-box"><span class="out-label">Final value</span>0x36        (binary 0011 0110)</div>
+        <p class="approach">
+          <b>手算技巧：</b>不要用十进制心算。<strong>全部用二进制写</strong>：
+          置位就把那一位改成 1、清零就改成 0、其余位照抄，最后每 4 位合成一个十六进制数字。
+          这样每一步都能被阅卷人一眼核对，也不会像十进制那样算错进位。
+          完整链路：<strong>0x07 → 0x47 → 0x57 → 0x56 → 0x16 → 0x36</strong>。
+        </p>
+        <div class="callout warn">
+          <div class="callout-title">这题最容易错的一步是第 4 步</div>
+          <p>
+            第 4 步是对 <code>0x56</code> 做 <code>&amp; 0xBF</code>，<strong>不是对 0x57</strong> ——
+            第 3 步已经把 bit0 清掉了。此时 <code>0x56 = 0101 0110</code>，
+            为 1 的位是 bit6(0x40)、bit4(0x10)、bit2(0x04)、bit1(0x02)。
+          </p>
+          <p>
+            <code>&amp; 0xBF</code> 只清 bit6 → 去掉 0x40 → <code>0x16 = 0001 0110</code>。
+            第 5 步再 <code>| (1 &lt;&lt; 5)</code>，即加上 0x20 →
+            <code>0x16 + 0x20 = 0x36 = 0011 0110</code>。
+          </p>
+          <p>
+            手写时把每一步的二进制写出来并标明"哪几位是 1"，就不会把第 3 步和第 4 步的输入混掉。
+            这类题失分几乎都是"拿上一步之前的值去算"。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q3b2">
+        <div class="sub-head">
+          <h3>Q3(b)(ii) 写 <code>is_frost_warning</code></h3>
+          <span class="marks">4 marks</span>
+        </div>
+        <p class="ask">
+          写一个可复用的函数：接受一个 <code>unsigned char status</code>，
+          检查 <strong>FROST_WARNING（bit 5）</strong> 是否为 1。是 1 返回 1，是 0 返回 0。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · is_frost_warning</span></div>
+<pre><code>int is_frost_warning(unsigned char status)
+{
+    if ((status &amp; (1 &lt;&lt; 5)) != 0)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}</code></pre>
+        </div>
+        <p class="approach">
+          <b>更短的等价写法（阅卷同样给分）：</b>
+          <code>return (status &gt;&gt; 5) &amp; 1;</code> 或 <code>return (status &amp; (1 &lt;&lt; 5)) != 0;</code>
+        </p>
+        <div class="callout warn">
+          <div class="callout-title">千万不要写 <code>return status &amp; (1 &lt;&lt; 5);</code></div>
+          <p>
+            <code>status &amp; 0x20</code> 的结果是 <strong>0 或 32</strong>，不是 0 或 1。
+            题目明确要求"是 1 返回 1"，返回 32 不符合规格 —— 这 4 分就丢了。
+            非 0 在 if 里算真，所以这个错误在调用处看不出来，特别隐蔽。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q3c1">
+        <div class="sub-head">
+          <h3>Q3(c)(i) <code>char *nid_A = "..."</code> 与 <code>char nid_B[] = "..."</code> 的内存区别</h3>
+          <span class="marks">3 marks</span>
+        </div>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p><strong>Declaration 1（<code>char *nid_A</code>）：</strong>分配的是<strong>一个指针变量</strong>（8 或 4 字节），
+            字符串 "Hainan-5G-Link" 的 14 个字符 + <code>'\0'</code> 被放在<strong>只读的常量区</strong>，
+            指针里存的是那个地址。<strong>指针和字符串内容是两块不同的内存。</strong></p>
+          <p><strong>Declaration 2（<code>char nid_B[]</code>）：</strong>分配的是<strong>一个 15 字节的字符数组</strong>，
+            字符串内容在运行时被逐字符<strong>复制进这个数组</strong>。数组和内容在一起，并且是可写的。</p>
+          <p>差别可以这样记：<code>sizeof(nid_A)</code> 是 8（指针大小），<code>sizeof(nid_B)</code> 是 15（数组大小）。</p>
+        </div>
+      </div>
+
+      <div class="sub" id="q3c2">
+        <div class="sub-head">
+          <h3>Q3(c)(ii) 哪一行不会出错，为什么</h3>
+          <span class="marks">5 marks</span>
+        </div>
+        <p class="ask">
+          Attempt 1: <code>nid_A[0] = 'C';</code>　Attempt 2: <code>nid_B[0] = 'C';</code>
+        </p>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p><strong>Attempt 2 是正确的</strong>，不会出错。<code>nid_B</code> 是一个真正被分配出来、<strong>可写</strong>的字符数组，
+            <code>nid_B[0] = 'C'</code> 只是修改了它自己的第一个字节，完全合法。</p>
+          <p><strong>Attempt 1 是错的，可能导致程序崩溃。</strong><code>nid_A</code> 指向字符串字面量，
+            字面量存放在<strong>只读内存</strong>（常量区/代码段）。通过指针去写只读内存属于<strong>未定义行为</strong>，
+            在常见系统上的表现就是段错误（segmentation fault）立刻崩掉。</p>
+          <p>另外编译器可能把内容相同的字面量<strong>合并成一份</strong>，所以改它还可能连带影响别处使用同一字面量的代码，
+            属于"错误还能扩散"的情况。</p>
+        </div>
+        <div class="qa-hint" style="border:0;padding:0">
+          <b>对应简答：</b><a href="concepts.html#c17">C-17</a> 也是这一问的展开。
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="qsec" id="q4">
+      <div class="qsec-head">
+        <h2><span class="sec-num">Q4</span>智能电表：链表 + 写文件</h2>
+        <span class="qsec-marks">25 marks · 4+6+3+4+4+2+2</span>
+        <label class="track"><input type="checkbox" data-track="e-2025-q4">Q4 已掌握</label>
+      </div>
+
+      <div class="qsec-scenario">
+        要给一个监测多户人家的智能电表系统记录数据：<strong>Household ID（整数）、Address（最多 50 字符的字符串）、
+        Daily Energy Consumption in kWh（float）、Peak Power Demand in kW（float）</strong>。
+        数据先存在<strong>链表</strong>里，然后写到 <code>energy_data.txt</code>。
+        末两问是纯文字题：改成按地址查找会怎样、数据量上千条怎么改进。
+      </div>
+
+      <div class="sub" id="q4a">
+        <div class="sub-head">
+          <h3>Q4(a) 定义链表节点结构体</h3>
+          <span class="marks">4 marks</span>
+        </div>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · struct Household</span></div>
+<pre><code>struct Household
+{
+    int id;
+    char address[51];              /* 50 个字符 + '\0' */
+    float daily_kwh;
+    float peak_kw;
+    struct Household *next;
+};</code></pre>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">两个白送的 2 分</div>
+          <ul>
+            <li><code>address</code> 的大小：<strong>官方评分标准用的是 <code>char address[50]</code></strong>（+1 分给"四个数据字段齐全"）。
+              <strong>写 51 也不会扣分</strong>——题目说"up to 50 chars"，多留一位给 <code>'\0'</code> 更安全；
+              只有写小于 50 才有问题。</li>
+            <li>结构体<strong>结尾的分号</strong>。漏了后面全报错。</li>
+            <li><code>struct Household *next;</code> 里必须写完整的 <code>struct Household</code>，
+              因为此时 typedef 名还不存在（C 不允许结构体内部用未完成的自身 typedef）。</li>
+          </ul>
+          <p>官方 4 分拆法：<b>+1</b> typedef 头 + 四个字段、<b>+2</b> 自引用指针、<b>+1</b> 收尾 <code>};</code> 的分号。
+            详见 <a href="rubric.html#q4">评分细则 Q4</a>。</p>
+        </div>
+      </div>
+
+      <div class="sub" id="q4b">
+        <div class="sub-head">
+          <h3>Q4(b) <code>Data_Entry()</code>：读 n 户人家，建链表</h3>
+          <span class="marks">6 marks</span>
+        </div>
+        <p class="approach">
+          <b>思路：</b>用 <strong>尾插法</strong>建表，保证链表顺序和输入顺序一致（题目后面要"in the order they were entered"）。
+          维护 <code>head</code> 和 <code>tail</code> 两个指针，每次 <code>malloc</code> 一个新节点接在尾部。
+          地址含空格，所以用 <code>scanf(" %50[^\n]", ...)</code> 读整行。
+        </p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · Data_Entry</span></div>
+<pre><code>#include &lt;stdlib.h&gt;
+
+/* 题目说“假设用户输入 5 户”，所以 n 传 5；写成固定 5 也对，
+   但带参数 n 的版本更能拿“结构清晰”的印象分 */
+struct Household *Data_Entry(int n)
+{
+    struct Household *head = NULL;
+    struct Household *tail = NULL;
+    struct Household *node;
+    int i;
+
+    for (i = 0; i &lt; n; i++)
+    {
+        node = (struct Household *) malloc(sizeof(struct Household));
+
+        if (node == NULL)
+        {
+            printf("Memory allocation failed\n");
+            return head;
+        }
+
+        printf("Household %d - ID: ", i + 1);
+        scanf("%d", &amp;node-&gt;id);
+
+        printf("Address: ");
+        scanf(" %50[^\n]", node-&gt;address);    /* 前导空格跳过上一行的换行 */
+
+        printf("Daily consumption (kWh): ");
+        scanf("%f", &amp;node-&gt;daily_kwh);
+
+        printf("Peak power (kW): ");
+        scanf("%f", &amp;node-&gt;peak_kw);
+
+        node-&gt;next = NULL;
+
+        if (head == NULL)
+        {
+            head = node;                  /* 第一个节点 */
+        }
+        else
+        {
+            tail-&gt;next = node;            /* 接在尾巴后面 */
+        }
+
+        tail = node;
+    }
+
+    return head;
+}</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">为什么用尾插而不是头插</div>
+          <p>
+            头插法写起来更短（<code>node-&gt;next = head; head = node;</code>），但<strong>顺序是反的</strong>。
+            题目要求 (c) 按输入顺序打印、(d) 按格式写文件，(f) 按 ID 查找虽然无序也行——
+            但顺序反了会让 (c) 直接错。所以老老实实尾插，多写三行。
+          </p>
+          <p>
+            <code>scanf(" %50[^\n]", address)</code> 的三个部分：开头的空格<strong>跳过所有空白</strong>（包括上一行剩下的换行）、
+            <code>50</code> 是最多读 50 个字符、<code>[^\n]</code> 是"读到换行为止"。正好填满 <code>char[51]</code>。
+          </p>
+        </div>
+      </div>
+
+      <div class="sub" id="q4c">
+        <div class="sub-head">
+          <h3>Q4(c) <code>Print_List()</code>：按输入顺序打印</h3>
+          <span class="marks">3 marks</span>
+        </div>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · Print_List</span></div>
+<pre><code>void Print_List(struct Household *head)
+{
+    struct Household *tmp = head;      /* 用临时指针，保住 head */
+
+    printf("%-6s %-25s %-12s %-10s\n", "ID", "Address", "kWh/day", "Peak kW");
+
+    while (tmp != NULL)
+    {
+        printf("%-6d %-25s %-12.2f %-10.2f\n",
+               tmp-&gt;id, tmp-&gt;address, tmp-&gt;daily_kwh, tmp-&gt;peak_kw);
+
+        tmp = tmp-&gt;next;
+    }
+}</code></pre>
+        </div>
+        <p class="approach">
+          <b>评分点：</b>① 用临时指针遍历（不能动 head）；② 循环条件是 <code>tmp != NULL</code>；
+          ③ 每次循环末尾 <code>tmp = tmp-&gt;next</code>；④ 字段用 <code>-&gt;</code>。<strong>就这 4 个动作，3 分。</strong>
+        </p>
+      </div>
+
+      <div class="sub" id="q4d">
+        <div class="sub-head">
+          <h3>Q4(d) 写到 <code>energy_data.txt</code></h3>
+          <span class="marks">4 marks</span>
+        </div>
+        <p class="ask">每行一条记录，格式：<code>ID Address Consumption PeakPower</code>。</p>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · Save_To_File</span></div>
+<pre><code>void Save_To_File(struct Household *head)
+{
+    FILE *fp;
+    struct Household *tmp = head;
+
+    fp = fopen("energy_data.txt", "w");
+
+    if (fp == NULL)
+    {
+        printf("Cannot open energy_data.txt\n");
+        return;
+    }
+
+    while (tmp != NULL)
+    {
+        fprintf(fp, "%d %s %.2f %.2f\n",
+                tmp-&gt;id, tmp-&gt;address, tmp-&gt;daily_kwh, tmp-&gt;peak_kw);
+
+        tmp = tmp-&gt;next;
+    }
+
+    fclose(fp);
+}</code></pre>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">这四个动作每个都是分</div>
+          <ol>
+            <li><code>fopen</code> 用 <code>"w"</code>（要新建/覆盖）。</li>
+            <li><strong>检查 <code>fp == NULL</code></strong> —— 少了这条，通常扣 1 分。</li>
+            <li>循环里 <code>fprintf</code>，格式串末尾的 <code>\n</code>（一行一条记录）。</li>
+            <li><strong><code>fclose(fp)</code></strong> —— 少了这条也扣分，而且数据可能没真正写盘。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="sub" id="q4e">
+        <div class="sub-head">
+          <h3>Q4(e) <code>Search_Household()</code>：按 ID 查找</h3>
+          <span class="marks">4 marks</span>
+        </div>
+        <p class="answer-label">答案代码</p>
+        <div class="code-block">
+          <div class="code-label"><span class="lang">C · Search_Household</span></div>
+<pre><code>void Search_Household(struct Household *head, int target_id)
+{
+    struct Household *tmp = head;
+
+    while (tmp != NULL)
+    {
+        if (tmp-&gt;id == target_id)
+        {
+            printf("Found - ID: %d, Address: %s, Consumption: %.2f kWh, Peak: %.2f kW\n",
+                   tmp-&gt;id, tmp-&gt;address, tmp-&gt;daily_kwh, tmp-&gt;peak_kw);
+            return;                    /* 找到就返回 */
+        }
+
+        tmp = tmp-&gt;next;
+    }
+
+    printf("Household %d not found\n", target_id);
+}</code></pre>
+        </div>
+        <p class="approach">
+          <b>要点：</b>① 找到后 <code>return</code>（不要继续找）；② 循环正常结束说明没找到，
+          所以在循环<strong>外面</strong>打印 not found；③ 比较用 <code>==</code>（整数可以直接比，
+          字符串就不行——这正是下一问要说的）。
+        </p>
+      </div>
+
+      <div class="sub" id="q4f">
+        <div class="sub-head">
+          <h3>Q4(f) 改成按地址查找，复杂度会变吗</h3>
+          <span class="marks">2 marks</span>
+        </div>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p><strong>程序要改的地方：</strong>比较对象从整数变成字符串，不能用 <code>==</code>（那比的是地址），
+            必须 <code>#include &lt;string.h&gt;</code> 并改用
+            <code>if (strcmp(tmp-&gt;address, target_address) == 0)</code>；
+            参数类型也变成 <code>const char target_address[]</code>。</p>
+          <p><strong>复杂度不变，仍是 O(n)。</strong>因为链表没有索引，任何字段的查找都得从 head 逐个走。
+            唯一细微差别：每次比较要比一整个字符串（O(L)，L 是地址长度），所以常数因子稍大，但数量级一样。</p>
+        </div>
+      </div>
+
+      <div class="sub" id="q4g">
+        <div class="sub-head">
+          <h3>Q4(g) 上千条记录时怎么减少查找时间</h3>
+          <span class="marks">2 marks</span>
+        </div>
+        <p class="answer-label">参考答案</p>
+        <div class="callout exam">
+          <p><strong>换成哈希表（hash table）</strong>：用 ID 经过哈希函数算出槽位，平均 <strong>O(1)</strong> 就能定位记录，
+            不用遍历。代价是要额外空间，还要处理冲突（常用链地址法）。</p>
+          <p><strong>备选答案（任写一个都能得分）：</strong></p>
+          <ul>
+            <li><strong>有序数组 + 二分查找</strong>：O(log n)，实现最简单，但插入/删除要移动元素。</li>
+            <li><strong>二叉搜索树 / 平衡树</strong>：O(log n)，增删也快。</li>
+            <li><strong>建索引表</strong>：另存 <code>ID → 节点指针</code>，查表 O(1) 后再取数据。</li>
+          </ul>
+          <p><strong>为什么有用：</strong>线性查找要把 n 条全看一遍；上述结构利用了 ID 的顺序性或可计算性，
+            每次都能排除掉大部分候选。2 分的题，写一个方案 + 一句"为什么更快"就够。</p>
+        </div>
+        <details class="qa">
+          <summary>
+            <span class="qa-id">完整</span>
+            <span class="qa-q">把 Q4 (a)–(e) 拼成可运行的程序（用于自己验证）</span>
+            <span class="qa-meta">可选</span>
+          </summary>
+          <div class="qa-a">
+            <div class="code-block">
+              <div class="code-label"><span class="lang">C · 完整程序</span></div>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+struct Household
+{
+    int id;
+    char address[51];
+    float daily_kwh;
+    float peak_kw;
+    struct Household *next;
+};
+
+struct Household *Data_Entry(int n);
+void Print_List(struct Household *head);
+void Save_To_File(struct Household *head);
+void Search_Household(struct Household *head, int target_id);
+void Free_List(struct Household *head);
+
+int main(void)
+{
+    struct Household *head;
+    int target;
+
+    head = Data_Entry(5);          /* 题目要求 5 户 */
+
+    printf("\n--- All households ---\n");
+    Print_List(head);
+
+    Save_To_File(head);
+    printf("\nData saved to energy_data.txt\n");
+
+    printf("\nEnter an ID to search: ");
+    scanf("%d", &amp;target);
+    Search_Household(head, target);
+
+    Free_List(head);
+
+    return 0;
+}
+
+struct Household *Data_Entry(int n)
+{
+    struct Household *head = NULL;
+    struct Household *tail = NULL;
+    struct Household *node;
+    int i;
+
+    for (i = 0; i &lt; 5; i++)
+    {
+        node = (struct Household *) malloc(sizeof(struct Household));
+
+        if (node == NULL)
+        {
+            printf("Memory allocation failed\n");
+            return head;
+        }
+
+        printf("Household %d - ID: ", i + 1);
+        scanf("%d", &amp;node-&gt;id);
+
+        printf("Address: ");
+        scanf(" %50[^\n]", node-&gt;address);
+
+        printf("Daily consumption (kWh): ");
+        scanf("%f", &amp;node-&gt;daily_kwh);
+
+        printf("Peak power (kW): ");
+        scanf("%f", &amp;node-&gt;peak_kw);
+
+        node-&gt;next = NULL;
+
+        if (head == NULL)
+        {
+            head = node;
+        }
+        else
+        {
+            tail-&gt;next = node;
+        }
+
+        tail = node;
+    }
+
+    return head;
+}
+
+void Print_List(struct Household *head)
+{
+    struct Household *tmp = head;
+
+    printf("%-6s %-25s %-12s %-10s\n", "ID", "Address", "kWh/day", "Peak kW");
+
+    while (tmp != NULL)
+    {
+        printf("%-6d %-25s %-12.2f %-10.2f\n",
+               tmp-&gt;id, tmp-&gt;address, tmp-&gt;daily_kwh, tmp-&gt;peak_kw);
+
+        tmp = tmp-&gt;next;
+    }
+}
+
+void Save_To_File(struct Household *head)
+{
+    FILE *fp;
+    struct Household *tmp = head;
+
+    fp = fopen("energy_data.txt", "w");
+
+    if (fp == NULL)
+    {
+        printf("Cannot open energy_data.txt\n");
+        return;
+    }
+
+    while (tmp != NULL)
+    {
+        fprintf(fp, "%d %s %.2f %.2f\n",
+                tmp-&gt;id, tmp-&gt;address, tmp-&gt;daily_kwh, tmp-&gt;peak_kw);
+
+        tmp = tmp-&gt;next;
+    }
+
+    fclose(fp);
+}
+
+void Search_Household(struct Household *head, int target_id)
+{
+    struct Household *tmp = head;
+
+    while (tmp != NULL)
+    {
+        if (tmp-&gt;id == target_id)
+        {
+            printf("Found - ID: %d, Address: %s, Consumption: %.2f kWh, Peak: %.2f kW\n",
+                   tmp-&gt;id, tmp-&gt;address, tmp-&gt;daily_kwh, tmp-&gt;peak_kw);
+            return;
+        }
+
+        tmp = tmp-&gt;next;
+    }
+
+    printf("Household %d not found\n", target_id);
+}
+
+void Free_List(struct Household *head)
+{
+    struct Household *tmp;
+
+    while (head != NULL)
+    {
+        tmp = head-&gt;next;
+        free(head);
+        head = tmp;
+    }
+}</code></pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>UESTC1005 / UESTCHN1005 · Introductory Programming · 期末复习站</span>
+    <span>真题答案由复习站整理，非官方答案；代码已用 gcc 编译验证</span>
+    <a href="exams.html">真题总览</a>
+    <a href="exam-2024.html">2024 卷</a>
+    <a href="exam-2023.html">2023 卷</a>
+  </div>
+</footer>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
