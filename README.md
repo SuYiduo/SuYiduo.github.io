@@ -1,7 +1,10 @@
 # IP 期末复习站 · UESTC1005 Introductory Programming
 
-用桌面 `IP` 文件夹里的原始材料（12 讲课件、5 次 Lab learning guide、2023–2025 三年真题）整理的复习网站。
-纯静态页面，不需要联网、不需要装任何东西。
+**在线访问：[suyiduo.github.io](https://suyiduo.github.io/)** 
+
+根据 UESTC1005 的 12 讲课件、5 次 Lab learning guide、2023–2025 三年真题整理的复习网站：
+知识点、手写代码细节、简答题自测、真题逐小问精解、官方评分细则、术语表。
+纯静态页面，不需要联网、不需要装任何东西。（默认深色模式，右上角可切浅色。）
 
 ## 怎么用
 
