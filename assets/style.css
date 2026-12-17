@@ -3150,38 +3150,25 @@ body.hide-answers details.qa
 {
     position: absolute;
     bottom: 0;
+    height: 92vh;
     width: auto;
     max-width: none;
-}
-
-.bg-deco .bg-body
-{
-    height: 92vh;
-    opacity: .42;
+    opacity: .26;
     filter: saturate(.92);
 }
 
-.bg-deco .bg-right
+.bg-deco img.bg-right
 {
     right: -5vw;
     height: 96vh;
+    opacity: .36;
 }
 
-.bg-deco .bg-left
+.bg-deco img.bg-left
 {
     left: 2vw;
     height: 64vh;
-}
-
-.bg-deco .bg-left.bg-body
-{
-    opacity: .22;
-}
-
-/* 白边：浅色下不显示，深色下才亮起来 */
-.bg-deco .bg-ring
-{
-    opacity: 0;
+    opacity: .17;
 }
 
 .credit
@@ -3257,21 +3244,16 @@ body.hide-answers details.qa
     --shadow-2:   0 1px 3px rgba(0, 0, 0, .45), 0 14px 32px -18px rgba(0, 0, 0, .8);
 }
 
-/* 深色下背景人物收一收，别抢正文；边缘加一道白边 */
-[data-theme="dark"] .bg-deco .bg-body
+/* 深色下背景人物收一收，别抢正文 */
+[data-theme="dark"] .bg-deco img
 {
-    opacity: .34;
+    opacity: .22;
     filter: saturate(.85) brightness(.92);
 }
 
-[data-theme="dark"] .bg-deco .bg-left.bg-body
+[data-theme="dark"] .bg-deco img.bg-left
 {
-    opacity: .22;
-}
-
-[data-theme="dark"] .bg-deco .bg-ring
-{
-    opacity: .8;
+    opacity: .14;
 }
 
 [data-theme="dark"] ::selection

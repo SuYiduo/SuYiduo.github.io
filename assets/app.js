@@ -1501,21 +1501,12 @@
 
         list.forEach(function (name, i)
         {
-            var side = i === 0 ? "bg-right" : "bg-left";
-
             var img = document.createElement("img");
             img.src = "assets/chars/" + name + ".webp";
             img.alt = "";
             img.decoding = "async";
-            img.className = side + " bg-body";
+            img.className = i === 0 ? "bg-right" : "bg-left";
             layer.appendChild(img);
-
-            var ring = document.createElement("img");
-            ring.src = "assets/chars/" + name.replace("bg_", "ring_") + ".webp";
-            ring.alt = "";
-            ring.decoding = "async";
-            ring.className = side + " bg-ring";
-            layer.appendChild(ring);
         });
 
         document.body.appendChild(layer);
