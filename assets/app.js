@@ -806,6 +806,7 @@
         var ORDER = [
             ["index.html", "首页"],
             ["knowledge.html", "知识点复习"],
+            ["slides.html", "12 讲课件"],
             ["handwrite.html", "手写细节"],
             ["concepts.html", "简答题"],
             ["exams.html", "真题精解"],

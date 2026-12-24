@@ -3332,3 +3332,94 @@ body.hide-answers details.qa
 {
     opacity: 1;
 }
+
+/* ==========================================================================
+   12 讲课件 · 连续阅读版
+   ========================================================================== */
+
+.deck
+{
+    margin-top: 64px;
+}
+
+.deck-head
+{
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+}
+
+.deck-head h2
+{
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.deck-no
+{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--blue);
+    letter-spacing: .02em;
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+.deck-meta
+{
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-4);
+}
+
+.slide
+{
+    position: relative;
+    margin: 0 0 16px;
+}
+
+.slide img
+{
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: #fff;
+    box-shadow: var(--shadow-1);
+}
+
+.slide figcaption
+{
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.6;
+    color: #fff;
+    background: rgba(15, 27, 45, .58);
+}
+
+.side-note
+{
+    margin: 16px 0 0;
+    font-size: 12px;
+    color: var(--ink-4);
+}
+
+@media print
+{
+    .slide
+    {
+        break-inside: avoid;
+    }
+}

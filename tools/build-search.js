@@ -16,7 +16,8 @@ const PAGE = {
     "exam-2024.html": "2024 卷",
     "exam-2023.html": "2023 卷",
     "rubric.html": "评分细则",
-    "glossary.html": "术语表"
+    "glossary.html": "术语表",
+    "slides.html": "12 讲课件"
 };
 
 const strip = s => s
@@ -102,6 +103,22 @@ for (const f of fs.readdirSync(site).filter(x => x.endsWith(".html")).sort())
     else if (/^exam-\d{4}\.html$/.test(f))
     {
         byAnchorBlock(html, f, '<div class="sub" id="([^"]+)"', /<h3[^>]*>([\s\S]*?)<\/h3>/, true);
+    }
+    else if (f === "slides.html")
+    {
+        // 课件页：按讲分节，每节一条
+        const idx = [];
+        let m;
+        const re = /<section class="deck" id="([^"]+)">/g;
+        while ((m = re.exec(html))) idx.push({ i: m.index, id: m[1] });
+        for (let k = 0; k < idx.length; k++)
+        {
+            const end = k + 1 < idx.length ? idx[k + 1].i : html.length;
+            const chunk = html.slice(idx[k].i, end);
+            const hm = chunk.match(/<h2>([\s\S]*?)<\/h2>/);
+            const title = hm ? strip(hm[1]) : "";
+            pushPage(f, idx[k].id, title, "12 讲课件 · " + title + "（点击打开课件原页）", "12 讲课件");
+        }
     }
     else if (f === "glossary.html")
     {
