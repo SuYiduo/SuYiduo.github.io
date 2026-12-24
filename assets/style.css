@@ -3423,3 +3423,36 @@ body.hide-answers details.qa
         break-inside: avoid;
     }
 }
+
+/* 课件页加载进度 */
+
+.load-pill
+{
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 95;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 13px;
+    box-shadow: var(--shadow-2);
+}
+
+.load-pill[hidden]
+{
+    display: none;
+}
+
+.load-pill b
+{
+    font-family: var(--mono);
+    color: var(--blue);
+    font-weight: 600;
+}

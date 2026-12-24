@@ -1586,4 +1586,77 @@
             }
         }
     }());
-}());
+
+    /* ----------------------------------------------------------------------
+       18. 课件页：图片加载进度
+       ---------------------------------------------------------------------- */
+
+    (function ()
+    {
+        var slides = Array.prototype.slice.call(document.querySelectorAll(".slide img"));
+        if (slides.length < 20)
+        {
+            return;
+        }
+
+        var pill = document.createElement("div");
+        pill.className = "load-pill";
+        pill.setAttribute("role", "status");
+        pill.innerHTML = '课件图片加载中 <b data-n>0</b> / ' + slides.length;
+        document.body.appendChild(pill);
+
+        var done = 0;
+        var failed = 0;
+
+        function refresh()
+        {
+            var n = pill.querySelector("[data-n]");
+            if (n)
+            {
+                n.textContent = done;
+            }
+
+            if (done + failed >= slides.length)
+            {
+                if (failed > 0)
+                {
+                    pill.innerHTML = "有 " + failed + " 张课件图没加载出来，刷新一下试试";
+                }
+                else
+                {
+                    pill.hidden = true;
+                }
+            }
+        }
+
+        slides.forEach(function (img)
+        {
+            if (img.complete)
+            {
+                if (img.naturalWidth > 0)
+                {
+                    done++;
+                }
+                else
+                {
+                    failed++;
+                }
+            }
+            else
+            {
+                img.addEventListener("load", function ()
+                {
+                    done++;
+                    refresh();
+                });
+
+                img.addEventListener("error", function ()
+                {
+                    failed++;
+                    refresh();
+                });
+            }
+        });
+
+        refresh();
+    }());}());
